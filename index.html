@@ -5,9 +5,12 @@
 <meta name="Keywords" content="Maktabatullah,Fatawa and fiqha search,maktaba jibreel search engine,islamic search engine,fatwa search,fatawa' fatwa and fiqha advance with regex search engine">
 <script src="jquery.min.js"></script>
 <meta content="text/html; charset=utf-8" http-equiv=Content-Type>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="localforage.js"></script>
+<script src="eng_ur_db.js"></script>
+<script src="fatawa.js"></script>
 <link rel="icon" type="image/ico" href="icon.png" />
-<style>
+<style media="not all">
 #mymenu{
 	display:none;
 }
@@ -54,8 +57,8 @@ p {
     font-size: 1.5vw;
     font-family: jameel noori nastaleeq;
     border: 1px solid #ff0606;
-	 background: #f0ececb3;
-	 <--! box-shadow: 0px -5px 9px; -->
+	 	background: #f0ececb3;
+	/* box-shadow: 0px -5px 9px; */
 }
 
 #div {
@@ -313,60 +316,200 @@ fieldset {
 	display:none;
 }
  </style>
+<style>
+:root{
+  --bg:#f5f7fb; --surface:#fff; --surface-soft:#f8f9fb; --border:#e1e5eb; --border-strong:#dadce0;
+  --text:#1f1f1f; --muted:#5f6368; --primary:#0b57d0; --primary-hover:#0842a0;
+  --primary-soft:#e8f0fe; --primary-border:#d2e3fc; --danger:#b3261e; --danger-soft:#fce8e6;
+  --highlight:#fff3c4; --radius-lg:22px; --radius-md:16px; --radius-pill:999px;
+  --shadow-sm:0 1px 2px rgba(60,64,67,.08),0 1px 3px rgba(60,64,67,.06);
+  --shadow-md:0 8px 24px rgba(60,64,67,.12);
+  --font-ui:Calibri,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans",Tahoma,sans-serif;
+  --font-urdu:Calibri,"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Urdu Typesetting","Segoe UI",Tahoma,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);line-height:1.6;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+#mymenu{display:none;}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(10px);}
+.header-inner{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;direction:rtl;}
+.brand{display:flex;align-items:center;gap:12px;direction:rtl;}
+.brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow-sm);background:#fff;}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;}
+.brand-name{font-family:var(--font-urdu);font-size:21px;font-weight:700;color:#174ea6;}
+.brand-sub{font-size:12px;color:var(--muted);letter-spacing:.2px;}
+.header-badge{font-size:12px;font-weight:600;color:var(--primary);background:var(--primary-soft);border:1px solid var(--primary-border);padding:5px 12px;border-radius:var(--radius-pill);white-space:nowrap;}
+.page{max-width:1120px;margin:0 auto;padding:22px 20px 64px;}
+.search-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm);}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;align-items:center;}
+.field{position:relative;}
+.field-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none;}
+.field-main .field-icon{color:var(--primary);}
+#txt,#txtR{width:100%;height:54px;border-radius:16px;font-family:var(--font-ui);text-align:start;outline:none;transition:background-color .18s,border-color .18s,box-shadow .18s,opacity .18s;padding:0 48px 0 16px;}
+#txt{font-size:18px;color:var(--text);background:#f1f3f4;border:1px solid transparent;font-weight:500;opacity:.85;}
+#txt:hover{background:#eef1f5;}
+#txt:focus{background:#fff;border-color:var(--primary);box-shadow:0 0 0 4px rgba(11,87,208,.12);}
+#txtR{font-size:14px;color:var(--text);background:#fff;border:1px solid var(--border-strong);}
+#txtR:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(11,87,208,.12);}
+#txtR:disabled{opacity:.45;cursor:not-allowed;background:var(--surface-soft);}
+::placeholder{color:var(--muted);opacity:.9;font-family:var(--font-ui);font-size:14px;}
+#txt::placeholder{font-size:15px;}
+#searchT{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:rtl;text-align:right;}
+#searchT:empty{display:none !important;}
+#searchT::before{content:"حالیہ تلاش:";font-size:13px;color:var(--muted);font-weight:600;margin-inline-end:2px;}
+#searchT > span{display:inline-flex;align-items:center;min-height:34px;padding:4px 13px;border-radius:var(--radius-pill);background:#f1f3f4;border:1px solid transparent;color:#3c4043;font-size:13.5px;font-weight:500;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s;}
+#searchT > span:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary-border);}
+.toolbar{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;direction:rtl;}
+.toolbar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#cnt{font-size:13.5px;color:var(--muted);font-weight:600;text-align:right;}
+#hlp a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#f1f3f4;color:var(--muted);font-weight:700;font-size:14px;text-decoration:none;transition:background-color .18s,color .18s;}
+#hlp a:hover{background:var(--primary-soft);color:var(--primary);}
+#theitems{display:flex;flex-direction:column;gap:12px;padding:0;font-size:14px;text-align:right;}
+.chip-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.chkbb{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:#fff;color:#3c4043;font-size:14px;font-weight:500;cursor:pointer;user-select:none;white-space:nowrap;transition:background-color .18s,border-color .18s,color .18s;margin:0;box-shadow:none;}
+.chkbb:hover{background:#f1f3f4;}
+.chkbb.is-active,.chkbb:has(input:checked){background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);font-weight:600;}
+.chkbb.clear-chip{color:var(--danger);border-color:#f3d1ce;background:#fff;}
+.chkbb.clear-chip:hover{background:var(--danger-soft);border-color:#f0b8b3;}
+#shC{display:none;}
+#srch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:0;padding:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;position:static;direction:rtl;}
+#srch-info{width:100%;margin:0 0 2px;padding:0;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;position:static;}
+#srch .some{display:inline-flex;align-items:center;min-height:34px;padding:5px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:#fff;color:#3c4043;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s;}
+#srch .some:hover{background:#f1f3f4;}
+#srch .some.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 1px 3px rgba(11,87,208,.28);}
+#srch .some.active:hover{background:var(--primary-hover);}
+#div{max-width:960px;margin:20px auto 0;direction:rtl;}
+#div > span,#div > span.show{display:block;}
+.hidden{display:none;}
+#div a{text-decoration:none;}
+#div a:not(.mblV) .theA a,#div .theA a{color:var(--primary);text-decoration:underline;text-underline-offset:2px;}
+.welcome-note{direction:rtl;text-align:right;background:linear-gradient(135deg,#f1f6fe 0%,#ffffff 65%);border:1px solid var(--primary-border);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:14px;}
+.welcome-title{font-family:var(--font-urdu);font-size:22px;font-weight:700;color:#174ea6;margin-bottom:4px;}
+.welcome-text{font-size:14.5px;color:#3c4043;line-height:1.9;}
+.section-label{direction:rtl;text-align:right;font-size:13.5px;font-weight:700;color:var(--muted);margin:4px 4px 10px;}
+#div p{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 20px;margin:0 0 14px;font-family:var(--font-urdu);font-size:18px;line-height:2.05;color:#202124;word-spacing:.5px;text-align:start;overflow-wrap:anywhere;box-shadow:var(--shadow-sm);transition:box-shadow .2s,border-color .2s;}
+#div p:hover{box-shadow:var(--shadow-md);border-color:var(--primary-border);}
+.theQ{display:block;font-weight:700;font-size:1.06em;line-height:1.95;color:#174ea6;background:#f1f6fe;border-inline-start:4px solid var(--primary);border-radius:12px;padding:10px 14px;margin:0 0 12px;text-align:start;}
+.theA{display:block;color:#202124;line-height:2.05;text-align:start;margin-top:2px;}
+.fatwa-no{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:Calibri,"Segoe UI",Tahoma,sans-serif;font-size:.84em;line-height:1.5;font-weight:600;letter-spacing:.2px;color:#3c4043;background:#f1f3f4;border:1px solid #dfe3e8;border-radius:6px;padding:0 6px;margin:0 5px;vertical-align:baseline;}
+.st{background:var(--highlight);color:inherit;padding:0 .12em;border-radius:4px;font-weight:inherit;text-decoration:none !important;box-shadow:0 0 0 1px rgba(251,188,4,.28) inset;}
+#div .mblV{display:none;}
+#div .mblV p{margin:0 0 14px !important;padding:12px 16px !important;text-align:center !important;background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:14px;color:var(--primary);font-family:var(--font-ui);font-size:14px;line-height:1.8;font-weight:600;box-shadow:none;}
+.more-btn{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;margin:18px auto 8px;padding:10px 28px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:#fff;color:var(--primary);font-family:var(--font-ui);font-size:15px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color .18s,border-color .18s,box-shadow .18s;}
+.more-btn:hover{background:var(--primary-soft);border-color:var(--primary-border);box-shadow:var(--shadow-md);}
+.empty-state{direction:rtl;text-align:center;padding:40px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);}
+.empty-title{font-family:var(--font-urdu);font-size:24px;font-weight:700;color:#3c4043;margin-bottom:4px;}
+.empty-sub{font-family:var(--font-urdu);font-size:16px;color:var(--muted);}
+.status-message{direction:rtl;display:flex;align-items:center;justify-content:center;gap:12px;padding:34px 16px;color:var(--muted);font-size:15px;font-weight:600;}
+.loading-spinner{width:40px;height:40px;margin:0 auto 16px;border:4px solid var(--primary-border);border-top-color:var(--primary);border-radius:50%;animation:spin .9s linear infinite;}
+.loading-panel{direction:rtl;text-align:center;padding:42px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);}
+.loading-title{font-size:28px;font-weight:700;color:var(--primary);direction:ltr;}
+.loading-sub{margin-top:8px;font-size:15px;color:var(--muted);}
+@keyframes spin{to{transform:rotate(360deg);}}
+@media (max-width:820px){
+  .header-inner{padding:10px 14px;}
+  .header-badge{display:none;}
+  .page{padding:16px 12px 48px;}
+  .search-panel{padding:14px;border-radius:18px;}
+  .search-row{grid-template-columns:1fr;}
+  #txt{font-size:16px;height:50px;}
+  #txtR{height:46px;}
+  #searchT::before{width:100%;}
+  .toolbar{padding:12px;border-radius:16px;}
+  .toolbar-head{align-items:flex-start;}
+  #div p{padding:14px 15px;font-size:17px;line-height:2;}
+  .theQ{font-size:1.04em;padding:9px 12px;line-height:1.95;}
+  #div .mblV{display:block;}
+  .brand-name{font-size:19px;}
+}
+@media (max-width:480px){
+  .brand-logo{width:36px;height:36px;}
+  .brand-sub{font-size:11px;}
+  .chip-row{gap:6px;}
+  .chkbb{min-height:36px;padding:5px 11px;font-size:13px;}
+  #srch .some{min-height:34px;padding:5px 10px;font-size:13px;}
+  .welcome-note{padding:16px;}
+  .welcome-title{font-size:19px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none !important;}
+  .loading-spinner{animation:none;}
+}
+</style>
 </head>
 
 <body onload="searchTT();firstME();">
-<h1 style="display:none">Allaahh Ho Akbar اللہ اکبر </h1>
-<div style="text-align:center;display:none" id="searchT">
-</div>
-<div id="demo">
+<h1 class="sr-only">مکتبہ جبریل — مکتبۃ اللہ تلاش انجن</h1>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <img src="icon.png" alt="" class="brand-logo" width="42" height="42">
+      <div class="brand-text">
+        <span class="brand-name">مکتبہ جبریل</span>
+        <span class="brand-sub">Maktabatullah Search Engine</span>
+      </div>
+    </div>
+    <span class="header-badge">Advanced Regex Search</span>
+  </div>
+</header>
 
-    <fieldset>
-        <legend dir="ltr">&nbsp; Options <span style="text-align: center" id="cnt">Maktabatullah a maktaba Jibreel search Engine</span>
-		<span id="hlp"><a target="_blank" title="مدد حاصل کرنے کیلئے یہاں کلک کریں" onmouseover="document.getElementById('cnt').textContent='مدد حاصل کرنے کیلئے یہاں کلک کریں'" onmouseleave="document.getElementById('cnt').textContent='Maktabatullah a maktaba Jibreel search Engine'" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH">?</a></span>
-		</legend>
-			<span id="theitems">
-            <span class="chkbb"><input style="display:none" id="dpsrch" onclick="rns2()" checked="checked" type="checkbox">مترادف الفاظ </span>
-            <span class="chkbb"><input style="display:none" id="engsrch" onclick="clr();" type="checkbox">انگریزی سرچ </span>
-            <span class="chkbb"><input style="display:none" id="ch" checked="" onclick="rns2()" type="checkbox">اعراب کو نظر </span>
-            <span class="chkbb" style="display:none"><input style="display:none" id="od" onclick="rns2()" type="checkbox">ترتیب نظرانداز </span>
-            <span class="chkbb" style="padding-left: 14px !important;"><button id="shC" value="سرچ رزلٹ ختم" style="display:none;" onclick="if(confirm('کیا تم تلاش کئے گئے الفاظ ختم کرنا چاہتے ہو')){localStorage.removeItem('searchT');location.reload()}"><b>سرچ رزلٹ ختم </b></button><b>سرچ رزلٹ ختم </b></span>
-            <div id="srch">
-				<span id="srch-info">تلاش کا دائرہ منتحب کریں</span>
-				<span class="some" data-load="quran.AM" onclick="dataC(this)">قرآن تفسیر</span>
-				<span class="some" data-load="ur/deobandUrduAll.AM" onclick="dataC(this)" style="background:rgb(13, 233, 13)">فتاوی فقہ</span>
-				<span class="some" data-load="lughat.AM" onclick="dataC(this)">لغات</span>
-				<span class="some" data-load="funoon.AM" onclick="dataC(this)">فنون عصریہ</span>
-				<span class="some" data-load="aqaid.AM" onclick="dataC(this)">عقائد و علم الکلام</span>
-				<span class="some" data-load="seerat.AM" onclick="dataC(this)">سیرت</span>
-				<span class="some" data-load="zuban.AM" onclick="dataC(this)">زبان و  ادب</span>
-				<span class="some" data-load="rasail.AM" onclick="dataC(this)">رسائل جرائد مجلات اخبارات</span>
-				<span class="some" data-load="dua.AM" onclick="dataC(this)">دعائیں وظائف و عملیات</span>
-				<span class="some" data-load="dNizami.AM" onclick="dataC(this)">درس نظامی</span>
-				<span class="some" data-load="tareekh.AM" onclick="dataC(this)">تاریخ جغرافیہ و ممالک</span>
-				<span class="some" data-load="arabi.AM" onclick="dataC(this)">الکتب العربیۃ</span>
-				<span class="some" data-load="Aslah.AM" onclick="dataC(this)">اصلاحی کتب</span>
-				<span class="some" data-load="khatmeNabuwat.AM" onclick="dataC(this)">ختم نبوت</span>
-				<span class="some" data-load="deoband_qa.json" onclick="dataC(this)">دیوبند آف لائن</span>
-				<span class="some" data-load="jtr.AM" onclick="dataC(this)">ویڈیوں جامعۃ الرشید</span>
-				<span class="some" data-load="All.AM" onclick="dataC(this)">تمام کتب</span>
-				</div>
-			</span>
-    </fieldset>
-	<div id="theInputs" style="margin-left: 9;">
-    <input type="text" id="txtR" onclick="checka()" dir="auto" placeholder=" Filter تلاش کو فلٹر کریں" style="width: 48%; height: 48px;opacity:0.4" disabled="disabled" oninput="rns3()"/>
-    <input type="text" id="txt" contextmenu="mymenu" dir="auto" autofocus placeholder=" Loading صرف کچھ سیکنڈ انتظار" style="opacity:0.7" onchange="rns2();searchTT();"/>
-	<menu type="context" id="mymenu" class="searchTTE">
-  </menu>
-</menu>
-	</div>
-	<input type="hidden" id="txtH"/>
-<h3 style="text-align:center;display:none;">Maktabatullah a maktab jibreel search. advance searching engine with regex(modified) support</h3>
+<main id="demo" class="page">
+  <section class="search-panel" aria-label="تلاش">
+    <div id="theInputs" class="search-row">
+      <div class="field field-main">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input type="text" id="txt" contextmenu="mymenu" dir="auto" autofocus placeholder=" Loading صرف کچھ سیکنڈ انتظار" aria-label="تلاش کریں" autocomplete="off" spellcheck="false" onchange="rns2();searchTT();"/>
+      </div>
+      <div class="field field-filter">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+        <input type="text" id="txtR" onclick="checka()" dir="auto" placeholder="نتائج میں فلٹر کریں…" aria-label="نتائج میں فلٹر کریں" disabled="disabled" oninput="rns3()"/>
+      </div>
+      <input type="hidden" id="txtH"/>
+      <menu type="context" id="mymenu" class="searchTTE"></menu>
+    </div>
+    <div id="searchT" aria-label="حالیہ تلاش" style="display:none"></div>
+  </section>
 
-   <div id="div">
-   <noscript dir="auto"><h1 style="text-align:center;font-family:jameel noori nastaleeq;word-spacing:3px;font-size:4vw">مہربانی فرماکر javascript کو آن فرمایئے</h1></noscript>
-   </div>
-</div>
+  <section class="toolbar" aria-label="تلاش کے اختیارات">
+    <div class="toolbar-head">
+      <span id="cnt">Maktabatullah a maktaba Jibreel search Engine</span>
+      <span id="hlp"><a target="_blank" rel="noopener" title="مدد حاصل کرنے کیلئے یہاں کلک کریں" onmouseover="document.getElementById('cnt').textContent='مدد حاصل کرنے کیلئے یہاں کلک کریں'" onmouseleave="document.getElementById('cnt').textContent='Maktabatullah a maktaba Jibreel search Engine'" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH">?</a></span>
+    </div>
+    <div id="theitems">
+      <div class="chip-row">
+        <span class="chkbb is-active"><input style="display:none" id="dpsrch" onclick="rns2()" checked="checked" type="checkbox">مترادف الفاظ</span>
+        <span class="chkbb"><input style="display:none" id="engsrch" onclick="clr();" type="checkbox">انگریزی سرچ</span>
+        <span class="chkbb is-active"><input style="display:none" id="ch" checked="checked" onclick="rns2()" type="checkbox">اعراب کو نظر</span>
+        <span class="chkbb" style="display:none"><input style="display:none" id="od" onclick="rns2()" type="checkbox">ترتیب نظرانداز</span>
+        <span class="chkbb clear-chip"><button id="shC" value="سرچ رزلٹ ختم" style="display:none;" onclick="if(confirm('کیا تم تلاش کئے گئے الفاظ ختم کرنا چاہتے ہو')){localStorage.removeItem('searchT');location.reload()}"><b>سرچ رزلٹ ختم</b></button><b>سرچ رزلٹ ختم</b></span>
+      </div>
+      <div id="srch">
+        <span id="srch-info">تلاش کا دائرہ منتخب کریں</span>
+        <span class="some" data-load="quran.AM" onclick="dataC(this)">قرآن تفسیر</span>
+        <span class="some active" data-load="ur/deobandUrduAll.AM" onclick="dataC(this)">فتاوی فقہ</span>
+        <span class="some" data-load="lughat.AM" onclick="dataC(this)">لغات</span>
+        <span class="some" data-load="funoon.AM" onclick="dataC(this)">فنون عصریہ</span>
+        <span class="some" data-load="aqaid.AM" onclick="dataC(this)">عقائد و علم الکلام</span>
+        <span class="some" data-load="seerat.AM" onclick="dataC(this)">سیرت</span>
+        <span class="some" data-load="zuban.AM" onclick="dataC(this)">زبان و ادب</span>
+        <span class="some" data-load="rasail.AM" onclick="dataC(this)">رسائل جرائد مجلات اخبارات</span>
+        <span class="some" data-load="dua.AM" onclick="dataC(this)">دعائیں وظائف و عملیات</span>
+        <span class="some" data-load="dNizami.AM" onclick="dataC(this)">درس نظامی</span>
+        <span class="some" data-load="tareekh.AM" onclick="dataC(this)">تاریخ جغرافیہ و ممالک</span>
+        <span class="some" data-load="arabi.AM" onclick="dataC(this)">الکتب العربیۃ</span>
+        <span class="some" data-load="Aslah.AM" onclick="dataC(this)">اصلاحی کتب</span>
+        <span class="some" data-load="khatmeNabuwat.AM" onclick="dataC(this)">ختم نبوت</span>
+        <span class="some" data-load="deoband_qa.json" onclick="dataC(this)">دیوبند آف لائن</span>
+        <span class="some" data-load="jtr.AM" onclick="dataC(this)">ویڈیوں جامعۃ الرشید</span>
+        <span class="some" data-load="All.AM" onclick="dataC(this)">تمام کتب</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="div" class="results" aria-live="polite"></section>
+  <noscript dir="auto"><div class="empty-state"><div class="empty-title">مہربانی فرما کر JavaScript آن فرمائیں</div></div></noscript>
+</main>
 </body>
 </html>
 <script>
@@ -375,12 +518,11 @@ function theRand(){
 	Words.sort(function(a,b){
 	  return a.length - b.length; //ASC, For Descending order use: b - a
 	});
-	var theData = ""
-	var max = Words.length-1
-	for(i=0;i<20;i++){
-		theData += "<p>"+Words[Math.round(1+Math.random()*max)]+"</p>"
+	var theData = "";
+	for(var i=0;i<8;i++){
+		theData += formatResult(Words[Math.floor(Math.random()*Words.length)]);
 	}
-	document.getElementById("div").innerHTML = theData
+	document.getElementById("div").innerHTML = "<div class='welcome-note'><div class='welcome-title'>مکتبہ جبریل میں خوش آمدید</div><div class='welcome-text'>اوپر تلاش بار میں اپنے الفاظ یا سوال لکھیں۔ تلاش کا دائرہ اور اختیارات منتخب کرنے کیلئے نیچے دیئے گئے بٹن استعمال کریں۔</div></div><div class='section-label'>نمونہ سوالات</div>" + theData;
 	 $("a").click(function (e) {
 		e.preventDefault();
 		var url = $(this).attr('href');
@@ -390,7 +532,7 @@ function theRand(){
 				popup(url)
 			}
 		});
-		$("#div").prepend("<a class='mblV' style='color:red' target='_blank' href='https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH'><p>استعمال کرنے کا طریق اور مزید معلومات کیلئے کلک کریں</p></a>")
+		$("#div").prepend("<a class='mblV' target='_blank' rel='noopener' href='https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH'><p>استعمال کرنے کا طریق اور مزید معلومات کیلئے کلک کریں</p></a>")
 }
 function jsonToAM(str){
 	if(str === null || typeof str === "undefined"){ return ""; }
@@ -412,8 +554,6 @@ function jsonToAM(str){
 		return out.join("--1--");
 	}catch(e){ return str; }
 }
-loadScript("eng_ur_db.js", function () {});
-loadScript("fatawa.js", function () {});
 document.getElementsByClassName("chkbb")[4].oncontextmenu=function clrdb(e){
 	e.preventDefault()
 	var c = confirm("کیا تم ڈاٹا دوبارہ ریلوڈ کرنا چاہتے ہو")
@@ -424,8 +564,8 @@ document.getElementsByClassName("chkbb")[4].oncontextmenu=function clrdb(e){
 }
 if(location.href.includes("Select")){
 	function dataC(elem){
-		$(".some").css("background","rgb(214, 227, 214)")
-		elem.style.background = "rgb(13, 233, 13)"
+		$(".some").removeClass("active");
+		$(elem).addClass("active");
 		var loada = elem.getAttribute("data-load")
 		if(!localStorage.loada){
 			localStorage.loada = "1"
@@ -459,8 +599,7 @@ if(location.href.includes("Select")){
 	}
 }else{
 	document.getElementById("srch").style.display = "none";
-	document.getElementById("theitems").style.display = "block";
-	document.getElementById("theitems").style.padding = "7";
+	document.getElementById("theitems").style.display = "flex";
 }
 var Words;
 function defaultData(){
@@ -481,7 +620,7 @@ if(!localStorage.db){
 				xhr.addEventListener("progress", function (evt) {
 					if (evt.lengthComputable) {
 						var percentComplete = evt.loaded / evt.total;
-						document.getElementById("div").innerHTML = "<p style=\"text-align:center;font-size:37px !important;width: 95%;margin: 0px !important;direction: ltr;color: #0008a5;\">"+Math.round(percentComplete*100)+"% Completed انتظار فرمایئے یہ لوڈنگ صرف پہلی بار ہوگا"+"</p>";
+						document.getElementById("div").innerHTML = "<div class='loading-panel'><div class='loading-spinner' aria-hidden='true'></div><div class='loading-title'>"+Math.round(percentComplete*100)+"%</div><div class='loading-sub'>انتظار فرمایئے، ڈیٹا لوڈ ہو رہا ہے۔ یہ صرف پہلی بار ہوگا۔</div></div>";
 						document.title = Math.round(percentComplete*100)+"% Completed انتظار فرمایئے یہ لوڈنگ صرف پہلی بار ہوگا";
 					}
 				}, false);
@@ -518,7 +657,7 @@ if(!localStorage.db){
 				xhr.addEventListener("progress", function (evt) {
 					if (evt.lengthComputable) {
 						var percentComplete = evt.loaded / evt.total;
-						document.getElementById("div").innerHTML = "<p style=\"text-align:center;font-size:37px !important;width: 95%;margin: 0px !important;direction: ltr;color: #0008a5;\">"+Math.round(percentComplete*100)+"% Completed انتظار فرمایئے یہ لوڈنگ صرف پہلی بار ہوگا"+"</p>";
+						document.getElementById("div").innerHTML = "<div class='loading-panel'><div class='loading-spinner' aria-hidden='true'></div><div class='loading-title'>"+Math.round(percentComplete*100)+"%</div><div class='loading-sub'>انتظار فرمایئے، ڈیٹا لوڈ ہو رہا ہے۔ یہ صرف پہلی بار ہوگا۔</div></div>";
 						document.title = Math.round(percentComplete*100)+"% Completed نیا ڈیٹا لوڈ ہورہا ہیں";
 					}
 				}, false);
@@ -566,28 +705,32 @@ if(!localStorage.db){
 			});
 }
 window.onscroll = function(){
-	if(window.scrollMaxY==window.scrollY){
-	if(document.getElementById("more")!=null){
-		document.getElementById("more").click()
+	var doc = document.documentElement;
+	if((window.innerHeight + window.scrollY) >= (doc.scrollHeight - 2)){
+		var more = document.getElementById("more");
+		if(more != null && more.style.display != "none"){
+			more.click();
 		}
 	}
 }
  function excs(data){
-		var txtToR = "|"+data.textContent;
-		var lclst = localStorage.searchT;
-		var nData = lclst.replace(txtToR,"");
-		localStorage.searchT = nData;
+		var term = data.textContent;
+		var parts = (localStorage.getItem("searchT") || "").split("|");
+		var dd = [];
+		var removed = false;
+		for (var k = 0; k < parts.length; k++) {
+			if (!removed && parts[k] === term) { removed = true; continue; }
+			if (parts[k] !== "") { dd.push(parts[k]); }
+		}
+		localStorage.setItem("searchT", dd.join("|"));
 		var tt = "";
 		var tt2 = "";
-        var dd = localStorage.getItem("searchT");
-        dd = dd.split("|")
-        for (i = 0; i < dd.length; i++) {
+        for (var i = 0; i < dd.length; i++) {
             tt += "<span id='hrf' oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</span>&nbsp;"
 			tt2 += "<menuitem oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</menuitem>"
         }
-		$(".searchTTE")[0].innerHTML = tt2;
-        $("#searchT")[0].innerHTML = tt;
-		
+		if($(".searchTTE")[0]){ $(".searchTTE")[0].innerHTML = tt2; }
+        if($("#searchT")[0]){ $("#searchT")[0].innerHTML = tt; }
  }
  function theFunc(){
 	if($("#div span[class='hidden']")[0] == undefined){
@@ -596,11 +739,80 @@ window.onscroll = function(){
 		$("#div span[class='hidden']")[0].setAttribute("class","show")
 		}
  }
+var ACCENT_CHARS = /[ًٌٍََُِِّْٰٓۡٔؒ]/g;
+function stripForSearch(s){
+	return String(s).replace(/<.*?>/g,"").replace(ACCENT_CHARS, "");
+}
+function makeRegex(pattern, flags){
+	try { return new RegExp(pattern, flags || ""); }
+	catch(e){
+		try { return new RegExp(String(pattern).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), flags || ""); }
+		catch(e2){ return null; }
+	}
+}
+function highlightMatch(item, re){
+	if(!re){ return item; }
+	var plain = stripForSearch(item);
+	var m = plain.match(re);
+	if(!m || !m[0]){ return item; }
+	var needle = m[0];
+	var rep = "<font class='st'>" + needle + "</font>";
+	if(/^<a/.test(item)){
+		return item.replace(/(.*\">)(.*)(<\/.*)/, function(all, p1, p2, p3){
+			if(p2.indexOf(needle) < 0){ return all; }
+			return p1 + p2.replace(needle, rep) + p3;
+		});
+	}
+	if(item.indexOf(needle) < 0){ return item; }
+	return item.replace(needle, rep);
+}
+function fixNumbers(html){
+	if(!html){ return html; }
+	return html.replace(/(<[^>]*>)|([0-9A-Za-z](?:[0-9A-Za-z=\/\-.,]*[0-9A-Za-z])+)/g, function(all, tag, num){
+		if(tag){ return tag; }
+		if(!/[0-9]/.test(num)){ return num; }
+		return "<span class='fatwa-no' dir='ltr'>" + num + "</span>";
+	});
+}
+function formatResult(item){
+	var s = String(item == null ? "" : item).trim();
+	if(!s){ return ""; }
+	s = s.replace(/^\s*(?:<p\b[^>]*>)+/i, "").replace(/(?:<\/p>\s*)+$/i, "").trim();
+	var q = s, a = "", dir = "auto";
+	var markers = ["&des", "--2--", "ترجمہ:"];
+	for(var i = 0; i < markers.length; i++){
+		var idx = s.indexOf(markers[i]);
+		if(idx >= 0){
+			q = s.slice(0, idx);
+			a = s.slice(idx + markers[i].length);
+			break;
+		}
+	}
+	if(!a && s.indexOf("&des") < 0 && !/^\s*<(span|div)\b/i.test(s)){
+		var m = s.match(/^([\s\S]*?)<span\b[^>]*>([\s\S]*)<\/span>\s*$/i);
+		if(m){ q = m[1]; a = m[2]; }
+	}
+	var qspan = q.match(/^\s*<span\b([^>]*)>/i);
+	if(qspan){
+		var dm = qspan[1].match(/\bdir\s*=\s*['"]?(ltr|rtl)['"]?/i);
+		if(dm){ dir = dm[1].toLowerCase(); }
+		q = q.replace(/^\s*<span\b[^>]*>/i, "");
+		a = a.replace(/<\/span>\s*$/i, "");
+	}
+	q = fixNumbers(q.trim());
+	a = fixNumbers(a.trim());
+	var html = "<p class='result-card' dir='" + dir + "'>";
+	if(q){ html += "<span class='theQ'>" + q + "</span>"; }
+	if(a){ html += "<span class='theA'>" + a + "</span>"; }
+	html += "</p>";
+	return html;
+}
  function filterItems(data,query) {
- query = new RegExp(query,"i");
-  return	data.filter(function(el) {
-		return query.test(el.replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))
-  })
+ var queryRe = makeRegex(query,"i");
+ if(!queryRe || !data || !data.length){ return []; }
+ return data.filter(function(el) {
+	return queryRe.test(stripForSearch(el));
+ });
 }
     function clmm() {
 	try{
@@ -622,53 +834,43 @@ window.onscroll = function(){
 		if(inp.includes("&")){
 			var j = inp.split("&")
 			for(i=0;i<j.length;i++){
-				Worda.push(filterItems(Words,j[i].split(".*")[0]))
+				Worda = Worda.concat(filterItems(Words,j[i].split(".*")[0]))
 			}
-			Worda = Worda.join().split(",")
 			Worda = [...new Set(Worda)];
 		}else{
 			Worda = filterItems(Words,inp.split(".*")[0]);
 			Worda = [...new Set(Worda)];
 		}
 		var theData = "";
+		var addedKey = {};
 		if(inp.includes("&")){
 				inpv = inp.split("&")
+			var addedKey = {};
 				for(j=0;j<inpv.length;j++){
 				inp = inpv[j].split(".*");
 				var mMatch = "";
 				for (i = 0; i < Worda.length; i++) {
 				aWords = Worda[i];
 				for(e=0;e<inp.length;e++){
-				theRag = new RegExp(inp[e],"i");
-					if(theRag.test(Worda[i].replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))){
+				theRag = makeRegex(inp[e],"i");
+					if(theRag && theRag.test(Worda[i].replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))){
 							mMatch = "true";
-							if(/^<a/.test(Worda[i])){
-								mWords = aWords.replace(Worda[i].replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0], "<font class='st'>" + Worda[i].replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0] + "</font>")
-								aWords = aWords.replace(/(.*\">)(.*)(<\/.*)/g,"$1"+mWords+"$3")
-							}else{
-								mWords = aWords.replace(Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0], "<font class='st'>" + Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0] + "</font>")
-								aWords = mWords
-							}
+							aWords = highlightMatch(aWords, theRag);
 					}else{
 						mMatch = "false";
 						break;
 					}
 				}
-				if(mMatch=="true"){
-							if(aWords.includes("&des")){
-										aWords = "<span class='theQ'>"+aWords.replace(/&des/,"</span><br>");
-								}else if(aWords.includes("--2--")){
-										aWords = "<span class='theQ'>"+aWords.replace("--2--","</span><br>");
-								}else if(aWords.includes("ترجمہ:")){
-										aWords = "<span class='theQ'>"+aWords.replace("ترجمہ:","</span><br>");
-								}
+				if(mMatch=="true" && !addedKey[Worda[i]]){
+							addedKey[Worda[i]] = true;
+														aWords = formatResult(aWords);
 							cnt += 1;
 							$("#cnt")[0].innerHTML = "Total Result: " + cnt
 							//Here 2
 							if(cnt%101==0){
-									theData += "[txtToSpan]<p>"+aWords+"</p>";
+									theData += "[txtToSpan]" + aWords;
 							}else{
-									theData += "<p>"+aWords+"</p>";
+									theData += aWords;
 							}
 					}
 				}
@@ -679,35 +881,24 @@ window.onscroll = function(){
 				for (i = 0; i < Worda.length; i++) {
 				aWords = Worda[i];
 				for(e=0;e<inp.length;e++){
-				var theRag = new RegExp(inp[e],"i");
-					if(theRag.test(Worda[i].replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))){
+				var theRag = makeRegex(inp[e],"i");
+					if(theRag && theRag.test(Worda[i].replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))){
 							mMatch = "true";
-							if(/^<a/.test(Worda[i])){
-								mWords = aWords.replace(Worda[i].replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0], "<font class='st'>" + Worda[i].replace(/<.*?>/g,"").replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0] + "</font>")
-								aWords = aWords.replace(/(.*\">)(.*)(<\/.*)/,"$1"+mWords+"$3")
-							}else{
-								mWords = aWords.replace(Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0], "<font class='st'>" + Worda[i].replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "").match(theRag,"i")[0] + "</font>")
-								aWords = mWords
-							}
+							aWords = highlightMatch(aWords, theRag);
 					}else{
 						mMatch = "false";
 						break;
 					}
 				}
-				if(mMatch=="true"){
-							if(aWords.includes("&des")){
-										aWords = "<span class='theQ'>"+aWords.replace(/&des/,"</span><br>");
-								}else if(aWords.includes("--2--")){
-										aWords = "<span class='theQ'>"+aWords.replace("--2--","</span><br>");
-								}else if(aWords.includes("ترجمہ:")){
-										aWords = "<span class='theQ'>"+aWords.replace("ترجمہ:","</span><br>");
-								}
+				if(mMatch=="true" && !addedKey[Worda[i]]){
+							addedKey[Worda[i]] = true;
+														aWords = formatResult(aWords);
 							cnt += 1;
 							$("#cnt")[0].innerHTML = "Total Result: " + cnt
 							if(cnt%101==0){
-									theData += "[txtToSpan]<p>"+aWords+"</p>";
+									theData += "[txtToSpan]" + aWords;
 							}else{
-									theData += "<p>"+aWords+"</p>";
+									theData += aWords;
 							}
 					}
 		}
@@ -718,15 +909,14 @@ window.onscroll = function(){
 }
 		if(cnt<=0){
 			document.getElementById("cnt").textContent = "Total Result: 0";
-			document.getElementById("div").innerHTML = "";
-			$("#div").html('<p style="text-align: center;">کوئی نتیجہ نہیں ملا</p>');
+			$("#div").html('<div class="empty-state"><div class="empty-title">کوئی نتیجہ نہیں ملا</div><div class="empty-sub">مختلف الفاظ یا آسان املا کے ساتھ دوبارہ کوشش کریں۔</div></div>');
 		}else{
 			theData = theData.replace("[txtToSpan]","<span class='hidden'>").replace(/\[txtToSpan\]/g,"</span><span class='hidden'>");
 			 $("#div").html("")
 			$("#div").append(theData)
 			if(cnt<101){
 			}else{
-			document.getElementById("div").innerHTML += '<div id="more" onclick="theFunc()" style="text-align: center;cursor: pointer;color: blue;text-decoration: underline;font-size: 21px;">مزید دکھایئے</div>';
+			document.getElementById("div").innerHTML += '<div id="more" class="more-btn" role="button" tabindex="0" onclick="theFunc()">مزید نتائج دکھایئں</div>';
 			}
 		}
 		 $("a").click(function (e) {
@@ -756,9 +946,11 @@ window.onscroll = function(){
         if ($("#cnt")[0].innerHTML != "") {
             var aa = parseInt($("#cnt")[0].innerHTML.substr(14));
             if (aa >= 800) {
-                var pp = prompt("رزلٹ بہت زیادہ ہیں اسلئے فلٹر کیلئے الفاظ ہیاں لکھے");
-                $("#txtR")[0].value = pp;
-                rns3()
+                			var pp = prompt("رزلٹ بہت زیادہ ہیں اسلئے فلٹر کیلئے الفاظ ہیاں لکھے");
+			if(pp !== null){
+				$("#txtR")[0].value = pp;
+				rns3();
+			}
             }
         }
     }
@@ -822,10 +1014,9 @@ window.onscroll = function(){
 		if(document.getElementById("more")!=null){
 			document.getElementById("more").style.display = "none";
 		}
-        $("br").remove()
         inp = $("#txtR").val()
         if (inp == "") {
-            $("p").css("display", "block")
+            $("#div p").css("display", "block")
         }
         str1 = "";
         str2 = "";
@@ -864,15 +1055,19 @@ window.onscroll = function(){
 		inp = inp.replace(/ة|ۃ/g, "(ة|ۃ)")
         inp = inp.replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "")
         inp = inp.replace(" ", ".*")
-        var reg = new RegExp(inp, "i");
-        $('p').each(function (i) {
+        var reg = makeRegex(inp, "i");
+        if(reg == null){
+            $("#cnt")[0].innerHTML = "Total Result: 0";
+            return;
+        }
+        $('#div p').each(function (i) {
             if (reg.test($(this).text().replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, ""))) {
                 $(this).css("display", "block")
             } else {
                 $(this).css("display", "none");
             }
         });
-        var cnt = $("p[style*='display: block;']").length
+        var cnt = $("#div p").filter(function(){ return this.style.display === "block"; }).length
         $("#cnt")[0].innerHTML = "Total Result: " + cnt
 
     }
@@ -924,35 +1119,16 @@ window.onscroll = function(){
 		if(inp.includes("!")){
 			inp = inp.replaceAll("!","")
 			document.getElementById("dpsrch").checked = false;
-			document.getElementById("engsrch").checked = "checked";
+			document.getElementById("engsrch").checked = true;
 		}
-        if ($("#engsrch:checked").length == 0) {
-            dt = "";
-            $("#txtH").val(inp);
-            dt = inp
-                aa = a.split("|");
-                for (i = 0; i < aa.length; i++) {
-                    aaa = aa[i].split("-")
-					var gla = new RegExp(aaa[0].replaceAll("/","\|"),'i')
-					if(dt.match(gla)!=null){
-							var mking = "\\b"+aaa[0].replaceAll("/","\|")+"\\b";
-							var ala = new RegExp(mking,'i')
-                            dt = dt.replace(ala,aaa[1])
-                    }
-                }
-				inp = inp.replace(inp, dt)
-                datam()
-                rns();
-        } else {
-			datam()
-			rns();
-        };
+        datam();
+        rns();
         var aas = document.getElementsByClassName("chkbb");
         for (i = 0; i < aas.length; i++) {
             if (aas[i].children[0].checked) {
-                aas[i].style.background = "#0de90d"
+                aas[i].classList.add("is-active");
             } else {
-                aas[i].style.background = "#e6dddd"
+                aas[i].classList.remove("is-active");
             }
         }
     };
@@ -973,8 +1149,8 @@ window.onscroll = function(){
         params += ', status=no';
         params += ', toolbar=no';
         newwin = window.open(url, 'Allaahh ho akbar', params);
-        if (window.focus) {
-            newwin.focus()
+        if (newwin && window.focus) {
+            newwin.focus();
         }
         return false;
     }
@@ -1015,6 +1191,7 @@ if (!String.prototype.replaceLast) {
     }
 
     function rns() {
+        if(!Words || !Words.length){ return; }
         if ($("#dpsrch:checked").length > 0) {
             $("#engsrch").prop("checked", false);
         }
@@ -1069,7 +1246,7 @@ if (!String.prototype.replaceLast) {
 			$("#txtR").prop("disabled", true);
             $("#txtR").css("opacity", ".4");
         } else {
-            $("#div").html('<p style="text-align: center;font-size: 170% !important;">تلاش ہورہی ہیں</p>');
+            $("#div").html('<div class="loading-panel"><div class="loading-spinner" aria-hidden="true"></div><div class="loading-sub">تلاش جاری ہے…</div></div>');
             str1 = "";
             str2 = "";
 
@@ -1096,7 +1273,7 @@ if (!String.prototype.replaceLast) {
 			inp = inp.replaceAll(" ", ".*")
             console.log("اللہ اکبر کبیرا")
             if ($("#dpsrch:checked").length != 0) {
-					synonoms()
+					if(typeof synonoms === "function"){ synonoms(); }
 					//console.log(inp)
                     inp = inp.trim();
                     clmm()
@@ -1118,17 +1295,17 @@ if (!String.prototype.replaceLast) {
     function firstME() {
 		if(window.navigator.userAgent.match(/firefox/i)==null){
 			document.getElementById("mymenu").style.display="none";
-			document.getElementById("searchT").style.display = "block"
+			document.getElementById("searchT").style.display = "flex"
 		}
 		if(location.href.includes("Quran")||location.href.includes("quran")){
 			document.getElementById("dpsrch").checked = false
 		}else if(location.href.includes("Lughat")){
 			document.getElementById("dpsrch").checked = false
-			document.getElementById("engsrch").checked = "checked"
-			document.getElementsByTagName("style")[0].innerHTML += "p{font-family:'inherit !important';padding-top:3px;padding-bottom:2px;}"
+			document.getElementById("engsrch").checked = true
+			document.getElementsByTagName("style")[1].innerHTML += "p{font-family:inherit !important;padding-top:3px;padding-bottom:2px;}"
 		}
 		if(location.href.includes("Hadith")||location.href.includes("hadith")){
-			document.getElementsByTagName("style")[0].innerHTML += "p{font-size:19px !important;word-spacing:2px !important;}.theQ{font-family:'muhammadi quranic font',arial !important;font-size:21;}"
+			document.getElementsByTagName("style")[1].innerHTML += "p{font-size:19px !important;word-spacing:2px !important;}.theQ{font-family:'muhammadi quranic font',arial !important;font-size:21px !important;}"
 			document.getElementById("dpsrch").checked = false
 		}
         document.getElementsByClassName("chkbb")[0].onclick = function () {
@@ -1144,8 +1321,15 @@ if (!String.prototype.replaceLast) {
             document.getElementsByClassName("chkbb")[3].children[0].click();
         }
 		document.getElementsByClassName("chkbb")[4].onclick = function () {
-			document.getElementsByClassName("chkbb")[4].style.background = "rgb(13, 233, 13) none repeat scroll 0% 0%";
             document.getElementsByClassName("chkbb")[4].children[0].click();
+        }
+        var cbs = document.getElementsByClassName("chkbb");
+        for (var ci = 0; ci < cbs.length; ci++) {
+            if (cbs[ci].children[0] && cbs[ci].children[0].checked) {
+                cbs[ci].classList.add("is-active");
+            } else {
+                cbs[ci].classList.remove("is-active");
+            }
         }
     }
 </script>
