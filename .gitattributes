@@ -2,3 +2,4 @@
 *.AM filter=lfs diff=lfs merge=lfs -text
 deoband_qa.json filter=lfs diff=lfs merge=lfs -text
 eng/0deobandEngAll.html filter=lfs diff=lfs merge=lfs -text
+darulifta_deoband_qa.json filter=lfs diff=lfs merge=lfs -text
