@@ -1,15 +1,30 @@
-<html manifest="maktab.appcache">
+<!DOCTYPE html>
+<html lang="ur">
 <head>
-<title>Maktabatullah Maktaba Jibreel Advance Search Engine with Regular expression</title>
-<meta name="Description" content="Maktabatullah regex(regular expression) searching engine for Maktaba Jibreel مکتبہ جبریل سرچ (تلاش)">
-<meta name="Keywords" content="Maktabatullah,Fatawa and fiqha search,maktaba jibreel search engine,islamic search engine,fatwa search,fatawa' fatwa and fiqha advance with regex search engine">
-<script src="jquery.min.js"></script>
-<meta content="text/html; charset=utf-8" http-equiv=Content-Type>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darul Ifta Deoband Fatawa Search Engine — دارالافتاء دیوبند فتاویٰ تلاش انجن</title>
+<meta name="description" content="Offline-first Darul Ifta Deoband Fatawa search engine covering 46,797 authentic Urdu and English Q&amp;As with diacritic-insensitive matching, Urdu synonym expansion, and regular expression search.">
+<meta name="keywords" content="Darul Ifta Deoband, Darul Uloom Deoband, Fatawa search, Fatwa archive, Hanafi fiqh, Urdu fatawa, English fatwa, Islamic Q&amp;A, offline search engine, regex search, Maktabatullah, دارالافتاء دیوبند, فتاویٰ سرچ">
+<meta name="author" content="Yasin Ullah (Maktabatullah)">
+<meta name="application-name" content="Darul Ifta Deoband Search">
+<meta name="theme-color" content="#0b57d0">
+<link rel="canonical" href="https://yasinullah.github.io/Maktabatullah-0Deoband/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darul Ifta Deoband Search">
+<meta property="og:title" content="Darul Ifta Deoband Fatawa Search Engine — دارالافتاء دیوبند فتاویٰ تلاش انجن">
+<meta property="og:description" content="Search 46,797 Urdu and English Fatawa from Darul Uloom Deoband offline in your browser with regex, Urdu synonym, and diacritic-insensitive search.">
+<meta property="og:url" content="https://yasinullah.github.io/Maktabatullah-0Deoband/">
+<meta property="og:image" content="https://yasinullah.github.io/Maktabatullah-0Deoband/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Darul Ifta Deoband Fatawa Search Engine">
+<meta name="twitter:description" content="Offline-first search across 46,797 Urdu &amp; English Fatawa from Darul Uloom Deoband with regex and Urdu synonym support.">
+<meta name="twitter:image" content="https://yasinullah.github.io/Maktabatullah-0Deoband/icon.png">
+<script src="jquery.min.js"></script>
 <script src="localforage.js"></script>
 <script src="eng_ur_db.js"></script>
 <script src="fatawa.js"></script>
-<link rel="icon" type="image/ico" href="icon.png" />
+<link rel="icon" type="image/png" href="icon.png" />
 <style media="not all">
 #mymenu{
 	display:none;
@@ -461,14 +476,14 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);
 </head>
 
 <body onload="searchTT();firstME();">
-<h1 class="sr-only">مکتبہ جبریل — مکتبۃ اللہ تلاش انجن</h1>
+<h1 class="sr-only">دارالافتاء دیوبند فتاویٰ تلاش انجن — Darul Ifta Deoband Offline Search Engine</h1>
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
-      <img src="icon.png" alt="" class="brand-logo" width="42" height="42">
+      <img src="icon.png" alt="Darul Ifta Deoband Search" class="brand-logo" width="42" height="42">
       <div class="brand-text">
-        <span class="brand-name">مکتبہ جبریل</span>
-        <span class="brand-sub">Maktabatullah Search Engine</span>
+        <span class="brand-name">دارالافتاء دیوبند</span>
+        <span class="brand-sub">Offline Fatawa &amp; Regex Search</span>
       </div>
     </div>
     <span id="datasetBadge" class="header-badge">Darul Ifta Deoband</span>
@@ -494,8 +509,8 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);
 
   <section class="toolbar" aria-label="تلاش کے اختیارات">
     <div class="toolbar-head">
-      <span id="cnt">Maktabatullah a maktaba Jibreel search Engine</span>
-      <span id="hlp"><a target="_blank" rel="noopener" title="مدد حاصل کرنے کیلئے یہاں کلک کریں" onmouseover="document.getElementById('cnt').textContent='مدد حاصل کرنے کیلئے یہاں کلک کریں'" onmouseleave="document.getElementById('cnt').textContent='Maktabatullah a maktaba Jibreel search Engine'" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH">?</a></span>
+      <span id="cnt">دارالافتاء دیوبند — اردو و انگریزی فتاویٰ سرچ انجن</span>
+      <span id="hlp"><a target="_blank" rel="noopener" title="مدد حاصل کرنے کیلئے یہاں کلک کریں" onmouseover="document.getElementById('cnt').textContent='مدد حاصل کرنے کیلئے یہاں کلک کریں'" onmouseleave="document.getElementById('cnt').textContent='دارالافتاء دیوبند — اردو و انگریزی فتاویٰ سرچ انجن'" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH">?</a></span>
     </div>
     <div id="theitems">
       <div class="chip-row">
@@ -697,7 +712,7 @@ function theRand(){
 		picked.add(idx);
 		theData += formatResult(pool[idx]);
 	}
-	document.getElementById("div").innerHTML = "<div class='welcome-note'><div class='welcome-title'>مکتبہ جبریل میں خوش آمدید</div><div class='welcome-text'>اوپر تلاش بار میں اپنے الفاظ یا سوال لکھیں۔ تلاش کا دائرہ اور اختیارات منتخب کرنے کیلئے نیچے دیئے گئے بٹن استعمال کریں۔</div></div><div class='section-label'>نمونہ سوالات</div>" + theData;
+	document.getElementById("div").innerHTML = "<div class='welcome-note'><div class='welcome-title'>دارالافتاء دیوبند فتاویٰ سرچ انجن میں خوش آمدید</div><div class='welcome-text'>یہ دارالعلوم دیوبند کے مستند اردو اور انگریزی فتاویٰ کی تیز رفتار آف لائن تلاش کیلئے بنایا گیا ہے۔ پہلی بار لوڈ ہونے کے بعد پورا ذخیرہ آپ کے براؤزر میں محفوظ رہتا ہے، اور آپ اعراب، مترادف الفاظ اور ریگولر ایکسپریشن (Regex) کے ساتھ فوری تلاش کر سکتے ہیں۔</div></div><div class='section-label'>نمونہ سوالات</div>" + theData;
 	bindResultLinks();
 	$("#div").prepend("<a class='mblV' target='_blank' rel='noopener' href='https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH'><p>استعمال کرنے کا طریق اور مزید معلومات کیلئے کلک کریں</p></a>");
 }
@@ -862,8 +877,8 @@ function markDatabaseReady(){
 	removeLoadingOverlay();
 	document.getElementById("txt").placeholder = " تلاش یہاں سے شروع کریں";
 	document.getElementById("txt").style.opacity = "1";
-	document.getElementById("cnt").textContent = "Maktabatullah a maktaba Jibreel search Engine";
-	document.title = "Maktabatullah Maktaba Jibreel Advance Search Engine with Regular expression (Regex) مکتبہ جبریل سرچ";
+	document.getElementById("cnt").textContent = "دارالافتاء دیوبند — اردو و انگریزی فتاویٰ سرچ انجن";
+	document.title = "Darul Ifta Deoband Fatawa Search Engine — دارالافتاء دیوبند فتاویٰ تلاش انجن";
 	updateDatasetBadge();
 	theRand();
 }
