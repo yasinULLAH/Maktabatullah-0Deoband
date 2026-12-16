@@ -555,7 +555,8 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);
 </html>
 <script>
 var DEFAULT_DATA_URL = "darulifta_deoband_qa.json";
-var DB_CACHE_VERSION = "4";
+var DATA_MANIFEST_URL = "data/manifest.json";
+var DB_CACHE_VERSION = "5";
 var PAGE_BATCH_SIZE = 100;
 var currentLang = "all";
 var Words = [];
@@ -653,7 +654,14 @@ function buildCompactRecords(raw){
 	return out;
 }
 
+function isLfsPointer(raw){
+	return typeof raw === "string" && /^version https:\/\/git-lfs\.github\.com\/spec\/v1/m.test(raw);
+}
+
 function parseDataset(raw){
+	if(isLfsPointer(raw)){
+		return { items: [], cachePayload: "", isLfsPointer: true };
+	}
 	try{
 		var compact = buildCompactRecords(raw);
 		if(compact){
@@ -672,7 +680,7 @@ function parseDataset(raw){
 				item._s = stripForSearch(item.q + " " + item.a + " " + item.f + " " + item.c);
 				items[i] = item;
 			}
-			return { items: items, cachePayload: JSON.stringify(compact) };
+			return { items: items, cachePayload: typeof raw === "string" ? raw : JSON.stringify(compact) };
 		}
 	}catch(e){}
 	var text = typeof raw === "string" ? raw : String(raw || "");
@@ -739,8 +747,17 @@ function dataC(elem){
 		true
 	);
 	function finishLoad(raw, fromCache){
-		removeLoadingOverlay();
 		var parsed = parseDataset(raw);
+		if(parsed.isLfsPointer){
+			loadChunksFromManifest(function(combined){
+				finishLoad(combined, false);
+			}, function(){
+				removeLoadingOverlay();
+				document.getElementById("div").innerHTML = "<div class='empty-state'><div class='empty-title'>ڈیٹا لوڈ نہیں ہو سکا</div><div class='empty-sub'>" + escapeHtml(loada) + "</div></div>";
+			});
+			return;
+		}
+		removeLoadingOverlay();
 		Words = parsed.items;
 		updateDatasetBadge();
 		if(!fromCache){
@@ -883,6 +900,93 @@ function markDatabaseReady(){
 	theRand();
 }
 
+function showLoadingFinalizing(){
+	var heading = document.getElementById("loadHeading");
+	var pctEl = document.getElementById("loadPct");
+	var bar = document.getElementById("loadBar");
+	var metaEl = document.getElementById("loadMeta");
+	var cntEl = document.getElementById("cnt");
+	if(heading){ heading.textContent = "ڈیٹا تیار اور محفوظ کیا جا رہا ہے…"; }
+	if(pctEl){ pctEl.textContent = "100%"; }
+	if(bar){ bar.classList.remove("is-indeterminate"); bar.style.width = "100%"; }
+	if(metaEl){ metaEl.textContent = "براہ کرم چند سیکنڈ انتظار فرمائیں…"; }
+	if(cntEl){ cntEl.textContent = "ڈیٹا تیار کیا جا رہا ہے…"; }
+}
+
+function loadChunksFromManifest(onSuccess, onError){
+	$.ajax({
+		url: DATA_MANIFEST_URL,
+		dataType: "json",
+		error: onError,
+		success: function(manifest){
+			if(!manifest || !Array.isArray(manifest.chunks) || !manifest.chunks.length){
+				onError();
+				return;
+			}
+			var chunks = manifest.chunks;
+			var totalBytes = manifest.totalBytes || 0;
+			var loadedBase = 0;
+			var combined = [];
+			var idx = 0;
+			function nextChunk(){
+				if(idx >= chunks.length){
+					onSuccess(combined);
+					return;
+				}
+				var ch = chunks[idx];
+				var chUrl = ch.url || ch;
+				var chBytes = ch.bytes || 0;
+				$.ajax({
+					xhr: function(){
+						var xhr = new window.XMLHttpRequest();
+						xhr.addEventListener("progress", function(evt){
+							var cur = evt.loaded || 0;
+							if(chBytes > 0 && cur > chBytes){ cur = chBytes; }
+							updateLoadingProgress(loadedBase + cur, totalBytes);
+						}, false);
+						return xhr;
+					},
+					url: chUrl,
+					dataType: "text",
+					error: onError,
+					success: function(text){
+						try{
+							var arr = JSON.parse(text);
+							if(Array.isArray(arr)){
+								for(var k = 0; k < arr.length; k++){ combined.push(arr[k]); }
+							}
+						}catch(e){
+							onError();
+							return;
+						}
+						loadedBase += chBytes;
+						updateLoadingProgress(loadedBase, totalBytes);
+						idx++;
+						nextChunk();
+					}
+				});
+			}
+			nextChunk();
+		}
+	});
+}
+
+function loadSingleDataUrl(url, onSuccess, onError){
+	$.ajax({
+		xhr: function () {
+			var xhr = new window.XMLHttpRequest();
+			xhr.addEventListener("progress", function (evt) {
+				updateLoadingProgress(evt.loaded || 0, evt.lengthComputable ? evt.total : 0);
+			}, false);
+			return xhr;
+		},
+		url: url,
+		dataType: "text",
+		error: onError,
+		success: onSuccess
+	});
+}
+
 function loadDatabaseFromNetwork(){
 	renderLoadingPanel(
 		"انتظار فرمائیں، فتاویٰ کا نیا ڈیٹا لوڈ ہو رہا ہے",
@@ -892,40 +996,28 @@ function loadDatabaseFromNetwork(){
 	);
 	var cntEl = document.getElementById("cnt");
 	if(cntEl){ cntEl.textContent = "پہلی بار ڈیٹا لوڈ ہو رہا ہے…"; }
-	$.ajax({
-		xhr: function () {
-			var xhr = new window.XMLHttpRequest();
-			xhr.addEventListener("progress", function (evt) {
-				updateLoadingProgress(evt.loaded || 0, evt.lengthComputable ? evt.total : 0);
-			}, false);
-			return xhr;
-		},
-		url: DEFAULT_DATA_URL,
-		dataType: "text",
-		error: function(){
-			removeLoadingOverlay();
-			document.getElementById("cnt").textContent = "ڈیٹا لوڈ کرنے میں خرابی";
-			document.getElementById("div").innerHTML = "<div class='empty-state'><div class='empty-title'>ڈیٹا لوڈ نہیں ہو سکا</div><div class='empty-sub'>براہ کرم لوکل سرور کے ذریعے صفحہ کھولیں اور دوبارہ کوشش کریں۔</div><button type='button' class='more-btn' onclick='location.reload()'>دوبارہ کوشش کریں</button></div>";
-		},
-		success: function (data) {
-			var heading = document.getElementById("loadHeading");
-			var pctEl = document.getElementById("loadPct");
-			var bar = document.getElementById("loadBar");
-			var metaEl = document.getElementById("loadMeta");
-			if(heading){ heading.textContent = "ڈیٹا تیار اور محفوظ کیا جا رہا ہے…"; }
-			if(pctEl){ pctEl.textContent = "100%"; }
-			if(bar){ bar.classList.remove("is-indeterminate"); bar.style.width = "100%"; }
-			if(metaEl){ metaEl.textContent = "براہ کرم چند سیکنڈ انتظار فرمائیں…"; }
-			if(cntEl){ cntEl.textContent = "ڈیٹا تیار کیا جا رہا ہے…"; }
-			setTimeout(function(){
-				var parsed = parseDataset(data);
-				Words = parsed.items;
-				localforage.setItem("Data", parsed.cachePayload).then(function(){
-					localStorage.db = DB_CACHE_VERSION;
-				}).catch(function(){});
-				markDatabaseReady();
-			}, 30);
-		}
+	function handleFail(){
+		removeLoadingOverlay();
+		document.getElementById("cnt").textContent = "ڈیٹا لوڈ کرنے میں خرابی";
+		document.getElementById("div").innerHTML = "<div class='empty-state'><div class='empty-title'>ڈیٹا لوڈ نہیں ہو سکا</div><div class='empty-sub'>براہ کرم لوکل سرور کے ذریعے صفحہ کھولیں اور دوبارہ کوشش کریں۔</div><button type='button' class='more-btn' onclick='location.reload()'>دوبارہ کوشش کریں</button></div>";
+	}
+	function finalizePayload(rawData){
+		showLoadingFinalizing();
+		setTimeout(function(){
+			var parsed = parseDataset(rawData);
+			if(parsed.isLfsPointer || !parsed.items.length){
+				handleFail();
+				return;
+			}
+			Words = parsed.items;
+			localforage.setItem("Data", parsed.cachePayload).then(function(){
+				localStorage.db = DB_CACHE_VERSION;
+			}).catch(function(){});
+			markDatabaseReady();
+		}, 30);
+	}
+	loadChunksFromManifest(finalizePayload, function(){
+		loadSingleDataUrl(DEFAULT_DATA_URL, finalizePayload, handleFail);
 	});
 }
 
