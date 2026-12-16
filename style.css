@@ -1,0 +1,12 @@
+p {
+    background: #a0f6a0;
+    font-family: jameel noori nastaleeq;
+    word-spacing: 3px;
+    font-size: 19px;
+    padding: 12;
+}
+span {
+    display: block;
+    background: #edf6ea;
+    padding: 8;
+}
