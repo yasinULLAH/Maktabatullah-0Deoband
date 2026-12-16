@@ -1,0 +1,30 @@
+*Assalamu Alaikum wa Rahmatullahi wa Barakatuh* 🌙
+
+Sharing a fast, *offline-capable Darul Ifta Deoband Fatawa Search Engine* I built so you can search authentic Islamic rulings anytime—even without internet after the first load.
+
+🔗 *Open App:*
+https://yasinullah.github.io/Maktabatullah-0Deoband/
+
+📚 *What’s Inside:*
+• *46,797 authentic Fatawa & Q&As* from Darul Uloom Deoband
+• *38,022 Urdu* + *8,775 English* rulings in one place
+• *Fatwa numbers, categories, dates & direct Darul Ifta source links*
+
+⚡ *Key Features:*
+• *Offline-First:* Loads once and saves in your browser so future searches are instant & offline
+• *Smart Urdu Search:* Automatically ignores diacritics (اعراب), normalizes spelling variants, and supports *Urdu synonym search* (مترادف الفاظ)
+• *Bilingual & Regex Support:* Filter by *All / اردو / English*, filter within results, and run advanced Regex queries
+
+──────────────────────
+
+*دارالافتاء دیوبند — آف لائن فتاویٰ سرچ انجن* 📖
+
+دارالعلوم دیوبند کے *46,797 مستند اردو اور انگریزی فتاویٰ* اب ایک ہی جگہ پر تیز رفتار سرچ انجن کی صورت میں دستیاب ہیں۔
+
+✅ پہلی بار لوڈ ہونے کے بعد پورا ڈیٹا آپ کے براؤزر میں محفوظ ہو جاتا ہے، جس کے بعد بغیر انٹرنیٹ کے بھی فوری تلاش ممکن ہے۔
+✅ اعراب کو نظر انداز کرنے، مترادف الفاظ اور ریگولر ایکسپریشن (Regex) کے ساتھ تلاش کی سہولت۔
+✅ فتویٰ نمبر، موضوع/کیٹیگری، تاریخ اور اصل دارالافتاء لنک کی سہولت۔
+
+🔗 *لنک:* https://yasinullah.github.io/Maktabatullah-0Deoband/
+
+_Please share with others as Sadaqah Jariyah and remember in your Duas._ 🤲
