@@ -1,6 +1,6 @@
 # Darul Ifta Deoband — Offline Fatawa Search Engine
 
-An offline-first browser search engine for **46,797** Urdu and English Fatawa (Q&A) from **Darul Uloom Deoband (Darul Ifta)**, powered by client-side IndexedDB caching (`localforage`), Urdu synonym expansion, diacritic-insensitive matching, and regular expression (Regex) search.
+An offline-first browser search engine for **66,069 unique** (**70,282 total**) Urdu, English, and Hindi Fatawa (Q&A) from **Darul Uloom Deoband (Darul Ifta)**, powered by client-side IndexedDB caching (`localforage`), Urdu synonym expansion, diacritic-insensitive matching, and regular expression (Regex) search.
 
 **Live Site:** https://yasinullah.github.io/Maktabatullah-0Deoband/
 
@@ -8,12 +8,11 @@ An offline-first browser search engine for **46,797** Urdu and English Fatawa (Q
 
 Designed for researchers, students, and everyday readers who want fast, offline, bilingual access to Darul Ifta Deoband rulings without relying on slow online round-trips for every query. Once loaded on the first visit, the compacted Q&A index is cached locally in the browser's IndexedDB so subsequent visits and searches run instantaneously.
 
-## Dataset (`darulifta_deoband_qa.json`)
+## Dataset (`darulifta_deoband_qa.json` / `.jsonl` & `data/fatawa_*.json`)
 
-- **46,797** unique Fatawa (`51,010` raw records with `4,213` marked duplicates automatically excluded)
-  - **38,022** Urdu Q&As
-  - **8,775** English Q&As
-- Includes Fatwa numbers (`23,931`), categories/topics (`25,756`), dates (`15,444`), and direct links to the original rulings on `darulifta-deoband.com` (`25,756`).
+- **66,069** unique Fatawa (`70,282` total records with `4,213` marked duplicates automatically excluded)
+- Includes Fatwa numbers, categories/topics, dates, and direct links to `darulifta-deoband.com` where available.
+- **Sync from public release:** run `py -3 update_from_release.py --download` to fetch the latest `darulifta_deoband_qa.jsonl` from `Islamic-Fatwa-QA-Corpus` `data-latest` release and rebuild `data/fatawa_*.json` + `data/manifest.json`.
 
 ## Features
 
