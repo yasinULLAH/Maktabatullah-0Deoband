@@ -294,7 +294,9 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);
 .card-act-btn.is-saved{background:var(--primary);border-color:var(--primary);color:#fff;}
 [data-theme="dark"] .card-act-btn.is-saved{color:#0c172b;}
 
-.fatwa-no{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:Calibri,"Segoe UI",Tahoma,sans-serif;font-size:.84em;line-height:1.45;font-weight:600;letter-spacing:.2px;color:var(--text-secondary);background:var(--surface-soft);border:1px solid var(--border);border-radius:6px;padding:0 6px;margin:0 4px;vertical-align:baseline;}
+.fatwa-no{display:inline-block;unicode-bidi:isolate;white-space:nowrap;font-family:Calibri,"Segoe UI",Tahoma,sans-serif;font-size:.84em;line-height:1.45;font-weight:600;letter-spacing:.2px;color:var(--text-secondary);background:var(--surface-soft);border:1px solid var(--border);border-radius:6px;padding:0 6px;margin:0 4px;vertical-align:baseline;}
+.fatwa-no[dir="rtl"],.fatwa-pill[dir="rtl"]{direction:rtl;unicode-bidi:isolate;letter-spacing:0;}
+.fatwa-no[dir="ltr"],.fatwa-pill[dir="ltr"]{direction:ltr;unicode-bidi:isolate;}
 .st{background:var(--highlight);color:inherit;padding:0 .12em;border-radius:4px;font-weight:inherit;text-decoration:none !important;box-shadow:0 0 0 1px var(--highlight-ring) inset;}
 .st .fatwa-no{background:transparent;border-color:transparent;padding:0;margin:0;color:inherit;}
 #div .mblV{display:none;}
@@ -969,8 +971,20 @@ function matchesCategoryFilter(item){
 	return isRecordObject(item) && item.c === currentCategory;
 }
 
+/* Convert Urdu/Arabic-Indic digits (۰-۹ / ٠-٩) to ASCII digits (0-9) */
+function toAsciiDigits(s){
+	return String(s == null ? "" : s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function(ch){
+		var code = ch.charCodeAt(0);
+		return String(code >= 0x06F0 ? code - 0x06F0 : code - 0x0660);
+	});
+}
+/* Pick bidi direction for a fatwa number: tokens containing Urdu/Arabic script
+   (e.g. "878=878/م" or "۳۱۹/") must render in RTL reading order like the source. */
+function fatwaNoDir(value){
+	return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(String(value == null ? "" : value)) ? "rtl" : "ltr";
+}
 function stripForSearch(s){
-	return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(ACCENT_CHARS, "");
+	return toAsciiDigits(String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(ACCENT_CHARS, ""));
 }
 
 function getSearchText(item, scope){
@@ -1555,7 +1569,7 @@ function openReaderWithList(list, index){
 		aHtml = fixNumbers(aHtml.trim());
 		var meta = [];
 		if(item.c){ meta.push('<button type="button" class="meta-pill meta-cat" onclick="closeReader();selectCategory(\'' + escapeHtml(item.c).replace(/&#39;/g, "\\&#39;") + '\')">' + escapeHtml(item.c) + '</button>'); }
-		if(item.f){ meta.push('<span class="meta-pill" dir="ltr">' + escapeHtml(item.f) + '</span>'); }
+		if(item.f){ meta.push('<span class="meta-pill fatwa-pill" dir="' + fatwaNoDir(item.f) + '">' + escapeHtml(item.f) + '</span>'); }
 		if(item.dt){ meta.push('<span class="meta-pill" dir="ltr">' + escapeHtml(item.dt) + '</span>'); }
 		if(item.u && /^https?:\/\//i.test(item.u)){
 			var linkLabel = dir === "ltr" ? "View on Darul Ifta ↗" : "دارالافتاء پر دیکھیں ↗";
@@ -2400,7 +2414,7 @@ function highlightHtmlChunk(html, re){
 		for(var c = 0; c < chunk.length; c++){
 			var ch = chunk.charAt(c);
 			if(!ACCENT_SINGLE.test(ch)){
-				strippedChars.push(ch);
+				strippedChars.push(toAsciiDigits(ch));
 				indexMap.push(c);
 			}
 		}
@@ -2450,10 +2464,16 @@ function highlightMatch(item, re){
 
 function fixNumbers(html){
 	if(!html){ return html; }
-	return html.replace(/(<[^>]*>|&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);)|([0-9A-Za-z](?:[0-9A-Za-z=\/\-.,]*[0-9A-Za-z])+)/g, function(all, tag, num){
+	/* Wrap numeric / fatwa-number tokens (including Urdu digits and attached Urdu
+	   letters such as "878=878/م") so each stays an intact bidi-isolated unit. */
+	return html.replace(/(<[^>]*>|&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);)|([0-9\u0660-\u0669\u06F0-\u06F9][0-9A-Za-z\u0621-\u064A\u0671-\u06D3\u0660-\u0669\u06F0-\u06F9=\/\-.,]*)/g, function(all, tag, num){
 		if(tag){ return tag; }
-		if(!/[0-9]/.test(num)){ return num; }
-		return "<span class='fatwa-no' dir='ltr'>" + num + "</span>";
+		if(!num){ return all; }
+		var trail = "";
+		var tm = num.match(/[.,=\-]+$/);
+		if(tm){ trail = tm[0]; num = num.slice(0, num.length - trail.length); }
+		if(!num || !/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(num)){ return all; }
+		return "<span class='fatwa-no' dir='" + fatwaNoDir(num) + "'>" + num + "</span>" + trail;
 	});
 }
 
@@ -2479,7 +2499,7 @@ function formatResult(item, regs, listRef, listIdx){
 		aHtml = fixNumbers(aHtml.trim());
 		var metaParts = [];
 		if(item.c){ metaParts.push('<button type="button" class="meta-pill meta-cat" data-action="cat" data-cat="' + escapeHtml(item.c) + '">' + escapeHtml(item.c) + '</button>'); }
-		if(item.f){ metaParts.push('<span class="meta-pill" dir="ltr">' + escapeHtml(item.f) + '</span>'); }
+		if(item.f){ metaParts.push('<span class="meta-pill fatwa-pill" dir="' + fatwaNoDir(item.f) + '">' + escapeHtml(item.f) + '</span>'); }
 		if(item.dt){ metaParts.push('<span class="meta-date" dir="ltr">' + escapeHtml(item.dt) + '</span>'); }
 		var actHtml = '<span class="card-actions">' +
 			'<button type="button" class="card-act-btn" data-action="read" data-rid="' + rid + '">مطالعہ</button>' +
@@ -2569,7 +2589,7 @@ function renderNextBatch(){
 /* Sorting & Relevance Scoring */
 function parseFatwaNum(f){
 	if(!f){ return 0; }
-	var m = String(f).match(/\d+/);
+	var m = toAsciiDigits(String(f)).match(/\d+/);
 	return m ? parseInt(m[0], 10) : 0;
 }
 function parseDateVal(dt){
@@ -2630,7 +2650,7 @@ function clmm(runId, startTime, rawQuery){
 	var matchedEntries = [];
 	var rawClean = stripForSearch(String(rawQuery || "").trim());
 	try{
-		var expr = String(inp || "");
+		var expr = toAsciiDigits(String(inp || ""));
 		if(document.getElementById("ch") && document.getElementById("ch").checked){
 			expr = expr.replace(/ؤ|و/g, "(و|ؤ)");
 			expr = expr.replace(/ك|ک/g, "(ك|ک)");
