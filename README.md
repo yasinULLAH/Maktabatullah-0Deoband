@@ -16,11 +16,15 @@ Designed for researchers, students, and everyday readers who want fast, offline,
 
 ## Features
 
+- **Offline-First PWA:** Installable on desktop and mobile. A service worker caches the app shell and a persistent IndexedDB copy of the full dataset is saved on first load, so searches work completely without internet afterwards.
 - **Full-Screen First-Time Loader:** Progress bar with downloaded size / percentage and clear Urdu status messages on initial cache setup.
 - **Diacritic-Insensitive Search:** Ignores Arabic/Urdu tashkeel and normalizes character variants (`ا/آ/أ/إ`, `ک/ك`, `ی/ي/ى`, `ہ/ھ/ة/ۃ`, `و/ؤ`).
 - **Urdu Synonym Expansion:** Expands common fiqhi/Urdu synonyms automatically via `fatawa.js`.
 - **Regex & Multi-Term Filtering:** Supports Urdu punctuation shortcuts, OR (`&`) / word-group (`/`) queries, and secondary instant filtering within results.
-- **Language Filter:** Switch anytime between `تمام` (All), `اردو` (Urdu), and `English`.
+- **Language Filter:** Switch anytime between `تمام` (All), `اردو` (Urdu), `हिन्दी` (Hindi), and `English`.
+- **Topics, Bookmarks & Reading History:** Browse by category, save fatawa, and export bookmarks as text or JSON.
+- **Light / Sepia / Dark Themes & Urdu Fonts:** White (light) theme by default, with Nastaliq, simple, and Naskh/Arabic font options plus adjustable reader font size.
+- **Auto-Hiding Navigation & Fullscreen Mode:** Top bar and mobile bottom navigation glide away while scrolling down and return when scrolling up; one-tap fullscreen toggle in the header and settings.
 - **Direct Source Links & Metadata:** Displays category tags, Fatwa numbers, dates, and source links where available.
 
 ## Usage

@@ -1,4 +1,4 @@
-var CACHE_NAME = "deoband-shell-v2";
+var CACHE_NAME = "deoband-shell-v3";
 var SHELL_URLS = [
 	"./",
 	"./index.html",
@@ -9,13 +9,22 @@ var SHELL_URLS = [
 	"./icon.png",
 	"./icons/icon-192.png",
 	"./icons/icon-512.png",
+	"./icons/icon-maskable-512.png",
 	"./manifest.webmanifest"
 ];
 
 self.addEventListener("install", function (event) {
 	event.waitUntil(
 		caches.open(CACHE_NAME).then(function (cache) {
-			return cache.addAll(SHELL_URLS);
+			/* Cache each shell file individually so one failure cannot abort the install.
+			   "reload" bypasses the HTTP cache to guarantee fresh copies. */
+			return Promise.all(SHELL_URLS.map(function (url) {
+				return fetch(new Request(url, { cache: "reload" })).then(function (res) {
+					if (res && (res.ok || res.type === "opaque")) {
+						return cache.put(url, res);
+					}
+				}).catch(function () {});
+			}));
 		}).then(function () {
 			return self.skipWaiting();
 		})
@@ -38,6 +47,12 @@ self.addEventListener("activate", function (event) {
 	);
 });
 
+self.addEventListener("message", function (event) {
+	if (event.data && event.data.type === "SKIP_WAITING") {
+		self.skipWaiting();
+	}
+});
+
 self.addEventListener("fetch", function (event) {
 	var req = event.request;
 	if (req.method !== "GET") { return; }
@@ -58,7 +73,10 @@ self.addEventListener("fetch", function (event) {
 				return res;
 			}).catch(function () {
 				return caches.match("./index.html").then(function (cached) {
-					return cached || caches.match("./");
+					return cached || caches.match("./") || new Response(
+						"<!DOCTYPE html><html lang='ur' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>آف لائن</title></head><body style='font-family:Tahoma,sans-serif;text-align:center;padding:48px 20px'><h2>انٹرنیٹ سے رابطہ نہیں ہے</h2><p>براہ کرم ایک بار انٹرنیٹ سے ایپ کھولیں تاکہ مکمل ڈیٹا آف لائن محفوظ ہو جائے۔</p></body></html>",
+						{ status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
+					);
 				});
 			})
 		);

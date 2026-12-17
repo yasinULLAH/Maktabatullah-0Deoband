@@ -2,13 +2,13 @@
 <html lang="ur">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Darul Ifta Deoband Fatawa Search Engine — دارالافتاء دیوبند فتاویٰ تلاش انجن</title>
-<meta name="description" content="Offline-first Darul Ifta Deoband Fatawa search engine covering 46,797 authentic Urdu and English Q&amp;As with diacritic-insensitive matching, Urdu synonym expansion, and regular expression search.">
+<meta name="description" content="Offline-first Darul Ifta Deoband Fatawa search engine covering 66,069 unique authentic Urdu, English, and Hindi Q&amp;As with diacritic-insensitive matching, Urdu synonym expansion, topic browsing, bookmarks, and regular expression search.">
 <meta name="keywords" content="Darul Ifta Deoband, Darul Uloom Deoband, Fatawa search, Fatwa archive, Hanafi fiqh, Urdu fatawa, English fatwa, Islamic Q&amp;A, offline search engine, regex search, Maktabatullah, دارالافتاء دیوبند, فتاویٰ سرچ">
 <meta name="author" content="Yasin Ullah (Maktabatullah)">
 <meta name="application-name" content="Darul Ifta Deoband Search">
-<meta name="theme-color" content="#0b57d0">
+<meta name="theme-color" id="themeColorMeta" content="#0b57d0">
 <link rel="canonical" href="https://yasinullah.github.io/Maktabatullah-0Deoband/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darul Ifta Deoband Search">
@@ -31,541 +31,809 @@
 <script src="eng_ur_db.js"></script>
 <script src="fatawa.js"></script>
 <link rel="icon" type="image/png" href="icon.png" />
-<style media="not all">
-#mymenu{
-	display:none;
-}
-.jml {
-    display: inline-block;
-    font-family: jameel noori nastaleeq;
-    word-spacing: 4px;
-    background: #54b9544d;
-    padding-left: 4px !important;
-    padding-right: 4px;
-}
-.hidden{
-	display:none;
-}
-#txt,#txtR{
-	font-size:120%;
-	text-align:center;
-}
-#txt{
-    width: 50%;
-    height: 48px;
-    margin-left: 9px;
-}
-.theQ {
-	font-size:22px;
-	background: #c8e9be;
-	display: inline-block;
-	width: 100%;
-	text-align: center;
-	border-bottom-left-radius: 24px;
-	border-bottom-right-radius: 24px;
-	margin-top: -1px;
-	border-bottom: 1px solid red;
-	border-left: 1px solid red;
-	border-right: 1px solid red;
-	font-family:muhammadi quranic font;
-}
-p {
-    margin-top: -16px !important;
-    padding-right: 15px;
-    padding-left: 17px;
-    border-radius: 14px;
-    word-spacing: 2px;
-    font-size: 1.5vw;
-    font-family: jameel noori nastaleeq;
-    border: 1px solid #ff0606;
-	 	background: #f0ececb3;
-	/* box-shadow: 0px -5px 9px; */
-}
-
-#div {
-	margin-top: 22px;
-	direction: rtl;
-	margin-right: 8px;
-}
-#div a {
-    text-decoration: none !important;
-}
-#searchT {
-	direction: rtl;
-		word-break:keep-all;
-}
-
-* {
-	transition: all .5s;
-}
-
-input {
-	background: rgba(0, 200, 0, 0.5) none repeat scroll 0 0;
-	box-shadow: 0 0 8px rgba(0, 0, 0, 0.1) inset, 0 0 16px rgba(0, 0, 0, 0.1);
-}
-
-Label, legend {
-	display: block;
-	margin-left: 3px;
-	padding-top: 2px;
-	text-shadow: 2px 2px 3px rgba(150, 150, 150, 0.75);
-	font-family: Verdana, Geneva, sans-serif;
-	font-size: .9em;
-}
-#cnt {
-    position: absolute;
-    width: 96%;
-    left: 1%;
-}
-.st {
-	background: yellow;
-	text-decoration: none !important;
-}
-
-.inline, legend {
-	display: inline-block;
-	padding: 0px !important;
-	margin: 0px;
-}
-
-fieldset {
-	direction: rtl !important;
-	padding: 0px !important;
-}
-
-legend {
-	border-bottom: 5px solid #009;
-	tex-align: center;
-	width: 99.5%;
-	text-shadow: 2px 2px 3px rgba(150, 150, 150, 0.75);
-	font-family: Verdana, Geneva, sans-serif;
-	font-size: 1.4em;
-	border-top: 2px solid #009;
-	border-left: 2px solid #009;
-	border-right: 2px solid #009;
-	border-radius: 10px;
-	-webkit-box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-	-moz-box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-	box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-	padding: 3px;
-
-}
-
-fieldset {
-    font-family: Jameel Noori Nastaleeq;
-    border: 2px solid #009;
-    -webkit-border-radius: 10px;
-    -moz-border-radius: 10px;
-    border-radius: 10px;
-    -webkit-box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    -moz-box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    box-shadow: 4px 4px 5px rgba(50, 50, 50, 0.75);
-    margin-bottom: 12px;
-    margin-top: 9px;
-}
-
-::placeholder {
-	color: red;
-	opacity: 1 !important;
-	font-size: 120% !important;
-}
-
-#hrf {
-	color: blue;
-	cursor: pointer;
-	padding-left:6px;
-	font-weight:bold;
-	border-bottom: 1px dotted #605252;
-}
-
-.chkbb {
-    border: 1px solid #605555 !important;
-    padding-left: 14 !important;
-    cursor: pointer !important;
-    background: rgba(9, 3, 4, .1);
-    box-shadow: 5px 2px 8px;
-    padding-right: 14px;
-    border-radius: 20px;
-    margin-left: -10;
-    background: #e6dddd;
-}
-
-#shC {
-    cursor: pointer;
-    font-size: 13;
-    font: bold !important;
-    border-radius: 16px;
-    background: #09ef09;
-    top: -3px;
-    position: relative;
-}
-
-@media screen and (max-width: 1100px) {
-	.mblV{
-		display:block !important;
-	}
-	#div {
-		width: 100% !important;
-		 margin-top: 23px !important;
-	}
-	.theQ {
-		font-size: 4.5vw !important;
-	}
-	::placeholder {
-			color: red;
-			font-weight: normal !important;
-			opacity: 1 !important;
-			font-size: 90% !important;
-		}
-	#div {
-    margin-top: 5vw !important;
-	}
-	#txt{
-		width:100% !important;
-		height:80px !important;
-		font-size:5vw !important;
-		font-weight:bold;
-		margin-left:0px !important;
-		font-family: 'jameel noori nastaleeq',serif !important;
-		word-spacing:1px;
-	}
-	p{
-		font-size:4.5vw !important;
-		margin-top: -4vw !important;
-		text-align:center !important;
-		font-family: 'jameel noori nastaleeq',serif !important;
-		word-spacing:1px;
-	}
-	 #txtR	{
-        display:none !important;
-    }
-	fieldset{
-		display:none !important;
-	}
-	#searchT{
-		display:none !important;
-	}
-	h3{
-		display:none !important;
-	}
-}
-#div > p{
-	tex-align:right;
-}
-
-#hrf::before {
-    content: "{ ";
-}
-#hrf::after {
-
-    content: " }";
-
-}
-.theOther {
-    font-size: 110%;
-}
-/* Hide Long Text
-#div a:hover {
-    overflow: visible;
-    white-space: nowrap;
-}
-#div a {
-    width: 250px;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
-    display: inline-block;
-}
-*/
-#hlp {
-    position: relative;
-    left: 87%;
-    top: -2px;
-}
-#hlp a {
-    font-size: 125%;
-}
-#theitems {
-    padding: 5px;
-    display: inline-block;
-    font-size: 18px;
-	 text-align:center;
-}
-#srch span {
-    margin-right: 0.3%;
-    position: relative;
-}
-.some:hover,.chkbb:hover {
-    background: rgb(13, 233, 13) !important;
-}
-.some{
-	  border: 1px solid #605555 !important;
-    padding-left: 14 !important;
-    cursor: pointer !important;
-    background: rgba(9, 3, 4, .1);
-    box-shadow: 5px 2px 8px;
-    padding-right: 14px;
-    border-radius: 20px;
-    margin-left: -10;
-    background: #e6dddd;
-	 white-space:nowrap;
-}
-#srch-info {
-    position: absolute !important;
-    top: -40px;
-    right: -0.4%;
-    font-size: 23px;
-    background: white;
-    border: 1px solid black;
-    border-bottom: none !important;
-    border-radius: 7px;
-    border-bottom-right-radius: 0px !important;
-    padding-left: 14;
-    padding-right: 12;
-}
-#srch {
-    display: inline-block;
-    position: relative;
-    margin-right: 19px;
-    border: 1px solid black;
-    padding-right: 8px;
-    padding-top: 2px;
-    padding-bottom: 3px;
-    width: 95%;
-}
-.mblV {
-	display:none;
-}
- </style>
-<style>
+<style id="mainThemeStyle">
 :root{
-  --bg:#f5f7fb; --surface:#fff; --surface-soft:#f8f9fb; --border:#e1e5eb; --border-strong:#dadce0;
-  --text:#1f1f1f; --muted:#5f6368; --primary:#0b57d0; --primary-hover:#0842a0;
-  --primary-soft:#e8f0fe; --primary-border:#d2e3fc; --danger:#b3261e; --danger-soft:#fce8e6;
-  --highlight:#fff3c4; --radius-lg:22px; --radius-md:16px; --radius-pill:999px;
-  --shadow-sm:0 1px 2px rgba(60,64,67,.08),0 1px 3px rgba(60,64,67,.06);
-  --shadow-md:0 8px 24px rgba(60,64,67,.12);
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --surface-soft:#f7f9fc;
+  --surface-elevated:#ffffff;
+  --surface-glass:rgba(255,255,255,.92);
+  --border:#e2e7ef;
+  --border-strong:#cfd7e3;
+  --text:#1b1f24;
+  --text-secondary:#3c4043;
+  --muted:#5f6368;
+  --primary:#0b57d0;
+  --primary-hover:#0842a0;
+  --primary-soft:#e8f0fe;
+  --primary-border:#c9ddfc;
+  --q-bg:#f2f6fe;
+  --q-text:#174ea6;
+  --success:#137333;
+  --success-soft:#e6f4ea;
+  --danger:#b3261e;
+  --danger-soft:#fce8e6;
+  --danger-border:#f2b8b5;
+  --highlight:#fff0a6;
+  --highlight-ring:rgba(249,171,0,.35);
+  --radius-xl:26px;
+  --radius-lg:20px;
+  --radius-md:16px;
+  --radius-sm:12px;
+  --radius-pill:999px;
+  --shadow-xs:0 1px 2px rgba(15,23,42,.05);
+  --shadow-sm:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.04);
+  --shadow-md:0 8px 24px rgba(15,23,42,.10);
+  --shadow-lg:0 20px 48px rgba(15,23,42,.18);
   --font-ui:Calibri,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans",Tahoma,sans-serif;
-  --font-urdu:Calibri,"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Urdu Typesetting","Segoe UI",Tahoma,sans-serif;
+  --font-urdu:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu","Al Majeed Quranic","Urdu Typesetting","Segoe UI",Tahoma,sans-serif;
+  --font-naskh:"Noto Naskh Arabic","Scheherazade New",Amiri,"KFGQPC Uthmanic Script HAFS","Traditional Arabic","Arabic Typesetting","Urdu Typesetting","Segoe UI",Tahoma,sans-serif;
+  --active-urdu-font:var(--font-urdu);
+  --arabic-ops:"kern" 1,"liga" 1,"calt" 1,"rlig" 1,"mark" 1,"mkmk" 1;
+  --reader-font-size:18px;
+  --header-h:62px;
+  --bottom-nav-h:68px;
 }
-*,*::before,*::after{box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;overflow-x:clip;}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);line-height:1.6;overflow-x:clip;}
+[data-theme="sepia"]{
+  --bg:#f4eee2;
+  --surface:#fbf7ef;
+  --surface-soft:#f1e9da;
+  --surface-elevated:#fdfaf4;
+  --surface-glass:rgba(251,247,239,.94);
+  --border:#e4d9c5;
+  --border-strong:#d3c4aa;
+  --text:#2b2116;
+  --text-secondary:#4a3c2c;
+  --muted:#73624e;
+  --primary:#8b4513;
+  --primary-hover:#6d340d;
+  --primary-soft:#f3e5d4;
+  --primary-border:#e1c6a8;
+  --q-bg:#f4eadb;
+  --q-text:#6c340e;
+  --highlight:#ffe494;
+  --highlight-ring:rgba(180,108,0,.35);
+}
+[data-theme="dark"]{
+  --bg:#0f1218;
+  --surface:#171c24;
+  --surface-soft:#1e242e;
+  --surface-elevated:#222936;
+  --surface-glass:rgba(23,28,36,.92);
+  --border:#2a3240;
+  --border-strong:#3a4557;
+  --text:#e8edf5;
+  --text-secondary:#cdd5e1;
+  --muted:#9aa4b4;
+  --primary:#8ab4f8;
+  --primary-hover:#aecbfa;
+  --primary-soft:rgba(138,180,248,.14);
+  --primary-border:rgba(138,180,248,.32);
+  --q-bg:rgba(138,180,248,.09);
+  --q-text:#aecbfa;
+  --success:#81c995;
+  --success-soft:rgba(129,201,149,.14);
+  --danger:#f28b82;
+  --danger-soft:rgba(242,139,130,.14);
+  --danger-border:rgba(242,139,130,.32);
+  --highlight:#4f3e09;
+  --highlight-ring:rgba(251,188,4,.45);
+  --shadow-xs:0 1px 2px rgba(0,0,0,.25);
+  --shadow-sm:0 2px 6px rgba(0,0,0,.32);
+  --shadow-md:0 10px 28px rgba(0,0,0,.45);
+  --shadow-lg:0 24px 56px rgba(0,0,0,.62);
+}
+[data-urdu-font="clean"]{--active-urdu-font:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;}
+[data-urdu-font="traditional"]{--active-urdu-font:var(--font-naskh);}
+/* Arabic-script typography: enable kerning, contextual alternates and proper
+   mark (harakat) positioning; never letter-space connected Arabic script. */
+[dir="rtl"],.theQ,.theA,.reader-content,.fatwa-card,.brand-name,.view-title,.modal-title,.welcome-title,.empty-title,.loading-heading{
+  font-kerning:normal;
+  font-variant-ligatures:common-ligatures;
+  font-feature-settings:var(--arabic-ops);
+  text-rendering:optimizeLegibility;
+  letter-spacing:normal;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);line-height:1.6;overflow-x:clip;min-height:100dvh;transition:background-color .2s ease,color .2s ease;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 #mymenu{display:none;}
-.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(10px);}
-.header-inner{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;direction:rtl;}
-.brand{display:flex;align-items:center;gap:12px;direction:rtl;}
-.brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow-sm);background:#fff;}
-.brand-text{display:flex;flex-direction:column;line-height:1.25;}
-.brand-name{font-family:var(--font-urdu);font-size:21px;font-weight:700;color:#174ea6;}
-.brand-sub{font-size:12px;color:var(--muted);letter-spacing:.2px;}
-.header-actions{display:flex;align-items:center;gap:8px;}
+[hidden]{display:none !important;}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:30;background:var(--surface-glass);border-bottom:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);will-change:transform;transition:transform .28s cubic-bezier(.4,0,.2,1),background-color .2s ease;}
+.site-header.is-tucked{transform:translateY(-105%);}
+.header-inner{max-width:1160px;margin:0 auto;min-height:var(--header-h);padding:8px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;direction:rtl;}
+.brand{display:flex;align-items:center;gap:11px;direction:rtl;cursor:pointer;text-decoration:none;color:inherit;flex-shrink:0;}
+.brand-logo{width:40px;height:40px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow-xs);background:#fff;flex-shrink:0;}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;}
+.brand-name{font-family:var(--active-urdu-font);font-size:21px;font-weight:700;color:var(--q-text);}
+.brand-sub{font-size:11.5px;color:var(--muted);letter-spacing:.15px;display:flex;align-items:center;gap:6px;}
+.net-dot{width:7px;height:7px;border-radius:50%;background:var(--success);display:inline-block;flex-shrink:0;}
+.net-dot.is-offline{background:#ea8600;}
+
+/* Desktop Nav */
+.desktop-nav{display:flex;align-items:center;gap:4px;background:var(--surface-soft);padding:4px;border-radius:var(--radius-pill);border:1px solid var(--border);}
+.dnav-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--text-secondary);font-family:var(--font-ui);font-size:13.5px;font-weight:600;cursor:pointer;transition:background-color .18s,color .18s;}
+.dnav-btn svg{width:17px;height:17px;flex-shrink:0;}
+.dnav-btn:hover{background:var(--surface);color:var(--text);}
+.dnav-btn.is-active{background:var(--primary);color:#fff;box-shadow:var(--shadow-xs);}
+[data-theme="dark"] .dnav-btn.is-active{color:#0c172b;}
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:var(--radius-pill);background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:700;}
+.dnav-btn.is-active .nav-badge{background:rgba(255,255,255,.24);color:inherit;}
+
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
 .header-badge{font-size:12px;font-weight:600;color:var(--primary);background:var(--primary-soft);border:1px solid var(--primary-border);padding:5px 12px;border-radius:var(--radius-pill);white-space:nowrap;}
-.install-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 14px;border:1px solid var(--primary);border-radius:var(--radius-pill);background:var(--primary);color:#fff;font-family:var(--font-ui);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .18s;}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text-secondary);cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,transform .12s;flex-shrink:0;}
+.icon-btn svg{width:19px;height:19px;}
+.icon-btn:hover{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);}
+.icon-btn:active{transform:scale(.94);}
+.icon-btn.is-active{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);}
+.install-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 14px;border:1px solid var(--primary);border-radius:var(--radius-pill);background:var(--primary);color:#fff;font-family:var(--font-ui);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background-color .18s,transform .12s;}
+[data-theme="dark"] .install-btn{color:#0c172b;}
 .install-btn:hover{background:var(--primary-hover);}
-.install-btn[hidden]{display:none;}
-.lang-filter{display:inline-flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface-soft);margin-inline-start:auto;}
-.lang-btn{min-height:30px;padding:4px 12px;border:0;border-radius:var(--radius-pill);background:transparent;color:#3c4043;font-family:var(--font-ui);font-size:13px;font-weight:600;cursor:pointer;transition:background-color .18s,color .18s;}
-.lang-btn:hover{background:#e8eaed;}
-.lang-btn.is-active{background:var(--primary);color:#fff;}
-.page{max-width:1120px;margin:0 auto;padding:22px 20px 64px;}
-.search-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-sm);}
-.search-row{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;align-items:center;}
-.field{position:relative;}
-.field-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none;}
+.install-btn:active{transform:scale(.96);}
+
+/* Main Container & Views */
+.page{max-width:1120px;margin:0 auto;padding:18px 20px 72px;}
+.app-view{display:none;animation:fadeSlide .18s ease-out;}
+.app-view.is-active{display:block;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+/* Search Panel */
+.search-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:18px;box-shadow:var(--shadow-sm);}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:center;direction:rtl;}
+.field{position:relative;display:flex;align-items:center;}
+.field-icon{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none;z-index:2;}
 .field-main .field-icon{color:var(--primary);}
-#txt,#txtR{width:100%;height:54px;border-radius:16px;font-family:var(--font-ui);text-align:start;outline:none;transition:background-color .18s,border-color .18s,box-shadow .18s,opacity .18s;padding:0 48px 0 16px;}
-#txt{font-size:18px;color:var(--text);background:#f1f3f4;border:1px solid transparent;font-weight:500;opacity:.85;}
-#txt:hover{background:#eef1f5;}
-#txt:focus{background:#fff;border-color:var(--primary);box-shadow:0 0 0 4px rgba(11,87,208,.12);}
-#txtR{font-size:14px;color:var(--text);background:#fff;border:1px solid var(--border-strong);}
-#txtR:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(11,87,208,.12);}
-#txtR:disabled{opacity:.45;cursor:not-allowed;background:var(--surface-soft);}
+#txt,#txtR{width:100%;height:52px;border-radius:16px;font-family:var(--font-ui);text-align:start;outline:none;transition:background-color .18s,border-color .18s,box-shadow .18s,opacity .18s;}
+#txt{font-size:17px;color:var(--text);background:var(--surface-soft);border:1.5px solid var(--border);font-weight:500;padding:0 44px 0 112px;opacity:.92;}
+#txt:hover{border-color:var(--border-strong);}
+#txt:focus{background:var(--surface);border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);}
+#txtR{font-size:14px;color:var(--text);background:var(--surface);border:1.5px solid var(--border);padding:0 42px 0 38px;}
+#txtR:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);}
+#txtR:disabled{opacity:.48;cursor:not-allowed;background:var(--surface-soft);}
 ::placeholder{color:var(--muted);opacity:.9;font-family:var(--font-ui);font-size:14px;}
 #txt::placeholder{font-size:15px;}
-#searchT{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;direction:rtl;text-align:right;}
+.field-actions{position:absolute;left:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;z-index:2;}
+.input-mini-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:background-color .16s,color .16s,transform .12s;}
+.input-mini-btn svg{width:18px;height:18px;}
+.input-mini-btn:hover{background:var(--surface-soft);color:var(--text);}
+.input-mini-btn.is-listening{background:var(--danger-soft);color:var(--danger);animation:pulseMic 1.2s infinite;}
+@keyframes pulseMic{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.35);}50%{box-shadow:0 0 0 8px rgba(179,38,30,0);}}
+.search-submit-btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border:0;border-radius:12px;background:var(--primary);color:#fff;font-family:var(--font-ui);font-size:13.5px;font-weight:700;cursor:pointer;transition:background-color .18s,transform .12s;}
+[data-theme="dark"] .search-submit-btn{color:#0c172b;}
+.search-submit-btn:hover{background:var(--primary-hover);}
+.search-submit-btn:active{transform:scale(.95);}
+
+/* Recent Searches */
+#searchT{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:7px;direction:rtl;text-align:right;}
 #searchT:empty{display:none !important;}
-#searchT::before{content:"حالیہ تلاش:";font-size:13px;color:var(--muted);font-weight:600;margin-inline-end:2px;}
-#searchT > span{display:inline-flex;align-items:center;min-height:34px;padding:4px 13px;border-radius:var(--radius-pill);background:#f1f3f4;border:1px solid transparent;color:#3c4043;font-size:13.5px;font-weight:500;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s;}
-#searchT > span:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary-border);}
-.toolbar{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:12px;direction:rtl;}
-.toolbar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-#cnt{font-size:13.5px;color:var(--muted);font-weight:600;text-align:right;}
-#hlp a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#f1f3f4;color:var(--muted);font-weight:700;font-size:14px;text-decoration:none;transition:background-color .18s,color .18s;}
-#hlp a:hover{background:var(--primary-soft);color:var(--primary);}
-#theitems{display:flex;flex-direction:column;gap:12px;padding:0;font-size:14px;text-align:right;}
-.chip-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
-.chkbb{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:#fff;color:#3c4043;font-size:14px;font-weight:500;cursor:pointer;user-select:none;white-space:nowrap;transition:background-color .18s,border-color .18s,color .18s;margin:0;box-shadow:none;}
-.chkbb:hover{background:#f1f3f4;}
-.chkbb.is-active,.chkbb:has(input:checked){background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);font-weight:600;}
-.chkbb.clear-chip{color:var(--danger);border-color:#f3d1ce;background:#fff;}
-.chkbb.clear-chip:hover{background:var(--danger-soft);border-color:#f0b8b3;}
+#searchT::before{content:"حالیہ تلاش:";font-size:12.5px;color:var(--muted);font-weight:700;margin-inline-end:2px;}
+.recent-chip{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:3px 10px 3px 6px;border-radius:var(--radius-pill);background:var(--surface-soft);border:1px solid var(--border);color:var(--text-secondary);font-size:13px;font-weight:500;max-width:260px;transition:background-color .16s,border-color .16s,color .16s;}
+.recent-chip:hover{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);}
+.recent-term{cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:2px;}
+.recent-del{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;padding:0;flex-shrink:0;}
+.recent-del:hover{background:var(--danger-soft);color:var(--danger);}
+
+/* Toolbar & Filters */
+.toolbar{margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:13px 16px;box-shadow:var(--shadow-xs);display:flex;flex-direction:column;gap:11px;direction:rtl;}
+.toolbar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.stats-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+#cnt{font-size:13.5px;color:var(--text-secondary);font-weight:700;text-align:right;}
+.search-speed{font-size:12px;color:var(--muted);background:var(--surface-soft);padding:2px 8px;border-radius:var(--radius-pill);border:1px solid var(--border);direction:ltr;}
+.toolbar-head-actions{display:flex;align-items:center;gap:6px;}
+.mini-select{height:32px;padding:0 10px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface);color:var(--text-secondary);font-family:var(--font-ui);font-size:12.5px;font-weight:600;cursor:pointer;outline:none;}
+.mini-select:focus{border-color:var(--primary);}
+#hlp a,.syntax-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 11px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface-soft);color:var(--text-secondary);font-family:var(--font-ui);font-weight:600;font-size:12.5px;text-decoration:none;cursor:pointer;transition:background-color .16s,color .16s,border-color .16s;}
+#hlp a:hover,.syntax-btn:hover{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);}
+
+#theitems{display:flex;flex-direction:column;gap:10px;padding:0;font-size:14px;text-align:right;}
+.chip-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
+.chkbb{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:5px 13px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--text-secondary);font-size:13.5px;font-weight:500;cursor:pointer;user-select:none;white-space:nowrap;transition:background-color .16s,border-color .16s,color .16s,transform .12s;margin:0;flex-shrink:0;}
+.chkbb:hover{background:var(--surface-soft);}
+.chkbb:active{transform:scale(.96);}
+.chkbb.is-active{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);font-weight:700;}
+.chkbb.clear-chip{color:var(--danger);border-color:var(--danger-border);background:var(--surface);}
+.chkbb.clear-chip:hover{background:var(--danger-soft);}
 #shC{display:none;}
-#srch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:0;padding:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;position:static;direction:rtl;}
-#srch-info{width:100%;margin:0 0 2px;padding:0;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;position:static;}
-#srch .some{display:inline-flex;align-items:center;min-height:34px;padding:5px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:#fff;color:#3c4043;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s;}
-#srch .some:hover{background:#f1f3f4;}
-#srch .some.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 1px 3px rgba(11,87,208,.28);}
-#srch .some.active:hover{background:var(--primary-hover);}
-#div{max-width:960px;margin:20px auto 0;direction:rtl;}
+
+.lang-filter{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface-soft);margin-inline-start:auto;flex-shrink:0;}
+.lang-btn{min-height:28px;padding:3px 11px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--text-secondary);font-family:var(--font-ui);font-size:12.5px;font-weight:600;cursor:pointer;transition:background-color .16s,color .16s;white-space:nowrap;}
+.lang-btn:hover{background:var(--surface);}
+.lang-btn.is-active{background:var(--primary);color:#fff;}
+[data-theme="dark"] .lang-btn.is-active{color:#0c172b;}
+
+/* Active Category Filter Banner */
+.active-cat-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary-border);color:var(--primary);font-size:13.5px;font-weight:700;direction:rtl;}
+.active-cat-clear{border:0;background:var(--surface);color:var(--primary);border-radius:var(--radius-pill);padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;}
+
+/* Collections Picker */
+#srch{display:flex;flex-wrap:wrap;align-items:center;gap:7px;width:100%;margin:0;padding:12px;background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;position:static;direction:rtl;}
+#srch-info{width:100%;margin:0 0 2px;padding:0;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;position:static;}
+#srch .some{display:inline-flex;align-items:center;min-height:33px;padding:4px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .16s,border-color .16s,color .16s;}
+#srch .some:hover{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);}
+#srch .some.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+[data-theme="dark"] #srch .some.active{color:#0c172b;}
+
+/* Results & Cards */
+#div{max-width:960px;margin:18px auto 0;direction:rtl;}
 #div > span,#div > span.show{display:block;}
 .hidden{display:none;}
 #div a{text-decoration:none;}
-#div a:not(.mblV) .theA a,#div .theA a{color:var(--primary);text-decoration:underline;text-underline-offset:2px;}
-.welcome-note{direction:rtl;text-align:right;background:linear-gradient(135deg,#f1f6fe 0%,#ffffff 65%);border:1px solid var(--primary-border);border-radius:var(--radius-md);padding:20px 22px;margin-bottom:14px;}
-.welcome-title{font-family:var(--font-urdu);font-size:22px;font-weight:700;color:#174ea6;margin-bottom:4px;}
-.welcome-text{font-size:14.5px;color:#3c4043;line-height:1.9;}
-.section-label{direction:rtl;text-align:right;font-size:13.5px;font-weight:700;color:var(--muted);margin:4px 4px 10px;}
-#div p{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:18px 20px;margin:0 0 14px;font-family:var(--font-urdu);font-size:18px;line-height:2.05;color:#202124;word-spacing:.5px;text-align:start;overflow-wrap:anywhere;box-shadow:var(--shadow-sm);transition:box-shadow .2s,border-color .2s;}
-#div p.result-card:nth-child(n+6){content-visibility:auto;contain-intrinsic-size:auto none auto 220px;}
-#div p[dir="ltr"]{font-family:var(--font-ui);font-size:16px;line-height:1.75;word-spacing:normal;}
-#div p:hover{box-shadow:var(--shadow-md);border-color:var(--primary-border);}
-.theQ{display:block;font-weight:700;font-size:1.06em;line-height:1.95;color:#174ea6;background:#f1f6fe;border-inline-start:4px solid var(--primary);border-radius:12px;padding:10px 14px;margin:0 0 12px;text-align:start;}
-.theA{display:block;color:#202124;line-height:2.05;text-align:start;margin-top:2px;}
-#div p[dir="ltr"] .theQ,#div p[dir="ltr"] .theA{line-height:1.72;}
-.result-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-ui);font-size:12.5px;line-height:1.4;color:var(--muted);}
-.meta-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--radius-pill);background:var(--surface-soft);border:1px solid var(--border);color:#3c4043;font-weight:600;}
-.meta-cat{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);}
+#div .theA a{color:var(--primary);text-decoration:underline;text-underline-offset:2px;}
+
+.welcome-note{direction:rtl;text-align:right;background:linear-gradient(135deg,var(--q-bg) 0%,var(--surface) 72%);border:1px solid var(--primary-border);border-radius:var(--radius-lg);padding:20px 22px;margin-bottom:14px;box-shadow:var(--shadow-xs);}
+.welcome-title{font-family:var(--active-urdu-font);font-size:23px;font-weight:700;color:var(--q-text);margin-bottom:6px;}
+.welcome-text{font-size:14.5px;color:var(--text-secondary);line-height:1.9;}
+.quick-prompts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.quick-prompt-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 13px;border-radius:var(--radius-pill);border:1px solid var(--primary-border);background:var(--surface);color:var(--primary);font-family:var(--font-ui);font-size:13px;font-weight:600;cursor:pointer;transition:background-color .16s,transform .12s;}
+.quick-prompt-btn:hover{background:var(--primary-soft);}
+.quick-prompt-btn:active{transform:scale(.96);}
+.section-label{direction:rtl;text-align:right;font-size:13.5px;font-weight:700;color:var(--muted);margin:14px 4px 10px;display:flex;align-items:center;justify-content:space-between;}
+
+#div p.result-card,.fatwa-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px 18px;margin:0 0 13px;font-family:var(--active-urdu-font);font-size:var(--reader-font-size);line-height:2.15;color:var(--text);word-spacing:normal;text-align:start;overflow-wrap:break-word;box-shadow:var(--shadow-xs);transition:box-shadow .2s,border-color .2s,transform .15s;}
+#div p.result-card:nth-child(n+8){content-visibility:auto;contain-intrinsic-size:auto none auto 220px;}
+#div p.result-card[dir="ltr"],.fatwa-card[dir="ltr"]{font-family:var(--font-ui);font-size:calc(var(--reader-font-size) - 2px);line-height:1.75;word-spacing:normal;}
+#div p.result-card:hover,.fatwa-card:hover{box-shadow:var(--shadow-md);border-color:var(--primary-border);}
+.theQ{display:block;font-weight:700;font-size:1.05em;line-height:2.05;color:var(--q-text);background:var(--q-bg);border-inline-start:4px solid var(--primary);border-radius:12px;padding:10px 14px;margin:0 0 11px;text-align:start;cursor:pointer;}
+.theA{display:block;color:var(--text);line-height:2.15;text-align:start;margin-top:2px;}
+#div p[dir="ltr"] .theQ,#div p[dir="ltr"] .theA,.fatwa-card[dir="ltr"] .theQ,.fatwa-card[dir="ltr"] .theA{line-height:1.72;}
+
+.result-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-family:var(--font-ui);font-size:12.5px;line-height:1.4;color:var(--muted);}
+.meta-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--radius-pill);background:var(--surface-soft);border:1px solid var(--border);color:var(--text-secondary);font-weight:600;}
+.meta-cat{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);cursor:pointer;transition:opacity .15s;}
+.meta-cat:hover{opacity:.85;}
 .meta-date{color:var(--muted);}
-#div .result-meta a.meta-link{margin-inline-start:auto;color:var(--primary);font-weight:600;text-decoration:none;padding:3px 10px;border-radius:var(--radius-pill);border:1px solid var(--primary-border);background:#fff;transition:background-color .18s;}
-#div .result-meta a.meta-link:hover{background:var(--primary-soft);text-decoration:none;}
-.fatwa-no{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:Calibri,"Segoe UI",Tahoma,sans-serif;font-size:.84em;line-height:1.5;font-weight:600;letter-spacing:.2px;color:#3c4043;background:#f1f3f4;border:1px solid #dfe3e8;border-radius:6px;padding:0 6px;margin:0 5px;vertical-align:baseline;}
-.st{background:var(--highlight);color:inherit;padding:0 .12em;border-radius:4px;font-weight:inherit;text-decoration:none !important;box-shadow:0 0 0 1px rgba(251,188,4,.28) inset;}
+.card-actions{display:flex;align-items:center;gap:4px;margin-inline-start:auto;flex-wrap:wrap;}
+.card-act-btn{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface-soft);color:var(--text-secondary);font-family:var(--font-ui);font-size:12px;font-weight:600;cursor:pointer;transition:background-color .16s,color .16s,border-color .16s,transform .12s;text-decoration:none !important;}
+.card-act-btn svg{width:14px;height:14px;flex-shrink:0;}
+.card-act-btn:hover{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);}
+.card-act-btn:active{transform:scale(.95);}
+.card-act-btn.is-saved{background:var(--primary);border-color:var(--primary);color:#fff;}
+[data-theme="dark"] .card-act-btn.is-saved{color:#0c172b;}
+
+.fatwa-no{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:Calibri,"Segoe UI",Tahoma,sans-serif;font-size:.84em;line-height:1.45;font-weight:600;letter-spacing:.2px;color:var(--text-secondary);background:var(--surface-soft);border:1px solid var(--border);border-radius:6px;padding:0 6px;margin:0 4px;vertical-align:baseline;}
+.st{background:var(--highlight);color:inherit;padding:0 .12em;border-radius:4px;font-weight:inherit;text-decoration:none !important;box-shadow:0 0 0 1px var(--highlight-ring) inset;}
+.st .fatwa-no{background:transparent;border-color:transparent;padding:0;margin:0;color:inherit;}
 #div .mblV{display:none;}
-#div .mblV p{margin:0 0 14px !important;padding:12px 16px !important;text-align:center !important;background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:14px;color:var(--primary);font-family:var(--font-ui);font-size:14px;line-height:1.8;font-weight:600;box-shadow:none;}
-.more-btn{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;margin:18px auto 8px;padding:10px 28px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:#fff;color:var(--primary);font-family:var(--font-ui);font-size:15px;font-weight:600;cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color .18s,border-color .18s,box-shadow .18s;}
+
+.more-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;min-height:44px;margin:18px auto 8px;padding:10px 28px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface);color:var(--primary);font-family:var(--font-ui);font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm);transition:background-color .18s,border-color .18s,box-shadow .18s,transform .12s;}
 .more-btn:hover{background:var(--primary-soft);border-color:var(--primary-border);box-shadow:var(--shadow-md);}
-.empty-state{direction:rtl;text-align:center;padding:40px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);}
-.empty-title{font-family:var(--font-urdu);font-size:24px;font-weight:700;color:#3c4043;margin-bottom:4px;}
-.empty-sub{font-family:var(--font-urdu);font-size:16px;color:var(--muted);}
-.status-message{direction:rtl;display:flex;align-items:center;justify-content:center;gap:12px;padding:34px 16px;color:var(--muted);font-size:15px;font-weight:600;}
-.loading-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(245,247,251,.96);backdrop-filter:blur(10px);}
-.loading-spinner{width:46px;height:46px;margin:0 auto 16px;border:4px solid var(--primary-border);border-top-color:var(--primary);border-radius:50%;animation:spin .9s linear infinite;}
-.loading-panel{direction:rtl;text-align:center;padding:40px 28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);width:100%;max-width:560px;margin:0 auto;}
-.loading-heading{font-family:var(--font-urdu);font-size:23px;font-weight:700;color:#174ea6;margin-bottom:6px;}
-.loading-title{font-size:32px;font-weight:700;color:var(--primary);direction:ltr;margin-top:8px;}
-.loading-progress{width:100%;max-width:440px;height:14px;margin:16px auto 12px;background:#e8eef7;border-radius:var(--radius-pill);overflow:hidden;border:1px solid var(--primary-border);direction:ltr;}
-.loading-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#1a73e8,#0b57d0);border-radius:var(--radius-pill);transition:width .15s ease;}
-.loading-progress-bar.is-indeterminate{width:38%;animation:indeterminate 1.3s ease-in-out infinite;}
-.loading-meta{font-size:14px;color:var(--muted);direction:rtl;font-weight:600;min-height:22px;}
-.loading-sub{margin-top:12px;font-family:var(--font-urdu);font-size:17px;color:#3c4043;line-height:1.8;}
-.loading-note{margin-top:10px;display:inline-block;padding:6px 14px;border-radius:var(--radius-pill);background:var(--primary-soft);border:1px solid var(--primary-border);color:var(--primary);font-size:13.5px;font-weight:600;}
+.more-btn:active{transform:scale(.97);}
+
+.empty-state{direction:rtl;text-align:center;padding:40px 22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-xs);}
+.empty-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;}
+.empty-icon svg{width:26px;height:26px;}
+.empty-title{font-family:var(--active-urdu-font);font-size:23px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.empty-sub{font-family:var(--font-ui);font-size:14.5px;color:var(--muted);line-height:1.8;}
+
+/* Topics View */
+.view-header{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:16px;direction:rtl;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-xs);}
+.view-header-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.view-title{font-family:var(--active-urdu-font);font-size:23px;font-weight:700;color:var(--q-text);margin:0;}
+.view-sub{font-size:13.5px;color:var(--muted);margin:0;}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;direction:rtl;}
+.topic-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--border);color:var(--text);cursor:pointer;text-align:right;font-family:var(--font-ui);transition:background-color .16s,border-color .16s,box-shadow .16s,transform .12s;}
+.topic-card:hover{border-color:var(--primary-border);background:var(--q-bg);box-shadow:var(--shadow-sm);}
+.topic-card:active{transform:scale(.98);}
+.topic-name{font-size:15px;font-weight:700;color:var(--text);overflow-wrap:anywhere;}
+.topic-count{flex-shrink:0;padding:3px 10px;border-radius:var(--radius-pill);background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:700;direction:ltr;}
+
+/* Saved & History View */
+.segmented-tabs{display:inline-flex;padding:4px;border-radius:var(--radius-pill);background:var(--surface-soft);border:1px solid var(--border);gap:4px;}
+.seg-btn{min-height:34px;padding:5px 16px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--text-secondary);font-family:var(--font-ui);font-size:13.5px;font-weight:700;cursor:pointer;transition:background-color .16s,color .16s;}
+.seg-btn.is-active{background:var(--primary);color:#fff;}
+[data-theme="dark"] .seg-btn.is-active{color:#0c172b;}
+
+/* Settings View */
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;direction:rtl;}
+.setting-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:var(--shadow-xs);display:flex;flex-direction:column;gap:14px;}
+.setting-card h3{margin:0;font-family:var(--active-urdu-font);font-size:20px;color:var(--q-text);}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--border);flex-wrap:wrap;}
+.setting-row:first-of-type{border-top:0;padding-top:0;}
+.setting-label{font-size:14px;font-weight:600;color:var(--text);}
+.setting-hint{font-size:12px;color:var(--muted);display:block;}
+.theme-pills{display:flex;gap:6px;flex-wrap:wrap;}
+.theme-pill{min-height:34px;padding:5px 14px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--text-secondary);font-family:var(--font-ui);font-size:13px;font-weight:600;cursor:pointer;}
+.theme-pill.is-active{background:var(--primary);border-color:var(--primary);color:#fff;}
+[data-theme="dark"] .theme-pill.is-active{color:#0c172b;}
+.font-slider-wrap{display:flex;align-items:center;gap:10px;width:100%;}
+.font-slider-wrap input[type="range"]{flex:1;accent-color:var(--primary);cursor:pointer;}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 15px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-family:var(--font-ui);font-size:13.5px;font-weight:600;cursor:pointer;transition:background-color .16s,border-color .16s;}
+.btn-outline:hover{background:var(--primary-soft);border-color:var(--primary-border);color:var(--primary);}
+.btn-danger-outline{color:var(--danger);border-color:var(--danger-border);}
+.btn-danger-outline:hover{background:var(--danger-soft);border-color:var(--danger);color:var(--danger);}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.stat-box{background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;}
+.stat-val{font-size:18px;font-weight:800;color:var(--primary);direction:ltr;}
+.stat-lbl{font-size:12px;color:var(--muted);}
+
+/* Modal & Native Bottom Sheet */
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s ease;}
+.modal-backdrop.is-open{opacity:1;pointer-events:auto;}
+.modal-sheet{width:100%;max-width:820px;max-height:90dvh;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;transform:translateY(16px) scale(.98);transition:transform .22s cubic-bezier(.2,.8,.2,1);direction:rtl;}
+.modal-backdrop.is-open .modal-sheet{transform:translateY(0) scale(1);}
+.sheet-handle{display:none;width:42px;height:5px;border-radius:99px;background:var(--border-strong);margin:10px auto 2px;flex-shrink:0;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0;}
+.modal-title{font-family:var(--active-urdu-font);font-size:20px;font-weight:700;color:var(--q-text);margin:0;}
+.modal-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.modal-body{padding:20px 22px;overflow-y:auto;overscroll-behavior:contain;flex:1;-webkit-overflow-scrolling:touch;}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--border);background:var(--surface-soft);flex-shrink:0;}
+.reader-content{font-family:var(--active-urdu-font);font-size:calc(var(--reader-font-size) + 1px);line-height:2.2;color:var(--text);}
+.reader-content[dir="ltr"]{font-family:var(--font-ui);font-size:calc(var(--reader-font-size) - 1px);line-height:1.8;}
+.reader-q{font-weight:700;font-size:1.08em;color:var(--q-text);background:var(--q-bg);border-inline-start:4px solid var(--primary);border-radius:14px;padding:14px 16px;margin-bottom:18px;}
+.reader-a{white-space:normal;overflow-wrap:anywhere;}
+.reader-meta-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-family:var(--font-ui);font-size:13px;}
+
+/* Syntax Table */
+.syntax-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
+.syntax-item{background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
+.syntax-code{display:inline-flex;align-items:center;justify-content:center;width:fit-content;padding:2px 10px;border-radius:8px;background:var(--primary-soft);color:var(--primary);font-family:monospace;font-size:14px;font-weight:700;direction:ltr;}
+.syntax-desc{font-size:13.5px;color:var(--text-secondary);}
+.syntax-try{align-self:flex-start;margin-top:4px;border:1px solid var(--primary-border);background:var(--surface);color:var(--primary);border-radius:var(--radius-pill);padding:3px 11px;font-size:12.5px;font-weight:700;cursor:pointer;}
+.syntax-try:hover{background:var(--primary-soft);}
+
+/* Mobile Bottom Navigation */
+.bottom-nav{display:none;}
+
+/* Floating Back to Top */
+.fab-top{position:fixed;left:18px;bottom:24px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:var(--surface-elevated);color:var(--primary);box-shadow:var(--shadow-md);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .2s,transform .2s,background-color .16s;}
+.fab-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+.fab-top:hover{background:var(--primary-soft);}
+.fab-top svg{width:22px;height:22px;}
+
+/* Toast Snackbar */
+.toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);}
+.toast-item{background:#202124;color:#fff;padding:10px 18px;border-radius:var(--radius-pill);font-size:13.5px;font-weight:600;box-shadow:var(--shadow-md);direction:rtl;animation:toastIn .2s ease-out;}
+[data-theme="dark"] .toast-item{background:#e8edf5;color:#11151d;}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* Loading Overlay */
+.loading-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);backdrop-filter:blur(10px);}
+.loading-spinner{width:46px;height:46px;margin:0 auto 16px;border:4px solid var(--primary-border);border-top-color:var(--primary);border-radius:50%;animation:spin .85s linear infinite;}
+.loading-panel{direction:rtl;text-align:center;padding:36px 26px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-md);width:100%;max-width:540px;margin:0 auto;}
+.loading-heading{font-family:var(--active-urdu-font);font-size:23px;font-weight:700;color:var(--q-text);margin-bottom:6px;}
+.loading-title{font-size:32px;font-weight:800;color:var(--primary);direction:ltr;margin-top:6px;}
+.loading-progress{width:100%;max-width:420px;height:12px;margin:14px auto 10px;background:var(--surface-soft);border-radius:var(--radius-pill);overflow:hidden;border:1px solid var(--primary-border);direction:ltr;}
+.loading-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#1a73e8,var(--primary));border-radius:var(--radius-pill);transition:width .15s ease;}
+.loading-progress-bar.is-indeterminate{width:38%;animation:indeterminate 1.25s ease-in-out infinite;}
+.loading-meta{font-size:13.5px;color:var(--muted);direction:rtl;font-weight:600;min-height:22px;}
+.loading-sub{margin-top:10px;font-family:var(--active-urdu-font);font-size:17px;color:var(--text-secondary);line-height:1.8;}
+.loading-note{margin-top:10px;display:inline-block;padding:6px 14px;border-radius:var(--radius-pill);background:var(--primary-soft);border:1px solid var(--primary-border);color:var(--primary);font-size:13px;font-weight:600;}
 @keyframes spin{to{transform:rotate(360deg);}}
 @keyframes indeterminate{0%{transform:translateX(-110%);}100%{transform:translateX(280%);}}
-@media (max-width:820px){
-  .header-inner{padding:10px 14px;}
+
+/* Mobile & Tablet Native App Experience */
+@media (max-width:900px){
+  .desktop-nav{display:none;}
   .header-badge{display:none;}
-  .page{padding:16px 12px 48px;}
-  .search-panel{padding:14px;border-radius:18px;}
-  .search-row{grid-template-columns:1fr;}
-  #txt{font-size:16px;height:50px;}
-  #txtR{height:46px;}
-  #searchT::before{width:100%;}
-  .toolbar{padding:12px;border-radius:16px;}
-  .toolbar-head{align-items:flex-start;}
-  #div p{padding:14px 15px;font-size:17px;line-height:2;}
-  .theQ{font-size:1.04em;padding:9px 12px;line-height:1.95;}
-  #div .mblV{display:block;}
+  .header-inner{padding:8px 14px;min-height:56px;}
+  .brand-logo{width:36px;height:36px;border-radius:10px;}
   .brand-name{font-size:19px;}
+  .page{padding:12px 12px calc(var(--bottom-nav-h) + 28px + env(safe-area-inset-bottom,0px));}
+  .search-panel{padding:12px;border-radius:18px;}
+  .search-row{grid-template-columns:1fr;gap:8px;}
+  #txt{font-size:16px;height:48px;border-radius:14px;padding:0 42px 0 104px;}
+  #txtR{height:42px;border-radius:12px;font-size:13.5px;}
+  .toolbar{padding:10px 12px;border-radius:16px;gap:9px;margin-top:10px;}
+  .chip-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;}
+  .chip-row::-webkit-scrollbar{display:none;}
+  .chkbb,.lang-filter{scroll-snap-align:start;}
+  .lang-filter{margin-inline-start:0;}
+  #div{margin-top:14px;}
+  #div p.result-card,.fatwa-card{padding:14px;border-radius:16px;}
+  .theQ{padding:9px 12px;border-radius:11px;}
+  .card-actions{width:100%;justify-content:flex-start;margin-top:4px;padding-top:6px;border-top:1px dashed var(--border);}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface-glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));direction:rtl;box-shadow:0 -4px 20px rgba(15,23,42,.08);will-change:transform;transition:transform .28s cubic-bezier(.4,0,.2,1);}
+  .bottom-nav.is-tucked{transform:translateY(105%);}
+  .bnav-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;background:transparent;color:var(--muted);font-family:var(--font-ui);font-size:11.5px;font-weight:700;cursor:pointer;padding:2px 4px;transition:color .16s,transform .12s;}
+  .bnav-btn:active{transform:scale(.93);}
+  .bnav-pill{display:flex;align-items:center;justify-content:center;width:54px;height:30px;border-radius:var(--radius-pill);transition:background-color .18s,color .18s;}
+  .bnav-btn svg{width:21px;height:21px;}
+  .bnav-btn.is-active{color:var(--primary);}
+  .bnav-btn.is-active .bnav-pill{background:var(--primary-soft);color:var(--primary);}
+  .bnav-count{position:absolute;top:2px;left:50%;transform:translateX(-22px);min-width:17px;height:17px;padding:0 4px;border-radius:var(--radius-pill);background:var(--primary);color:#fff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+  [data-theme="dark"] .bnav-count{color:#0c172b;}
+  .fab-top{bottom:calc(var(--bottom-nav-h) + 16px + env(safe-area-inset-bottom,0px));left:14px;width:44px;height:44px;}
+  .toast-wrap{bottom:calc(var(--bottom-nav-h) + 18px + env(safe-area-inset-bottom,0px));}
+  .modal-backdrop{padding:0;align-items:flex-end;}
+  .modal-sheet{max-width:100%;max-height:93dvh;border-radius:24px 24px 0 0;border-bottom:0;transform:translateY(100%);}
+  .modal-backdrop.is-open .modal-sheet{transform:translateY(0);}
+  .sheet-handle{display:block;}
+  .modal-header{padding:10px 14px;}
+  .modal-body{padding:16px;}
+  .modal-footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));}
+  .topics-grid{grid-template-columns:1fr;}
+  .settings-grid{grid-template-columns:1fr;}
 }
 @media (max-width:480px){
-  .brand-logo{width:36px;height:36px;}
-  .brand-sub{font-size:11px;}
-  .chip-row{gap:6px;}
-  .chkbb{min-height:36px;padding:5px 11px;font-size:13px;}
-  #srch .some{min-height:34px;padding:5px 10px;font-size:13px;}
-  .welcome-note{padding:16px;}
-  .welcome-title{font-size:19px;}
+  .brand-sub{font-size:10.5px;}
+  .welcome-note{padding:15px;}
+  .welcome-title{font-size:20px;}
+  .search-submit-btn{padding:0 11px;font-size:12.5px;}
+}
+@media print{
+  .site-header,.search-panel,.toolbar,.bottom-nav,.fab-top,.toast-wrap,.modal-header,.modal-footer,.card-actions,.more-btn{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  .modal-backdrop.is-open{position:static;background:#fff;padding:0;}
+  .modal-sheet{max-height:none;box-shadow:none;border:0;}
+  .modal-body{overflow:visible;padding:0;}
 }
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{transition:none !important;}
-  .loading-spinner{animation:none;}
+  *,*::before,*::after{transition:none !important;animation:none !important;}
 }
 </style>
 </head>
 
 <body onload="searchTT();firstME();">
 <h1 class="sr-only">دارالافتاء دیوبند فتاویٰ تلاش انجن — Darul Ifta Deoband Offline Search Engine</h1>
+
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand">
-      <img src="icon.png" alt="Darul Ifta Deoband Search" class="brand-logo" width="42" height="42">
+    <a class="brand" href="#search" onclick="event.preventDefault();switchTab('search');scrollToTop();">
+      <img src="icon.png" alt="Darul Ifta Deoband Search" class="brand-logo" width="40" height="40">
       <div class="brand-text">
         <span class="brand-name">دارالافتاء دیوبند</span>
-        <span class="brand-sub">Offline Fatawa &amp; Regex Search</span>
+        <span class="brand-sub"><span id="netDot" class="net-dot" title="Offline Ready"></span><span id="netLabel">Offline Fatawa Engine</span></span>
       </div>
-    </div>
+    </a>
+
+    <nav class="desktop-nav" aria-label="مین نیویگیشن">
+      <button type="button" class="dnav-btn is-active" data-tab="search" onclick="switchTab('search')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <span>تلاش</span>
+      </button>
+      <button type="button" class="dnav-btn" data-tab="topics" onclick="switchTab('topics')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+        <span>موضوعات</span>
+      </button>
+      <button type="button" class="dnav-btn" data-tab="saved" onclick="switchTab('saved')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+        <span>محفوظ</span>
+        <span id="savedBadgeDesktop" class="nav-badge" hidden>0</span>
+      </button>
+      <button type="button" class="dnav-btn" data-tab="settings" onclick="switchTab('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>ترتیبات</span>
+      </button>
+    </nav>
+
     <div class="header-actions">
       <button id="installBtn" type="button" class="install-btn" hidden>ایپ انسٹال کریں</button>
+      <button id="themeToggleBtn" type="button" class="icon-btn" title="تھیم تبدیل کریں (Light / Sepia / Dark)" aria-label="تھیم تبدیل کریں" onclick="cycleTheme()">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button type="button" class="icon-btn" title="تلاش کے رموز و ہدایات" aria-label="تلاش کے رموز و ہدایات" onclick="openSyntaxModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+      <button id="fullscreenBtn" type="button" class="icon-btn" title="فل اسکرین" aria-label="فل اسکرین" aria-pressed="false" onclick="toggleFullscreen()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 9 4 4 9 4"></polyline><polyline points="20 9 20 4 15 4"></polyline><polyline points="4 15 4 20 9 20"></polyline><polyline points="20 15 20 20 15 20"></polyline></svg>
+      </button>
       <span id="datasetBadge" class="header-badge">Darul Ifta Deoband</span>
     </div>
   </div>
 </header>
 
 <main id="demo" class="page">
-  <section class="search-panel" aria-label="تلاش">
-    <div id="theInputs" class="search-row">
-      <div class="field field-main">
-        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
-        <input type="text" id="txt" contextmenu="mymenu" dir="auto" autofocus placeholder=" Loading صرف کچھ سیکنڈ انتظار" aria-label="تلاش کریں" autocomplete="off" spellcheck="false" onchange="rns2();searchTT();"/>
-      </div>
-      <div class="field field-filter">
-        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
-        <input type="text" id="txtR" onclick="checka()" dir="auto" placeholder="نتائج میں فلٹر کریں…" aria-label="نتائج میں فلٹر کریں" disabled="disabled" oninput="rns3()"/>
-      </div>
-      <input type="hidden" id="txtH"/>
-      <menu type="context" id="mymenu" class="searchTTE"></menu>
-    </div>
-    <div id="searchT" aria-label="حالیہ تلاش" style="display:none"></div>
-  </section>
+  <!-- SEARCH VIEW -->
+  <div id="view-search" class="app-view is-active">
+    <section class="search-panel" aria-label="تلاش">
+      <form id="searchForm" onsubmit="handleSearchSubmit(event)" role="search">
+        <div id="theInputs" class="search-row">
+          <div class="field field-main">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+            <input type="text" id="txt" contextmenu="mymenu" dir="auto" enterkeyhint="search" autofocus placeholder="ڈیٹا لوڈ ہو رہا ہے، صرف چند لمحے انتظار فرمائیں…" aria-label="تلاش کریں" autocomplete="off" spellcheck="false" oninput="onSearchInput()"/>
+            <div class="field-actions">
+              <button type="button" id="clearSearchBtn" class="input-mini-btn" title="صاف کریں" aria-label="تلاش صاف کریں" onclick="clearSearchInput()" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+              <button type="button" id="voiceSearchBtn" class="input-mini-btn" title="آواز سے تلاش کریں" aria-label="آواز سے تلاش کریں" onclick="startVoiceSearch()" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+              </button>
+              <button type="submit" class="search-submit-btn">تلاش</button>
+            </div>
+          </div>
+          <div class="field field-filter">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+            <input type="text" id="txtR" onclick="checka()" dir="auto" placeholder="نتائج میں فلٹر کریں…" aria-label="نتائج میں فلٹر کریں" disabled="disabled" oninput="onFilterInput()"/>
+            <div class="field-actions">
+              <button type="button" id="clearFilterBtn" class="input-mini-btn" title="فلٹر صاف کریں" aria-label="فلٹر صاف کریں" onclick="clearFilterInput()" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+          </div>
+          <input type="hidden" id="txtH"/>
+          <menu type="context" id="mymenu" class="searchTTE"></menu>
+        </div>
+      </form>
+      <div id="searchT" aria-label="حالیہ تلاش"></div>
+    </section>
 
-  <section class="toolbar" aria-label="تلاش کے اختیارات">
-    <div class="toolbar-head">
-      <span id="cnt">دارالافتاء دیوبند — اردو و انگریزی فتاویٰ سرچ انجن</span>
-      <span id="hlp"><a target="_blank" rel="noopener" title="مدد حاصل کرنے کیلئے یہاں کلک کریں" onmouseover="document.getElementById('cnt').textContent='مدد حاصل کرنے کیلئے یہاں کلک کریں'" onmouseleave="document.getElementById('cnt').textContent='دارالافتاء دیوبند — اردو و انگریزی فتاویٰ سرچ انجن'" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH">?</a></span>
-    </div>
-    <div id="theitems">
-      <div class="chip-row">
-        <span class="chkbb is-active"><input style="display:none" id="dpsrch" onclick="rns2()" checked="checked" type="checkbox">مترادف الفاظ</span>
-        <span class="chkbb"><input style="display:none" id="engsrch" onclick="clr();" type="checkbox">انگریزی سرچ</span>
-        <span class="chkbb is-active"><input style="display:none" id="ch" checked="checked" onclick="rns2()" type="checkbox">اعراب کو نظر</span>
-        <span class="chkbb" style="display:none"><input style="display:none" id="od" onclick="rns2()" type="checkbox">ترتیب نظرانداز</span>
-        <span class="chkbb clear-chip"><button id="shC" value="سرچ رزلٹ ختم" style="display:none;" onclick="if(confirm('کیا تم تلاش کئے گئے الفاظ ختم کرنا چاہتے ہو')){localStorage.removeItem('searchT');location.reload()}"><b>سرچ رزلٹ ختم</b></button><b>سرچ رزلٹ ختم</b></span>
-        <div class="lang-filter" role="group" aria-label="زبان منتخب کریں">
-          <button type="button" class="lang-btn is-active" data-lang="all" onclick="setLangFilter('all',this)">تمام</button>
-          <button type="button" class="lang-btn" data-lang="ur" onclick="setLangFilter('ur',this)">اردو</button>
-          <button type="button" class="lang-btn" data-lang="en" onclick="setLangFilter('en',this)">English</button>
+    <section class="toolbar" aria-label="تلاش کے اختیارات">
+      <div class="toolbar-head">
+        <div class="stats-wrap">
+          <span id="cnt">دارالافتاء دیوبند — اردو، انگریزی و ہندی فتاویٰ سرچ انجن</span>
+          <span id="searchSpeed" class="search-speed" hidden></span>
+        </div>
+        <div class="toolbar-head-actions">
+          <select id="scopeSelect" class="mini-select" aria-label="تلاش کا دائرہ" onchange="setSearchScope(this.value)">
+            <option value="all">سوال و جواب</option>
+            <option value="q">صرف سوال</option>
+            <option value="a">صرف جواب</option>
+            <option value="f">فتویٰ نمبر</option>
+          </select>
+          <select id="sortSelect" class="mini-select" aria-label="ترتیب" onchange="setSortMode(this.value)">
+            <option value="relevance">بہترین مطابقت</option>
+            <option value="default">اصل ترتیب</option>
+            <option value="date_desc">جدید ترین</option>
+            <option value="date_asc">قدیم ترین</option>
+            <option value="fatwa_desc">فتویٰ نمبر</option>
+          </select>
+          <button type="button" class="syntax-btn" onclick="openSyntaxModal()">رموزِ تلاش</button>
+          <span id="hlp"><a target="_blank" rel="noopener noreferrer" title="ویڈیو رہنمائی" href="https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH">?</a></span>
         </div>
       </div>
-      <div id="srch">
-        <span id="srch-info">تلاش کا دائرہ منتخب کریں</span>
-        <span class="some" data-load="quran.AM" onclick="dataC(this)">قرآن تفسیر</span>
-        <span class="some" data-load="ur/deobandUrduAll.AM" onclick="dataC(this)">فتاوی فقہ (قدیم)</span>
-        <span class="some" data-load="lughat.AM" onclick="dataC(this)">لغات</span>
-        <span class="some" data-load="funoon.AM" onclick="dataC(this)">فنون عصریہ</span>
-        <span class="some" data-load="aqaid.AM" onclick="dataC(this)">عقائد و علم الکلام</span>
-        <span class="some" data-load="seerat.AM" onclick="dataC(this)">سیرت</span>
-        <span class="some" data-load="zuban.AM" onclick="dataC(this)">زبان و ادب</span>
-        <span class="some" data-load="rasail.AM" onclick="dataC(this)">رسائل جرائد مجلات اخبارات</span>
-        <span class="some" data-load="dua.AM" onclick="dataC(this)">دعائیں وظائف و عملیات</span>
-        <span class="some" data-load="dNizami.AM" onclick="dataC(this)">درس نظامی</span>
-        <span class="some" data-load="tareekh.AM" onclick="dataC(this)">تاریخ جغرافیہ و ممالک</span>
-        <span class="some" data-load="arabi.AM" onclick="dataC(this)">الکتب العربیۃ</span>
-        <span class="some" data-load="Aslah.AM" onclick="dataC(this)">اصلاحی کتب</span>
-        <span class="some" data-load="khatmeNabuwat.AM" onclick="dataC(this)">ختم نبوت</span>
-        <span class="some active" data-load="darulifta_deoband_qa.json" onclick="dataC(this)">دارالافتاء دیوبند (مکمل)</span>
-        <span class="some" data-load="jtr.AM" onclick="dataC(this)">ویڈیوں جامعۃ الرشید</span>
-        <span class="some" data-load="All.AM" onclick="dataC(this)">تمام کتب</span>
+
+      <div id="activeCatBar" class="active-cat-bar" hidden>
+        <span id="activeCatText">موضوع: </span>
+        <button type="button" class="active-cat-clear" onclick="clearCategoryFilter()">موضوع ہٹائیں ×</button>
+      </div>
+
+      <div id="theitems">
+        <div class="chip-row">
+          <label class="chkbb is-active" for="dpsrch"><input class="sr-only" id="dpsrch" onchange="onToggleOption('dpsrch')" checked="checked" type="checkbox">مترادف الفاظ</label>
+          <label class="chkbb" for="engsrch"><input class="sr-only" id="engsrch" onchange="onToggleOption('engsrch')" type="checkbox">انگریزی سرچ</label>
+          <label class="chkbb is-active" for="ch"><input class="sr-only" id="ch" checked="checked" onchange="onToggleOption('ch')" type="checkbox">اعراب کو نظرانداز</label>
+          <label class="chkbb" for="od" style="display:none"><input class="sr-only" id="od" onchange="onToggleOption('od')" type="checkbox">ترتیب نظرانداز</label>
+          <button type="button" id="collectionsToggleBtn" class="chkbb" onclick="toggleCollectionsPanel()">مجموعہ منتخب کریں</button>
+          <button type="button" id="clearHistoryBtn" class="chkbb clear-chip" onclick="clearSearchHistory()" oncontextmenu="event.preventDefault();forceReloadDatabase();"><span id="shC"></span>حالیہ تلاش صاف</button>
+          <div class="lang-filter" role="group" aria-label="زبان منتخب کریں">
+            <button type="button" class="lang-btn is-active" data-lang="all" onclick="setLangFilter('all',this)">تمام</button>
+            <button type="button" class="lang-btn" data-lang="ur" onclick="setLangFilter('ur',this)">اردو</button>
+            <button type="button" class="lang-btn" data-lang="en" onclick="setLangFilter('en',this)">English</button>
+            <button type="button" id="langHiBtn" class="lang-btn" data-lang="hi" onclick="setLangFilter('hi',this)" hidden>हिन्दी</button>
+          </div>
+        </div>
+
+        <div id="srch" style="display:none">
+          <span id="srch-info">تلاش کا مجموعہ / دائرہ منتخب کریں</span>
+          <span class="some" data-load="quran.AM" onclick="dataC(this)">قرآن تفسیر</span>
+          <span class="some" data-load="ur/deobandUrduAll.AM" onclick="dataC(this)">فتاوی فقہ (قدیم)</span>
+          <span class="some" data-load="lughat.AM" onclick="dataC(this)">لغات</span>
+          <span class="some" data-load="funoon.AM" onclick="dataC(this)">فنون عصریہ</span>
+          <span class="some" data-load="aqaid.AM" onclick="dataC(this)">عقائد و علم الکلام</span>
+          <span class="some" data-load="seerat.AM" onclick="dataC(this)">سیرت</span>
+          <span class="some" data-load="zuban.AM" onclick="dataC(this)">زبان و ادب</span>
+          <span class="some" data-load="rasail.AM" onclick="dataC(this)">رسائل جرائد مجلات اخبارات</span>
+          <span class="some" data-load="dua.AM" onclick="dataC(this)">دعائیں وظائف و عملیات</span>
+          <span class="some" data-load="dNizami.AM" onclick="dataC(this)">درس نظامی</span>
+          <span class="some" data-load="tareekh.AM" onclick="dataC(this)">تاریخ جغرافیہ و ممالک</span>
+          <span class="some" data-load="arabi.AM" onclick="dataC(this)">الکتب العربیۃ</span>
+          <span class="some" data-load="Aslah.AM" onclick="dataC(this)">اصلاحی کتب</span>
+          <span class="some" data-load="khatmeNabuwat.AM" onclick="dataC(this)">ختم نبوت</span>
+          <span class="some active" data-load="darulifta_deoband_qa.json" onclick="dataC(this)">دارالافتاء دیوبند (مکمل)</span>
+          <span class="some" data-load="jtr.AM" onclick="dataC(this)">ویڈیوں جامعۃ الرشید</span>
+          <span class="some" data-load="All.AM" onclick="dataC(this)">تمام کتب</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="div" class="results" aria-live="polite"></section>
+  </div>
+
+  <!-- TOPICS VIEW -->
+  <section id="view-topics" class="app-view" aria-label="موضوعات">
+    <div class="view-header">
+      <div class="view-header-top">
+        <div>
+          <h2 class="view-title">فتاویٰ کے موضوعات</h2>
+          <p id="topicsSummary" class="view-sub">کسی بھی موضوع پر کلک کر کے اس کے تمام فتاویٰ دیکھیں</p>
+        </div>
+      </div>
+      <div class="field">
+        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input type="text" id="topicFilterInput" dir="auto" placeholder="موضوع تلاش کریں (مثلاً: نماز، نکاح، زکوٰۃ، Salah)…" style="width:100%;height:46px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-soft);color:var(--text);padding:0 44px 0 14px;font-family:var(--font-ui);font-size:15px;outline:none;" oninput="renderTopicsView(this.value)">
+      </div>
+    </div>
+    <div id="topicsGrid" class="topics-grid"></div>
+  </section>
+
+  <!-- SAVED & HISTORY VIEW -->
+  <section id="view-saved" class="app-view" aria-label="محفوظ فتاویٰ">
+    <div class="view-header">
+      <div class="view-header-top">
+        <div>
+          <h2 class="view-title">محفوظ فتاویٰ اور مطالعہ ہسٹری</h2>
+          <p class="view-sub">آپ کے محفوظ کردہ فتاویٰ آپ کے ڈیوائس میں آف لائن محفوظ رہتے ہیں</p>
+        </div>
+        <div class="segmented-tabs" role="tablist">
+          <button type="button" id="segBookmarks" class="seg-btn is-active" onclick="renderSavedView('bookmarks')">محفوظ فتاویٰ</button>
+          <button type="button" id="segHistory" class="seg-btn" onclick="renderSavedView('history')">حالیہ مطالعہ</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-outline" onclick="exportBookmarks('txt')">ٹیکسٹ ایکسپورٹ (.txt)</button>
+        <button type="button" class="btn-outline" onclick="exportBookmarks('json')">بیک اپ ڈاؤنلوڈ (.json)</button>
+        <button type="button" id="clearSavedListBtn" class="btn-outline btn-danger-outline" onclick="clearActiveSavedTab()">فہرست صاف کریں</button>
+      </div>
+    </div>
+    <div id="savedList"></div>
+  </section>
+
+  <!-- SETTINGS VIEW -->
+  <section id="view-settings" class="app-view" aria-label="ترتیبات">
+    <div class="view-header">
+      <h2 class="view-title">ترتیبات اور آف لائن ڈیٹا</h2>
+      <p class="view-sub">پڑھنے کا انداز، فونٹ، تھیم اور آف لائن ڈیٹا مینجمنٹ</p>
+    </div>
+    <div class="settings-grid">
+      <div class="setting-card">
+        <h3>ظاہری شکل اور مطالعہ</h3>
+        <div class="setting-row">
+          <div><span class="setting-label">رنگین تھیم</span><span class="setting-hint">آرام دہ مطالعے کیلئے تھیم منتخب کریں</span></div>
+          <div class="theme-pills">
+            <button type="button" class="theme-pill" data-theme-opt="light" onclick="setTheme('light')">روشن</button>
+            <button type="button" class="theme-pill" data-theme-opt="sepia" onclick="setTheme('sepia')">کاغذی</button>
+            <button type="button" class="theme-pill" data-theme-opt="dark" onclick="setTheme('dark')">تاریک</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div><span class="setting-label">اردو فونٹ</span><span class="setting-hint">نستعلیق یا سادہ یونی کوڈ</span></div>
+          <div class="theme-pills">
+            <button type="button" class="theme-pill" data-font-opt="nastaleeq" onclick="setUrduFont('nastaleeq')">نستعلیق</button>
+            <button type="button" class="theme-pill" data-font-opt="clean" onclick="setUrduFont('clean')">سادہ</button>
+            <button type="button" class="theme-pill" data-font-opt="traditional" onclick="setUrduFont('traditional')">عربی/نسخ</button>
+          </div>
+        </div>
+        <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="setting-label">متن کا سائز</span>
+            <span id="fontSizeLabel" style="font-weight:700;color:var(--primary);direction:ltr;">18px</span>
+          </div>
+          <div class="font-slider-wrap">
+            <button type="button" class="btn-outline" onclick="adjustFontSize(-1)" style="min-height:32px;padding:0 12px;">A-</button>
+            <input type="range" id="fontSizeSlider" min="14" max="26" step="1" value="18" oninput="setFontSize(this.value)" aria-label="متن کا سائز">
+            <button type="button" class="btn-outline" onclick="adjustFontSize(1)" style="min-height:32px;padding:0 12px;">A+</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div><span class="setting-label">فل اسکرین موڈ</span><span class="setting-hint">مکمل اسکرین پر بغیر کسی بار کے مطالعہ کریں</span></div>
+          <button type="button" id="fullscreenSettingsBtn" class="btn-outline" onclick="toggleFullscreen()">فل اسکرین آن کریں</button>
+        </div>
+      </div>
+
+      <div class="setting-card">
+        <h3>آف لائن ذخیرہ اور اعداد و شمار</h3>
+        <div class="stat-grid">
+          <div class="stat-box"><div id="statTotal" class="stat-val">0</div><div class="stat-lbl">کل فتاویٰ</div></div>
+          <div class="stat-box"><div id="statUr" class="stat-val">0</div><div class="stat-lbl">اردو</div></div>
+          <div class="stat-box"><div id="statEn" class="stat-val">0</div><div class="stat-lbl">English / دیگر</div></div>
+        </div>
+        <div class="setting-row">
+          <div><span class="setting-label">موضوعات کی تعداد</span><span class="setting-hint">موجودہ ڈیٹا سیٹ میں</span></div>
+          <strong id="statCats" style="color:var(--primary);direction:ltr;">0</strong>
+        </div>
+        <div class="setting-row">
+          <div><span class="setting-label">تلاش کے رموز و شارٹ کٹس</span><span class="setting-hint">Regex اور اردو سرچ گائیڈ</span></div>
+          <button type="button" class="btn-outline" onclick="openSyntaxModal()">گائیڈ کھولیں</button>
+        </div>
+        <div class="setting-row">
+          <div><span class="setting-label">ڈیٹا بیس دوبارہ لوڈ کریں</span><span class="setting-hint">تازہ ترین فتاویٰ کیش اپڈیٹ کریں</span></div>
+          <button type="button" class="btn-outline btn-danger-outline" onclick="forceReloadDatabase()">کیش ری لوڈ</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="div" class="results" aria-live="polite"></section>
   <noscript dir="auto"><div class="empty-state"><div class="empty-title">مہربانی فرما کر JavaScript آن فرمائیں</div></div></noscript>
 </main>
-</body>
-</html>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="bottom-nav" aria-label="موبائل نیویگیشن">
+  <button type="button" class="bnav-btn is-active" data-tab="search" onclick="switchTab('search')">
+    <span class="bnav-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg></span>
+    <span>تلاش</span>
+  </button>
+  <button type="button" class="bnav-btn" data-tab="topics" onclick="switchTab('topics')">
+    <span class="bnav-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></span>
+    <span>موضوعات</span>
+  </button>
+  <button type="button" class="bnav-btn" data-tab="saved" onclick="switchTab('saved')">
+    <span class="bnav-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></span>
+    <span>محفوظ</span>
+    <span id="savedBadgeMobile" class="bnav-count" hidden>0</span>
+  </button>
+  <button type="button" class="bnav-btn" data-tab="settings" onclick="switchTab('settings')">
+    <span class="bnav-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span>
+    <span>ترتیبات</span>
+  </button>
+</nav>
+
+<!-- FLOATING BACK TO TOP -->
+<button type="button" id="fabTop" class="fab-top" aria-label="اوپر جائیں" title="اوپر جائیں" onclick="scrollToTop()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"></path></svg>
+</button>
+
+<!-- READER BOTTOM SHEET / MODAL -->
+<div id="readerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle" onclick="if(event.target===this)closeReader()">
+  <div class="modal-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-header">
+      <h2 id="readerTitle" class="modal-title">مطالعہ فتویٰ</h2>
+      <div class="modal-toolbar">
+        <button type="button" class="card-act-btn" title="فونٹ چھوٹا" onclick="adjustFontSize(-1)">A-</button>
+        <button type="button" class="card-act-btn" title="فونٹ بڑا" onclick="adjustFontSize(1)">A+</button>
+        <button type="button" id="readerSaveBtn" class="card-act-btn" onclick="toggleBookmarkFromReader()">محفوظ</button>
+        <button type="button" class="card-act-btn" onclick="copyFatwaFromReader()">کاپی</button>
+        <button type="button" class="card-act-btn" onclick="shareFatwaFromReader()">شیئر</button>
+        <button type="button" class="card-act-btn" onclick="printReaderFatwa()">پرنٹ</button>
+        <button type="button" class="icon-btn" style="width:32px;height:32px;" aria-label="بند کریں" onclick="closeReader()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+    <div id="readerBody" class="modal-body"></div>
+    <div class="modal-footer">
+      <button type="button" id="readerPrevBtn" class="btn-outline" onclick="navigateReader(-1)">→ پچھلا فتویٰ</button>
+      <span id="readerCounter" style="font-size:12.5px;color:var(--muted);font-weight:700;direction:ltr;"></span>
+      <button type="button" id="readerNextBtn" class="btn-outline" onclick="navigateReader(1)">اگلا فتویٰ ←</button>
+    </div>
+  </div>
+</div>
+
+<!-- SYNTAX GUIDE MODAL -->
+<div id="syntaxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syntaxTitle" onclick="if(event.target===this)closeSyntaxModal()">
+  <div class="modal-sheet" style="max-width:740px;">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-header">
+      <h2 id="syntaxTitle" class="modal-title">تلاش کے جدید رموز اور شارٹ کٹس</h2>
+      <button type="button" class="icon-btn" style="width:32px;height:32px;" aria-label="بند کریں" onclick="closeSyntaxModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="syntax-list">
+        <div class="syntax-item">
+          <span class="syntax-code">لفظ1 لفظ2</span>
+          <span class="syntax-desc">دونوں الفاظ ایک ہی فتویٰ میں کسی بھی ترتیب سے موجود ہوں۔</span>
+          <button type="button" class="syntax-try" onclick="trySyntaxExample('نماز جمعہ')">آزمائیں: نماز جمعہ</button>
+        </div>
+        <div class="syntax-item">
+          <span class="syntax-code">لفظ1/لفظ2</span>
+          <span class="syntax-desc">متبادل الفاظ (OR): ان میں سے کوئی ایک لفظ آجائے۔</span>
+          <button type="button" class="syntax-try" onclick="trySyntaxExample('روزہ/صوم کفارہ')">آزمائیں: روزہ/صوم کفارہ</button>
+        </div>
+        <div class="syntax-item">
+          <span class="syntax-code">تلاش1 &amp; تلاش2</span>
+          <span class="syntax-desc">دو مکمل علیحدہ جملوں یا شاخوں میں سے کسی ایک کی تلاش۔</span>
+          <button type="button" class="syntax-try" onclick="trySyntaxExample('زکوٰۃ سونا&amp;زکوٰۃ چاندی')">آزمائیں: زکوٰۃ سونا&amp;چاندی</button>
+        </div>
+        <div class="syntax-item">
+          <span class="syntax-code">لفظ٪</span>
+          <span class="syntax-desc">بالکل مکمل الگ لفظ کی تلاش (دوسرے لفظ کا حصہ نہ ہو)۔</span>
+          <button type="button" class="syntax-try" onclick="trySyntaxExample('حق٪ مہر')">آزمائیں: حق٪ مہر</button>
+        </div>
+        <div class="syntax-item">
+          <span class="syntax-code">۔  /  ،  /  '</span>
+          <span class="syntax-desc"><b>۔</b> صفر یا زیادہ حروف، <b>،</b> ایک یا زیادہ حروف، <b>'</b> اختیاری حرف۔</span>
+          <button type="button" class="syntax-try" onclick="trySyntaxExample('مس۔جد اعتکاف')">آزمائیں: مس۔جد اعتکاف</button>
+        </div>
+        <div class="syntax-item">
+          <span class="syntax-code">!انگریزی</span>
+          <span class="syntax-desc">فوری انگریزی تلاش (مترادف خودکار بند)۔</span>
+          <button type="button" class="syntax-try" onclick="trySyntaxExample('!zakat gold')">آزمائیں: !zakat gold</button>
+        </div>
+      </div>
+      <p style="margin:16px 0 0;font-size:13px;color:var(--muted);line-height:1.8;"><b>کی بورڈ شارٹ کٹس:</b> تلاش پر فوکس کیلئے <code>/</code> دبائیں، پاپ اپ بند کرنے کیلئے <code>Esc</code>، اور مطالعہ میں اگلے/پچھلے فتویٰ کیلئے تیر کے بٹن (<code>←</code> / <code>→</code>) استعمال کریں۔</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
 <script>
 var DEFAULT_DATA_URL = "darulifta_deoband_qa.json";
 var DEFAULT_JSONL_URL = "darulifta_deoband_qa.jsonl";
@@ -574,14 +842,78 @@ var RELEASE_API_URL = "https://api.github.com/repos/yasinULLAH/Islamic-Fatwa-QA-
 var DATA_MANIFEST_URL = "data/manifest.json";
 var DB_CACHE_VERSION = "6";
 var PAGE_BATCH_SIZE = 100;
+var inp = "";
 var currentLang = "all";
+var currentScope = "all";
+var currentSort = "relevance";
+var currentCategory = "";
+var currentTab = "search";
+var currentSavedSubTab = "bookmarks";
 var Words = [];
 var currentMatches = [];
 var filteredMatches = null;
+var sampleEntries = [];
 var renderedCount = 0;
+var categoryIndex = [];
+var cardRegistry = new Map();
+var readerList = [];
+var readerIndex = -1;
+var searchSeq = 0;
+var filterDebounceTimer = null;
+var warmIndexTimer = null;
+var activeSpeechRec = null;
+var uiInitialized = false;
+var datasetStats = { total: 0, ur: 0, en: 0, hi: 0, cats: 0 };
+
+var ACCENT_CHARS = /[ًٌٍََُِِّْٰٓۡٔؒ]/g;
+var ACCENT_SINGLE = /[ًٌٍََُِِّْٰٓۡٔؒ]/;
+var DEVANAGARI_RE = /[\u0900-\u097F]/;
+
+(function(){
+	var nativeReplaceAll = String.prototype.replaceAll;
+	String.prototype.replaceAll = function(search, replacement){
+		if(search instanceof RegExp){
+			var flags = search.flags.indexOf("g") >= 0 ? search.flags : search.flags + "g";
+			return this.replace(new RegExp(search.source, flags), replacement);
+		}
+		if(nativeReplaceAll){
+			return nativeReplaceAll.call(this, String(search), replacement);
+		}
+		return this.split(String(search)).join(String(replacement));
+	};
+})();
+
+String.prototype.rp = function(theString){
+	var aa = this;
+	if(!aa || !theString){ return aa; }
+	var clean = String(theString).trim();
+	if(!clean){ return aa; }
+	clean = clean.replaceAll("-", "|");
+	clean = clean.replaceAll(" ", ".{0!}");
+	clean = clean.replaceAll("\"", ".{0!}");
+	clean = clean.replaceAll("ـ", ".{0!}");
+	var pat = clean.replace(/٪/g, "").replace(/\.\{0!\}/g, ".{0,}").replace(/\|{2,}/g, "|").replace(/^\||\|$/g, "");
+	if(!pat){ return aa; }
+	try{
+		var rs = new RegExp(pat, "g");
+		return aa.replace(rs, "(" + clean + ")");
+	}catch(e){
+		return aa;
+	}
+};
+
+if(!String.prototype.replaceLast){
+	String.prototype.replaceLast = function(find, replace){
+		var index = this.lastIndexOf(find);
+		if(index >= 0){
+			return this.substring(0, index) + replace + this.substring(index + find.length);
+		}
+		return this.toString();
+	};
+}
 
 function escapeHtml(s){
-	return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+	return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 function formatSlug(slug){
@@ -589,13 +921,40 @@ function formatSlug(slug){
 	return String(slug).replace(/-/g, " ").replace(/\b[a-z]/g, function(ch){ return ch.toUpperCase(); });
 }
 
+function fastHash(str){
+	var h = 2166136261;
+	var s = String(str || "");
+	for(var i = 0; i < s.length; i++){
+		h ^= s.charCodeAt(i);
+		h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0;
+	}
+	return h.toString(36);
+}
+
 function isRecordObject(item){
 	return item !== null && typeof item === "object";
 }
 
+function getRecordId(item){
+	if(isRecordObject(item)){
+		if(item._id){ return item._id; }
+		var seed = item.u ? ("u_" + fastHash(item.u)) : (item.f ? ("f_" + fastHash(item.f + "|" + (item.q || "").slice(0, 60))) : ("r_" + fastHash((item.q || "") + "|" + (item.a || "").slice(0, 120))));
+		item._id = seed;
+		return seed;
+	}
+	return "s_" + fastHash(String(item || "").slice(0, 200));
+}
+
 function getRecordLang(item){
 	if(isRecordObject(item)){
-		return item.d === "ltr" ? "en" : "ur";
+		if(item.l){ return item.l; }
+		if(item.d === "ltr"){
+			var sample = (item.q || "").slice(0, 60) + (item.a || "").slice(0, 60);
+			item.l = DEVANAGARI_RE.test(sample) ? "hi" : "en";
+		}else{
+			item.l = "ur";
+		}
+		return item.l;
 	}
 	return /^\s*<span\b[^>]*\bdir\s*=\s*['"]?ltr['"]?/i.test(String(item || "")) ? "en" : "ur";
 }
@@ -605,6 +964,713 @@ function matchesLangFilter(item){
 	return getRecordLang(item) === currentLang;
 }
 
+function matchesCategoryFilter(item){
+	if(!currentCategory){ return true; }
+	return isRecordObject(item) && item.c === currentCategory;
+}
+
+function stripForSearch(s){
+	return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(ACCENT_CHARS, "");
+}
+
+function getSearchText(item, scope){
+	var sc = scope || "all";
+	if(isRecordObject(item)){
+		if(sc === "q"){ return stripForSearch(item.q || ""); }
+		if(sc === "a"){ return stripForSearch(item.a || ""); }
+		if(sc === "f"){ return stripForSearch(item.f || ""); }
+		if(typeof item._s === "string"){ return item._s; }
+		item._s = stripForSearch((item.q || "") + " " + (item.a || "") + " " + (item.f || "") + " " + (item.c || ""));
+		return item._s;
+	}
+	return stripForSearch(item);
+}
+
+function makeRegex(pattern, flags){
+	if(pattern == null || pattern === ""){ return null; }
+	try{ return new RegExp(pattern, flags || ""); }
+	catch(e){
+		try{ return new RegExp(String(pattern).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), flags || ""); }
+		catch(e2){ return null; }
+	}
+}
+
+function splitTopLevel(str, delim){
+	var out = [];
+	var depth = 0;
+	var escaped = false;
+	var start = 0;
+	var dLen = delim.length;
+	for(var i = 0; i < str.length; i++){
+		var ch = str.charAt(i);
+		if(escaped){ escaped = false; continue; }
+		if(ch === "\\"){ escaped = true; continue; }
+		if(ch === "("){ depth++; }
+		else if(ch === ")" && depth > 0){ depth--; }
+		else if(depth === 0 && str.slice(i, i + dLen) === delim){
+			out.push(str.slice(start, i));
+			i += dLen - 1;
+			start = i + 1;
+		}
+	}
+	out.push(str.slice(start));
+	return out;
+}
+
+/* Preferences: Theme, Font, Size */
+function getSavedPrefs(){
+	try{
+		var raw = localStorage.getItem("did_prefs");
+		if(raw){ return JSON.parse(raw) || {}; }
+	}catch(e){}
+	return {};
+}
+function savePrefs(patch){
+	var cur = getSavedPrefs();
+	for(var k in patch){
+		if(Object.prototype.hasOwnProperty.call(patch, k)){ cur[k] = patch[k]; }
+	}
+	try{ localStorage.setItem("did_prefs", JSON.stringify(cur)); }catch(e){}
+}
+function setTheme(mode, silent){
+	var m = (mode === "dark" || mode === "sepia") ? mode : "light";
+	if(m === "light"){ document.documentElement.removeAttribute("data-theme"); }
+	else{ document.documentElement.setAttribute("data-theme", m); }
+	var meta = document.getElementById("themeColorMeta");
+	if(meta){
+		meta.setAttribute("content", m === "dark" ? "#0f1218" : (m === "sepia" ? "#f4eee2" : "#0b57d0"));
+	}
+	var pills = document.querySelectorAll("[data-theme-opt]");
+	for(var i = 0; i < pills.length; i++){
+		pills[i].classList.toggle("is-active", pills[i].getAttribute("data-theme-opt") === m);
+	}
+	var icon = document.getElementById("themeIcon");
+	if(icon){
+		if(m === "dark"){
+			icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+		}else if(m === "sepia"){
+			icon.innerHTML = '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>';
+		}else{
+			icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+		}
+	}
+	savePrefs({ theme: m });
+	if(!silent){
+		var names = { light: "روشن تھیم", sepia: "کاغذی مطالعہ تھیم", dark: "تاریک تھیم" };
+		showToast(names[m] || m);
+	}
+}
+function cycleTheme(){
+	var cur = document.documentElement.getAttribute("data-theme") || "light";
+	var next = cur === "light" ? "sepia" : (cur === "sepia" ? "dark" : "light");
+	setTheme(next);
+}
+/* Fullscreen Mode */
+function isFullscreenActive(){
+	return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+}
+function updateFullscreenUI(){
+	var on = isFullscreenActive();
+	var btn = document.getElementById("fullscreenBtn");
+	if(btn){
+		btn.classList.toggle("is-active", on);
+		btn.setAttribute("aria-pressed", on ? "true" : "false");
+		btn.title = on ? "فل اسکرین بند کریں" : "فل اسکرین";
+		btn.setAttribute("aria-label", btn.title);
+		var svg = btn.querySelector("svg");
+		if(svg){
+			svg.innerHTML = on
+				? '<polyline points="9 4 9 9 4 9"></polyline><polyline points="15 4 15 9 20 9"></polyline><polyline points="9 20 9 15 4 15"></polyline><polyline points="15 20 15 15 20 15"></polyline>'
+				: '<polyline points="4 9 4 4 9 4"></polyline><polyline points="20 9 20 4 15 4"></polyline><polyline points="4 15 4 20 9 20"></polyline><polyline points="20 15 20 20 15 20"></polyline>';
+		}
+	}
+	var sbtn = document.getElementById("fullscreenSettingsBtn");
+	if(sbtn){ sbtn.textContent = on ? "فل اسکرین بند کریں" : "فل اسکرین آن کریں"; }
+}
+function toggleFullscreen(){
+	var el = document.documentElement;
+	if(!isFullscreenActive()){
+		var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+		if(!req){
+			showToast("اس براؤزر میں فل اسکرین دستیاب نہیں ہے");
+			return;
+		}
+		try{
+			var p = req.call(el);
+			if(p && p.catch){ p.catch(function(){ showToast("فل اسکرین شروع نہیں ہو سکی"); }); }
+		}catch(e){ showToast("فل اسکرین شروع نہیں ہو سکی"); }
+	}else{
+		var exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+		if(!exit){ return; }
+		try{
+			var p2 = exit.call(document);
+			if(p2 && p2.catch){ p2.catch(function(){}); }
+		}catch(e){}
+	}
+}
+["fullscreenchange", "webkitfullscreenchange", "MSFullscreenChange"].forEach(function(evt){
+	document.addEventListener(evt, function(){
+		updateFullscreenUI();
+		if(isFullscreenActive()){ showToast("فل اسکرین موڈ آن ہے (Esc یا فل اسکرین بٹن سے بند کریں)"); }
+	});
+});
+function setFontSize(px){
+	var n = Math.max(14, Math.min(26, parseInt(px, 10) || 18));
+	document.documentElement.style.setProperty("--reader-font-size", n + "px");
+	var slider = document.getElementById("fontSizeSlider");
+	if(slider){ slider.value = String(n); }
+	var lbl = document.getElementById("fontSizeLabel");
+	if(lbl){ lbl.textContent = n + "px"; }
+	savePrefs({ fontSize: n });
+}
+function adjustFontSize(delta){
+	var cur = parseInt(getSavedPrefs().fontSize, 10) || 18;
+	setFontSize(cur + delta);
+}
+function setUrduFont(fontKey){
+	var f = (fontKey === "clean" || fontKey === "traditional") ? fontKey : "nastaleeq";
+	if(f === "nastaleeq"){ document.documentElement.removeAttribute("data-urdu-font"); }
+	else{ document.documentElement.setAttribute("data-urdu-font", f); }
+	var pills = document.querySelectorAll("[data-font-opt]");
+	for(var i = 0; i < pills.length; i++){
+		pills[i].classList.toggle("is-active", pills[i].getAttribute("data-font-opt") === f);
+	}
+	savePrefs({ urduFont: f });
+}
+function applySavedPreferences(){
+	var prefs = getSavedPrefs();
+	/* White/light theme is always the default; only an explicit saved choice overrides it. */
+	var theme = prefs.theme;
+	setTheme(theme || "light", true);
+	setFontSize(prefs.fontSize || 18);
+	setUrduFont(prefs.urduFont || "nastaleeq");
+}
+applySavedPreferences();
+
+/* Toast */
+function showToast(msg){
+	var wrap = document.getElementById("toastWrap");
+	if(!wrap || !msg){ return; }
+	var el = document.createElement("div");
+	el.className = "toast-item";
+	el.textContent = msg;
+	wrap.appendChild(el);
+	setTimeout(function(){
+		el.style.opacity = "0";
+		el.style.transition = "opacity .2s";
+		setTimeout(function(){ if(el.parentNode){ el.parentNode.removeChild(el); } }, 220);
+	}, 2400);
+}
+
+/* Bookmarks & Reading History */
+function getBookmarks(){
+	try{
+		var raw = localStorage.getItem("did_bookmarks");
+		var arr = raw ? JSON.parse(raw) : [];
+		return Array.isArray(arr) ? arr : [];
+	}catch(e){ return []; }
+}
+function saveBookmarks(list){
+	try{ localStorage.setItem("did_bookmarks", JSON.stringify(list)); }catch(e){
+		showToast("اسٹوریج بھر چکی ہے، کچھ محفوظ فتاویٰ کم کریں");
+	}
+	updateSavedBadges();
+}
+function isBookmarked(id){
+	var list = getBookmarks();
+	for(var i = 0; i < list.length; i++){ if(list[i].id === id){ return true; } }
+	return false;
+}
+function makeSnapshot(item){
+	var id = getRecordId(item);
+	if(isRecordObject(item)){
+		return {
+			id: id, q: item.q || "", a: item.a || "", d: item.d || "rtl",
+			f: item.f || "", c: item.c || "", dt: item.dt || "", u: item.u || "", l: getRecordLang(item),
+			savedAt: Date.now()
+		};
+	}
+	return { id: id, raw: String(item || ""), savedAt: Date.now() };
+}
+function toggleBookmarkItem(item){
+	if(!item){ return false; }
+	var id = getRecordId(item);
+	var list = getBookmarks();
+	var idx = -1;
+	for(var i = 0; i < list.length; i++){ if(list[i].id === id){ idx = i; break; } }
+	var saved = false;
+	if(idx >= 0){
+		list.splice(idx, 1);
+		showToast("فتویٰ محفوظ فہرست سے ہٹا دیا گیا");
+	}else{
+		list.unshift(makeSnapshot(item));
+		if(list.length > 300){ list = list.slice(0, 300); }
+		saved = true;
+		showToast("فتویٰ محفوظ کر لیا گیا");
+	}
+	saveBookmarks(list);
+	syncBookmarkButtons(id, saved);
+	if(currentTab === "saved" && currentSavedSubTab === "bookmarks"){
+		renderSavedView("bookmarks");
+	}
+	return saved;
+}
+function syncBookmarkButtons(id, saved){
+	var btns = document.querySelectorAll('[data-bm-id="' + id + '"]');
+	for(var i = 0; i < btns.length; i++){
+		btns[i].classList.toggle("is-saved", saved);
+		var lbl = btns[i].querySelector(".bm-txt");
+		if(lbl){ lbl.textContent = saved ? "محفوظ شدہ" : "محفوظ"; }
+	}
+	if(readerIndex >= 0 && readerList[readerIndex]){
+		var curItem = readerList[readerIndex].item || readerList[readerIndex];
+		if(getRecordId(curItem) === id){
+			var rBtn = document.getElementById("readerSaveBtn");
+			if(rBtn){
+				rBtn.classList.toggle("is-saved", saved);
+				rBtn.textContent = saved ? "محفوظ شدہ ✓" : "محفوظ";
+			}
+		}
+	}
+}
+function updateSavedBadges(){
+	var cnt = getBookmarks().length;
+	var b1 = document.getElementById("savedBadgeDesktop");
+	var b2 = document.getElementById("savedBadgeMobile");
+	if(b1){ b1.textContent = String(cnt); b1.hidden = cnt <= 0; }
+	if(b2){ b2.textContent = String(cnt); b2.hidden = cnt <= 0; }
+}
+function getReadingHistory(){
+	try{
+		var raw = localStorage.getItem("did_history");
+		var arr = raw ? JSON.parse(raw) : [];
+		return Array.isArray(arr) ? arr : [];
+	}catch(e){ return []; }
+}
+function addReadingHistory(item){
+	if(!item){ return; }
+	var id = getRecordId(item);
+	var list = getReadingHistory().filter(function(x){ return x.id !== id; });
+	list.unshift(makeSnapshot(item));
+	if(list.length > 35){ list = list.slice(0, 35); }
+	try{ localStorage.setItem("did_history", JSON.stringify(list)); }catch(e){}
+}
+function formatFatwaPlainText(item){
+	if(isRecordObject(item)){
+		var lines = [];
+		if(item.f){ lines.push("Fatwa No: " + item.f); }
+		if(item.c){ lines.push("Category: " + item.c); }
+		if(item.dt){ lines.push("Date: " + item.dt); }
+		if(item.q){ lines.push("\nسوال / Question:\n" + item.q); }
+		if(item.a){ lines.push("\nجواب / Answer:\n" + item.a); }
+		if(item.u){ lines.push("\nSource: " + item.u); }
+		return lines.join("\n").trim();
+	}
+	return stripForSearch(item).trim();
+}
+function copyTextToClipboard(text){
+	if(navigator.clipboard && navigator.clipboard.writeText){
+		navigator.clipboard.writeText(text).then(function(){
+			showToast("فتویٰ کا متن کاپی ہو گیا");
+		}).catch(function(){ fallbackCopy(text); });
+	}else{
+		fallbackCopy(text);
+	}
+}
+function fallbackCopy(text){
+	var ta = document.createElement("textarea");
+	ta.value = text;
+	ta.style.position = "fixed";
+	ta.style.opacity = "0";
+	document.body.appendChild(ta);
+	ta.select();
+	try{ document.execCommand("copy"); showToast("فتویٰ کا متن کاپی ہو گیا"); }catch(e){ showToast("کاپی نہیں ہو سکا"); }
+	document.body.removeChild(ta);
+}
+function shareFatwaItem(item){
+	if(!item){ return; }
+	var txt = formatFatwaPlainText(item);
+	var title = (isRecordObject(item) && item.q) ? item.q.slice(0, 90) : "Darul Ifta Deoband Fatwa";
+	var url = (isRecordObject(item) && item.u) ? item.u : location.href;
+	if(navigator.share){
+		navigator.share({ title: title, text: txt.slice(0, 1200), url: url }).catch(function(){});
+	}else{
+		copyTextToClipboard(txt);
+	}
+}
+function exportBookmarks(format){
+	var list = getBookmarks();
+	if(!list.length){ showToast("کوئی محفوظ فتویٰ موجود نہیں"); return; }
+	var content = "", mime = "text/plain;charset=utf-8", filename = "darulifta-bookmarks.txt";
+	if(format === "json"){
+		content = JSON.stringify(list, null, 2);
+		mime = "application/json;charset=utf-8";
+		filename = "darulifta-bookmarks.json";
+	}else{
+		content = list.map(function(item, i){
+			return "==============================\n#" + (i + 1) + "\n" + formatFatwaPlainText(item.raw ? item.raw : item);
+		}).join("\n\n");
+	}
+	var blob = new Blob([content], { type: mime });
+	var a = document.createElement("a");
+	a.href = URL.createObjectURL(blob);
+	a.download = filename;
+	document.body.appendChild(a);
+	a.click();
+	setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 500);
+	showToast("فائل ڈاؤنلوڈ شروع ہو گئی");
+}
+function clearActiveSavedTab(){
+	if(currentSavedSubTab === "bookmarks"){
+		if(!getBookmarks().length){ return; }
+		if(confirm("کیا آپ تمام محفوظ فتاویٰ ختم کرنا چاہتے ہیں؟")){
+			saveBookmarks([]);
+			renderSavedView("bookmarks");
+			showToast("محفوظ فتاویٰ صاف کر دیے گئے");
+		}
+	}else{
+		if(!getReadingHistory().length){ return; }
+		if(confirm("کیا آپ مطالعہ ہسٹری صاف کرنا چاہتے ہیں؟")){
+			localStorage.removeItem("did_history");
+			renderSavedView("history");
+			showToast("مطالعہ ہسٹری صاف ہو گئی");
+		}
+	}
+}
+
+/* Tab Navigation */
+function switchTab(tabName){
+	var valid = (tabName === "topics" || tabName === "saved" || tabName === "settings") ? tabName : "search";
+	currentTab = valid;
+	var views = document.querySelectorAll(".app-view");
+	for(var i = 0; i < views.length; i++){
+		views[i].classList.toggle("is-active", views[i].id === "view-" + valid);
+	}
+	var navBtns = document.querySelectorAll("[data-tab]");
+	for(var j = 0; j < navBtns.length; j++){
+		navBtns[j].classList.toggle("is-active", navBtns[j].getAttribute("data-tab") === valid);
+	}
+	if(valid === "topics"){ renderTopicsView(document.getElementById("topicFilterInput") ? document.getElementById("topicFilterInput").value : ""); }
+	else if(valid === "saved"){ renderSavedView(currentSavedSubTab); }
+	else if(valid === "settings"){ updateSettingsStats(); }
+	setBarsTucked(false);
+	window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function scrollToTop(){
+	setBarsTucked(false);
+	window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* Dataset Indexing & Topics */
+function buildCategoryIndex(){
+	var map = Object.create(null);
+	var ur = 0, en = 0, hi = 0;
+	for(var i = 0; i < Words.length; i++){
+		var it = Words[i];
+		var lg = getRecordLang(it);
+		if(lg === "en"){ en++; } else if(lg === "hi"){ hi++; } else { ur++; }
+		if(isRecordObject(it) && it.c){
+			map[it.c] = (map[it.c] || 0) + 1;
+		}
+	}
+	var arr = [];
+	for(var k in map){
+		arr.push({ name: k, count: map[k] });
+	}
+	arr.sort(function(a, b){ return b.count - a.count; });
+	categoryIndex = arr;
+	datasetStats = { total: Words.length, ur: ur, en: en, hi: hi, cats: arr.length };
+	var hiBtn = document.getElementById("langHiBtn");
+	if(hiBtn){ hiBtn.hidden = hi <= 0; }
+	updateSettingsStats();
+	scheduleBackgroundIndexWarmup();
+}
+
+function scheduleBackgroundIndexWarmup(){
+	if(warmIndexTimer){ clearTimeout(warmIndexTimer); warmIndexTimer = null; }
+	var idx = 0;
+	var total = Words.length;
+	function step(){
+		var limit = Math.min(idx + 3500, total);
+		for(; idx < limit; idx++){
+			var it = Words[idx];
+			if(isRecordObject(it) && typeof it._s !== "string"){
+				it._s = stripForSearch((it.q || "") + " " + (it.a || "") + " " + (it.f || "") + " " + (it.c || ""));
+			}
+		}
+		if(idx < total){
+			warmIndexTimer = setTimeout(step, 25);
+		}else{
+			warmIndexTimer = null;
+		}
+	}
+	warmIndexTimer = setTimeout(step, 80);
+}
+
+function updateSettingsStats(){
+	var elT = document.getElementById("statTotal");
+	var elU = document.getElementById("statUr");
+	var elE = document.getElementById("statEn");
+	var elC = document.getElementById("statCats");
+	if(elT){ elT.textContent = datasetStats.total.toLocaleString(); }
+	if(elU){ elU.textContent = datasetStats.ur.toLocaleString(); }
+	if(elE){ elE.textContent = (datasetStats.en + datasetStats.hi).toLocaleString(); }
+	if(elC){ elC.textContent = datasetStats.cats.toLocaleString(); }
+}
+
+function renderTopicsView(filterText){
+	var grid = document.getElementById("topicsGrid");
+	var sum = document.getElementById("topicsSummary");
+	if(!grid){ return; }
+	if(!categoryIndex.length){
+		grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="empty-title">موضوعات دستیاب نہیں</div><div class="empty-sub">منتخب کردہ ڈیٹا سیٹ میں موضوعات کی فہرست موجود نہیں ہے۔</div></div>';
+		return;
+	}
+	var q = stripForSearch(String(filterText || "").trim()).toLowerCase();
+	var list = q ? categoryIndex.filter(function(c){ return stripForSearch(c.name).toLowerCase().indexOf(q) >= 0; }) : categoryIndex;
+	if(sum){ sum.textContent = "کل " + list.length.toLocaleString() + " موضوعات دستیاب ہیں"; }
+	if(!list.length){
+		grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="empty-title">کوئی موضوع نہیں ملا</div><div class="empty-sub">دوسرا لفظ لکھ کر تلاش کریں۔</div></div>';
+		return;
+	}
+	var html = "";
+	var max = Math.min(list.length, 300);
+	for(var i = 0; i < max; i++){
+		var c = list[i];
+		html += '<button type="button" class="topic-card" data-cat="' + escapeHtml(c.name) + '"><span class="topic-name">' + escapeHtml(c.name) + '</span><span class="topic-count">' + c.count.toLocaleString() + '</span></button>';
+	}
+	grid.innerHTML = html;
+}
+
+function selectCategory(catName){
+	currentCategory = catName || "";
+	var bar = document.getElementById("activeCatBar");
+	var txt = document.getElementById("activeCatText");
+	if(bar && txt){
+		if(currentCategory){
+			bar.hidden = false;
+			txt.textContent = "منتخب موضوع: " + currentCategory;
+		}else{
+			bar.hidden = true;
+		}
+	}
+	switchTab("search");
+	var qVal = document.getElementById("txt") ? document.getElementById("txt").value.trim() : "";
+	if(qVal){
+		rns2();
+	}else if(currentCategory){
+		browseCategoryFatawa(currentCategory);
+	}else{
+		theRand();
+	}
+}
+
+function clearCategoryFilter(){
+	selectCategory("");
+}
+
+function browseCategoryFatawa(catName){
+	var entries = [];
+	for(var i = 0; i < Words.length; i++){
+		var it = Words[i];
+		if(matchesLangFilter(it) && isRecordObject(it) && it.c === catName){
+			entries.push({ item: it, regs: null, score: 0 });
+		}
+	}
+	sortEntries(entries, "");
+	currentMatches = entries;
+	filteredMatches = null;
+	renderedCount = 0;
+	document.getElementById("cnt").textContent = "موضوع کے کل فتاویٰ: " + entries.length.toLocaleString();
+	var spd = document.getElementById("searchSpeed");
+	if(spd){ spd.hidden = true; }
+	if(!entries.length){
+		$("#div").html('<div class="empty-state"><div class="empty-title">اس زبان میں کوئی فتویٰ نہیں ملا</div><div class="empty-sub">زبان کا فلٹر "تمام" منتخب کریں۔</div></div>');
+		$("#txtR").prop("disabled", true).val("");
+	}else{
+		$("#div").html("");
+		renderNextBatch();
+		$("#txtR").prop("disabled", false).css("opacity", "1");
+	}
+}
+
+function renderSavedView(subTab){
+	currentSavedSubTab = subTab === "history" ? "history" : "bookmarks";
+	var b1 = document.getElementById("segBookmarks");
+	var b2 = document.getElementById("segHistory");
+	if(b1){ b1.classList.toggle("is-active", currentSavedSubTab === "bookmarks"); }
+	if(b2){ b2.classList.toggle("is-active", currentSavedSubTab === "history"); }
+	var container = document.getElementById("savedList");
+	if(!container){ return; }
+	var rawList = currentSavedSubTab === "bookmarks" ? getBookmarks() : getReadingHistory();
+	if(!rawList.length){
+		var emptyTitle = currentSavedSubTab === "bookmarks" ? "ابھی کوئی فتویٰ محفوظ نہیں کیا گیا" : "حالیہ مطالعہ خالی ہے";
+		var emptySub = currentSavedSubTab === "bookmarks" ? "کسی بھی فتویٰ کے نیچے موجود 'محفوظ' بٹن پر کلک کریں۔" : "جو فتاویٰ آپ مطالعہ موڈ میں کھولیں گے وہ یہاں نظر آئیں گے۔";
+		container.innerHTML = '<div class="empty-state"><div class="empty-title">' + emptyTitle + '</div><div class="empty-sub">' + emptySub + '</div></div>';
+		return;
+	}
+	var entries = rawList.map(function(snap){ return { item: snap.raw ? snap.raw : snap, regs: null }; });
+	var html = "";
+	for(var i = 0; i < entries.length; i++){
+		html += formatResult(entries[i].item, null, entries, i);
+	}
+	container.innerHTML = html;
+}
+
+/* Reader Modal */
+function openReaderWithList(list, index){
+	if(!list || !list.length || index < 0 || index >= list.length){ return; }
+	readerList = list;
+	readerIndex = index;
+	var entry = list[index];
+	var item = entry.item !== undefined ? entry.item : entry;
+	var regs = entry.regs || null;
+	var id = getRecordId(item);
+	addReadingHistory(item);
+	var body = document.getElementById("readerBody");
+	var modal = document.getElementById("readerModal");
+	var saveBtn = document.getElementById("readerSaveBtn");
+	var prevBtn = document.getElementById("readerPrevBtn");
+	var nextBtn = document.getElementById("readerNextBtn");
+	var counter = document.getElementById("readerCounter");
+	var saved = isBookmarked(id);
+	if(saveBtn){
+		saveBtn.classList.toggle("is-saved", saved);
+		saveBtn.textContent = saved ? "محفوظ شدہ ✓" : "محفوظ";
+	}
+	if(prevBtn){ prevBtn.disabled = index <= 0; prevBtn.style.opacity = index <= 0 ? ".45" : "1"; }
+	if(nextBtn){ nextBtn.disabled = index >= list.length - 1; nextBtn.style.opacity = index >= list.length - 1 ? ".45" : "1"; }
+	if(counter){ counter.textContent = (index + 1) + " / " + list.length; }
+	if(isRecordObject(item)){
+		var dir = item.d === "ltr" ? "ltr" : "rtl";
+		var qHtml = escapeHtml(item.q || "").replace(/\r\n|\r|\n/g, "<br>").replace(/(<br>){3,}/g, "<br><br>");
+		var aHtml = escapeHtml(item.a || "").replace(/\r\n|\r|\n/g, "<br>").replace(/(<br>){3,}/g, "<br><br>");
+		if(regs && regs.length){
+			for(var r = 0; r < regs.length; r++){
+				if(regs[r]){ qHtml = highlightHtmlChunk(qHtml, regs[r]); aHtml = highlightHtmlChunk(aHtml, regs[r]); }
+			}
+		}
+		qHtml = fixNumbers(qHtml.trim());
+		aHtml = fixNumbers(aHtml.trim());
+		var meta = [];
+		if(item.c){ meta.push('<button type="button" class="meta-pill meta-cat" onclick="closeReader();selectCategory(\'' + escapeHtml(item.c).replace(/&#39;/g, "\\&#39;") + '\')">' + escapeHtml(item.c) + '</button>'); }
+		if(item.f){ meta.push('<span class="meta-pill" dir="ltr">' + escapeHtml(item.f) + '</span>'); }
+		if(item.dt){ meta.push('<span class="meta-pill" dir="ltr">' + escapeHtml(item.dt) + '</span>'); }
+		if(item.u && /^https?:\/\//i.test(item.u)){
+			var linkLabel = dir === "ltr" ? "View on Darul Ifta ↗" : "دارالافتاء پر دیکھیں ↗";
+			meta.push('<a class="card-act-btn" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(item.u) + '">' + linkLabel + '</a>');
+		}
+		var html = '<div class="reader-content" dir="' + dir + '">';
+		if(meta.length){ html += '<div class="reader-meta-bar">' + meta.join("") + '</div>'; }
+		if(qHtml){ html += '<div class="reader-q">' + qHtml + '</div>'; }
+		if(aHtml){ html += '<div class="reader-a">' + aHtml + '</div>'; }
+		html += '</div>';
+		body.innerHTML = html;
+	}else{
+		body.innerHTML = '<div class="reader-content">' + formatResult(item, regs) + '</div>';
+	}
+	body.scrollTop = 0;
+	modal.classList.add("is-open");
+	document.body.style.overflow = "hidden";
+}
+function closeReader(){
+	var modal = document.getElementById("readerModal");
+	if(modal){ modal.classList.remove("is-open"); }
+	document.body.style.overflow = "";
+}
+function navigateReader(delta){
+	var next = readerIndex + delta;
+	if(next >= 0 && next < readerList.length){
+		openReaderWithList(readerList, next);
+	}
+}
+function toggleBookmarkFromReader(){
+	if(readerIndex < 0 || !readerList[readerIndex]){ return; }
+	var entry = readerList[readerIndex];
+	toggleBookmarkItem(entry.item !== undefined ? entry.item : entry);
+}
+function copyFatwaFromReader(){
+	if(readerIndex < 0 || !readerList[readerIndex]){ return; }
+	var entry = readerList[readerIndex];
+	copyTextToClipboard(formatFatwaPlainText(entry.item !== undefined ? entry.item : entry));
+}
+function shareFatwaFromReader(){
+	if(readerIndex < 0 || !readerList[readerIndex]){ return; }
+	var entry = readerList[readerIndex];
+	shareFatwaItem(entry.item !== undefined ? entry.item : entry);
+}
+function printReaderFatwa(){
+	window.print();
+}
+
+/* Syntax Modal */
+function openSyntaxModal(){
+	var m = document.getElementById("syntaxModal");
+	if(m){ m.classList.add("is-open"); document.body.style.overflow = "hidden"; }
+}
+function closeSyntaxModal(){
+	var m = document.getElementById("syntaxModal");
+	if(m){ m.classList.remove("is-open"); document.body.style.overflow = ""; }
+}
+function trySyntaxExample(q){
+	closeSyntaxModal();
+	switchTab("search");
+	var el = document.getElementById("txt");
+	if(el){ el.value = q; onSearchInput(); }
+	rns2();
+	searchTT();
+}
+
+/* Voice Search */
+function setupVoiceSearch(){
+	var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+	var btn = document.getElementById("voiceSearchBtn");
+	if(SR && btn){ btn.hidden = false; }
+}
+function startVoiceSearch(){
+	var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+	var btn = document.getElementById("voiceSearchBtn");
+	if(!SR || !btn){ showToast("آپ کا براؤزر وائس سرچ سپورٹ نہیں کرتا"); return; }
+	if(activeSpeechRec){
+		try{ activeSpeechRec.stop(); }catch(e){}
+		activeSpeechRec = null;
+		btn.classList.remove("is-listening");
+		return;
+	}
+	var rec = new SR();
+	rec.lang = currentLang === "en" ? "en-US" : (currentLang === "hi" ? "hi-IN" : "ur-PK");
+	rec.interimResults = false;
+	rec.maxAlternatives = 1;
+	activeSpeechRec = rec;
+	btn.classList.add("is-listening");
+	showToast("بولیں، سنا جا رہا ہے…");
+	rec.onresult = function(evt){
+		var spoken = evt.results && evt.results[0] && evt.results[0][0] ? evt.results[0][0].transcript : "";
+		if(spoken){
+			var inpEl = document.getElementById("txt");
+			if(inpEl){ inpEl.value = spoken; onSearchInput(); }
+			rns2();
+			searchTT();
+		}
+	};
+	rec.onerror = function(){ showToast("آواز واضح نہیں تھی، دوبارہ کوشش کریں"); };
+	rec.onend = function(){ activeSpeechRec = null; btn.classList.remove("is-listening"); };
+	try{ rec.start(); }catch(e){ activeSpeechRec = null; btn.classList.remove("is-listening"); }
+}
+
+/* Network Status */
+function updateOnlineStatus(){
+	var dot = document.getElementById("netDot");
+	var lbl = document.getElementById("netLabel");
+	var online = navigator.onLine !== false;
+	if(dot){ dot.classList.toggle("is-offline", !online); }
+	if(lbl){ lbl.textContent = online ? "Offline-First Fatawa Engine" : "آف لائن موڈ (فعال)"; }
+}
+window.addEventListener("online", function(){ updateOnlineStatus(); showToast("انٹرنیٹ بحال ہو گیا"); });
+window.addEventListener("offline", function(){ updateOnlineStatus(); showToast("آف لائن موڈ — محفوظ شدہ فتاویٰ کی تلاش جاری رکھیں"); });
+
+/* Dataset & Cache Helpers */
 function updateDatasetBadge(){
 	var badge = document.getElementById("datasetBadge");
 	if(!badge){ return; }
@@ -617,17 +1683,54 @@ function updateDatasetBadge(){
 
 function setLangFilter(lang, btn){
 	currentLang = lang || "all";
-	var btns = document.getElementsByClassName("lang-btn");
+	var btns = document.querySelectorAll(".lang-btn");
 	for(var i = 0; i < btns.length; i++){
-		btns[i].classList.remove("is-active");
+		btns[i].classList.toggle("is-active", btns[i].getAttribute("data-lang") === currentLang);
 	}
 	if(btn){ btn.classList.add("is-active"); }
 	var qVal = document.getElementById("txt") ? document.getElementById("txt").value.trim() : "";
 	if(qVal){
 		rns2();
+	}else if(currentCategory){
+		browseCategoryFatawa(currentCategory);
 	}else{
 		theRand();
 	}
+}
+
+function setSearchScope(scope){
+	currentScope = scope || "all";
+	var qVal = document.getElementById("txt") ? document.getElementById("txt").value.trim() : "";
+	if(qVal){ rns2(); }
+}
+
+function setSortMode(mode){
+	currentSort = mode || "relevance";
+	if(currentMatches && currentMatches.length){
+		var rawQ = document.getElementById("txt") ? document.getElementById("txt").value.trim() : "";
+		sortEntries(currentMatches, rawQ);
+		if(filteredMatches !== null){ sortEntries(filteredMatches, rawQ); }
+		renderedCount = 0;
+		$("#div").html("");
+		renderNextBatch();
+	}
+}
+
+function toggleCollectionsPanel(){
+	var srch = document.getElementById("srch");
+	if(!srch){ return; }
+	var isHidden = srch.style.display === "none";
+	srch.style.display = isHidden ? "flex" : "none";
+	var btn = document.getElementById("collectionsToggleBtn");
+	if(btn){ btn.classList.toggle("is-active", isHidden); }
+}
+
+/* Built from pieces on purpose: an HTML comment open marker written literally
+   inside a regex literal makes VS Code's embedded-JS validator treat the rest
+   of the line as an HTML comment and report bogus syntax errors. */
+var HTML_COMMENT_RE = new RegExp("<" + "!--[\\s\\S]*?" + "--" + ">", "g");
+function stripHtmlComments(value){
+	return String(value === null || typeof value === "undefined" ? "" : value).replace(HTML_COMMENT_RE, "").trim();
 }
 
 function buildCompactRecords(raw){
@@ -664,15 +1767,17 @@ function buildCompactRecords(raw){
 			out.push(r);
 			continue;
 		}
-		var q = String(r.question || "").replace(/<!--[\s\S]*?-->/g, "").trim();
-		if(!q && r.title){ q = String(r.title).replace(/<!--[\s\S]*?-->/g, "").trim(); }
-		var a = String(r.answer || "").replace(/<!--[\s\S]*?-->/g, "").trim();
+		var q = stripHtmlComments(r.question);
+		if(!q && r.title){ q = stripHtmlComments(r.title); }
+		var a = stripHtmlComments(r.answer);
 		if(!q && !a){ continue; }
 		var langStr = String(r.language || "").toLowerCase();
+		var lCode = langStr.indexOf("en") === 0 ? "en" : (langStr.indexOf("hi") === 0 ? "hi" : "ur");
 		var rec = {
 			q: q,
 			a: a,
-			d: (langStr.indexOf("en") === 0 || langStr.indexOf("hi") === 0) ? "ltr" : "rtl"
+			d: (lCode === "en" || lCode === "hi") ? "ltr" : "rtl",
+			l: lCode
 		};
 		if(r.fatwa_no){ rec.f = String(r.fatwa_no).trim(); }
 		var cat = r.category ? String(r.category).trim() : "";
@@ -711,10 +1816,10 @@ function parseDataset(raw){
 					dt: r.dt || "",
 					u: r.u || ""
 				};
-				item._s = stripForSearch(item.q + " " + item.a + " " + item.f + " " + item.c);
+				if(r.l){ item.l = r.l; }
 				items[i] = item;
 			}
-			return { items: items, cachePayload: typeof raw === "string" ? raw : JSON.stringify(compact) };
+			return { items: items, cachePayload: items };
 		}
 	}catch(e){}
 	var text = typeof raw === "string" ? raw : String(raw || "");
@@ -727,9 +1832,9 @@ function parseDataset(raw){
 }
 
 function bindResultLinks(){
-	$("#div a:not(.meta-link):not(.mblV)").off("click.maktab").on("click.maktab", function (e) {
+	$("#div a:not(.meta-link):not(.mblV):not(.card-act-btn)").off("click.maktab").on("click.maktab", function(e){
 		e.preventDefault();
-		var url = $(this).attr('href');
+		var url = $(this).attr("href");
 		if(!url){ return; }
 		if(/^https?:\/\/.*youtube\.com/i.test(url)){
 			popup("vid.html?video=" + encodeURIComponent($(this).text()) + "&ytube=" + encodeURIComponent(url));
@@ -743,28 +1848,48 @@ function theRand(){
 	if(!Words || !Words.length){ return; }
 	var pool = currentLang === "all" ? Words : Words.filter(matchesLangFilter);
 	if(!pool.length){ pool = Words; }
-	var theData = "";
 	var count = Math.min(8, pool.length);
 	var picked = new Set();
 	var guard = 0;
-	while(picked.size < count && guard < 40){
+	sampleEntries = [];
+	while(picked.size < count && guard < 60){
 		guard++;
 		var idx = Math.floor(Math.random() * pool.length);
 		if(picked.has(idx)){ continue; }
 		picked.add(idx);
-		theData += formatResult(pool[idx]);
+		sampleEntries.push({ item: pool[idx], regs: null });
 	}
-	document.getElementById("div").innerHTML = "<div class='welcome-note'><div class='welcome-title'>دارالافتاء دیوبند فتاویٰ سرچ انجن میں خوش آمدید</div><div class='welcome-text'>یہ دارالعلوم دیوبند کے مستند اردو اور انگریزی فتاویٰ کی تیز رفتار آف لائن تلاش کیلئے بنایا گیا ہے۔ پہلی بار لوڈ ہونے کے بعد پورا ذخیرہ آپ کے براؤزر میں محفوظ رہتا ہے، اور آپ اعراب، مترادف الفاظ اور ریگولر ایکسپریشن (Regex) کے ساتھ فوری تلاش کر سکتے ہیں۔</div></div><div class='section-label'>نمونہ سوالات</div>" + theData;
+	var theData = "";
+	for(var k = 0; k < sampleEntries.length; k++){
+		theData += formatResult(sampleEntries[k].item, null, sampleEntries, k);
+	}
+	var quickBtns = [
+		{ label: "نماز", q: "نماز" },
+		{ label: "زکوٰۃ", q: "زکوٰۃ" },
+		{ label: "نکاح و طلاق", q: "نکاح/طلاق" },
+		{ label: "روزہ", q: "روزہ" },
+		{ label: "تجارت و حلال", q: "تجارت/کاروبار" },
+		{ label: "Zakat (EN)", q: "!zakat" }
+	].map(function(p){
+		return '<button type="button" class="quick-prompt-btn" onclick="trySyntaxExample(\'' + p.q + '\')">' + escapeHtml(p.label) + '</button>';
+	}).join("");
+	document.getElementById("div").innerHTML =
+		'<div class="welcome-note">' +
+		'<div class="welcome-title">دارالافتاء دیوبند فتاویٰ سرچ انجن میں خوش آمدید</div>' +
+		'<div class="welcome-text">دارالعلوم دیوبند کے مستند اردو، انگریزی اور ہندی فتاویٰ کی تیز رفتار آف لائن تلاش۔ پہلی بار لوڈ ہونے کے بعد مکمل ذخیرہ آپ کے براؤزر میں محفوظ رہتا ہے، اور آپ اعراب، مترادف الفاظ، موضوعات اور ریگولر ایکسپریشن (Regex) کے ساتھ فوری تلاش کر سکتے ہیں۔</div>' +
+		'<div class="quick-prompts">' + quickBtns + '</div>' +
+		'</div>' +
+		'<div class="section-label"><span>نمونہ سوالات</span><button type="button" class="card-act-btn" onclick="theRand()">تازہ نمونے ↻</button></div>' +
+		theData;
 	bindResultLinks();
-	$("#div").prepend("<a class='mblV' target='_blank' rel='noopener' href='https://www.youtube.com/playlist?list=PLo3sP1OMxs0gpMhm7PHuhZvWV38xV3XwH'><p>استعمال کرنے کا طریق اور مزید معلومات کیلئے کلک کریں</p></a>");
 }
 
-document.getElementsByClassName("chkbb")[4].oncontextmenu=function clrdb(e){
-	e.preventDefault()
-	var c = confirm("کیا تم ڈاٹا دوبارہ ریلوڈ کرنا چاہتے ہو")
-	if(c){
-		localStorage.removeItem("db")
-		location.reload()
+function forceReloadDatabase(){
+	if(confirm("کیا آپ فتاویٰ کا آف لائن ڈیٹا بیس دوبارہ ڈاؤنلوڈ اور ری لوڈ کرنا چاہتے ہیں؟")){
+		localStorage.removeItem("db");
+		localforage.removeItem("Data").finally(function(){
+			location.reload();
+		});
 	}
 }
 
@@ -774,6 +1899,9 @@ function dataC(elem){
 	var loada = elem.getAttribute("data-load");
 	var cachedList = localStorage.loada || "|";
 	Words = [];
+	currentCategory = "";
+	var bar = document.getElementById("activeCatBar");
+	if(bar){ bar.hidden = true; }
 	renderLoadingPanel(
 		"انتظار فرمائیں، منتخب کردہ ڈیٹا لوڈ ہو رہا ہے",
 		"ڈیٹا ڈاؤنلوڈ ہونے کے بعد محفوظ ہو جائے گا۔",
@@ -794,6 +1922,7 @@ function dataC(elem){
 		removeLoadingOverlay();
 		Words = parsed.items;
 		updateDatasetBadge();
+		buildCategoryIndex();
 		if(!fromCache){
 			localforage.setItem(loada, parsed.cachePayload).then(function(){
 				if((localStorage.loada || "|").indexOf("|" + loada + "|") < 0){
@@ -803,12 +1932,13 @@ function dataC(elem){
 		}
 		var qVal = document.getElementById("txt") ? document.getElementById("txt").value.trim() : "";
 		if(qVal){ rns2(); } else { theRand(); }
+		showToast(elem.textContent.trim() + " لوڈ ہو گیا");
 	}
 	function fetchCategoryData(){
 		$.ajax({
-			xhr: function () {
+			xhr: function(){
 				var xhr = new window.XMLHttpRequest();
-				xhr.addEventListener("progress", function (evt) {
+				xhr.addEventListener("progress", function(evt){
 					updateLoadingProgress(evt.loaded || 0, evt.lengthComputable ? evt.total : 0);
 				}, false);
 				return xhr;
@@ -828,12 +1958,8 @@ function dataC(elem){
 		if(barCat){ barCat.classList.add("is-indeterminate"); }
 		if(pctCat){ pctCat.style.display = "none"; }
 		localforage.getItem(loada).then(function(value){
-			if(value){
-				finishLoad(value, true);
-			}else{
-				if(pctCat){ pctCat.style.display = ""; }
-				fetchCategoryData();
-			}
+			if(value){ finishLoad(value, true); }
+			else{ if(pctCat){ pctCat.style.display = ""; } fetchCategoryData(); }
 		}).catch(function(){
 			if(pctCat){ pctCat.style.display = ""; }
 			fetchCategoryData();
@@ -843,13 +1969,13 @@ function dataC(elem){
 	}
 }
 
-if(!location.href.includes("Select")){
-	document.getElementById("srch").style.display = "none";
-	document.getElementById("theitems").style.display = "flex";
+if(location.href.indexOf("Select") >= 0){
+	var srchEl = document.getElementById("srch");
+	if(srchEl){ srchEl.style.display = "flex"; }
 }
 
 function defaultData(){
-	if(!Words || !Words.length || (Words.length == 1 && (!Words[0] || Words[0] == "undefined" || Words[0] == "null"))){
+	if(!Words || !Words.length || (Words.length === 1 && (!Words[0] || Words[0] === "undefined" || Words[0] === "null"))){
 		Words = [];
 		return false;
 	}
@@ -858,12 +1984,8 @@ function defaultData(){
 
 function removeLoadingOverlay(){
 	var ov = document.getElementById("loadingOverlay");
-	if(ov && ov.parentNode){
-		ov.parentNode.removeChild(ov);
-	}
-	if(document.body){
-		document.body.style.overflow = "";
-	}
+	if(ov && ov.parentNode){ ov.parentNode.removeChild(ov); }
+	if(document.body){ document.body.style.overflow = ""; }
 }
 
 function renderLoadingPanel(heading, subtext, noteText, fullScreen){
@@ -924,14 +2046,71 @@ function updateLoadingProgress(loaded, total){
 	}
 }
 
+function applyUrlDeepLink(){
+	try{
+		var params = new URLSearchParams(location.search);
+		var lang = params.get("lang");
+		if(lang === "ur" || lang === "en" || lang === "hi" || lang === "all"){
+			currentLang = lang;
+			var btns = document.querySelectorAll(".lang-btn");
+			for(var i = 0; i < btns.length; i++){ btns[i].classList.toggle("is-active", btns[i].getAttribute("data-lang") === currentLang); }
+		}
+		var cat = params.get("cat");
+		if(cat){
+			currentCategory = cat;
+			var bar = document.getElementById("activeCatBar");
+			var txt = document.getElementById("activeCatText");
+			if(bar && txt){ bar.hidden = false; txt.textContent = "منتخب موضوع: " + currentCategory; }
+		}
+		var fatwaParam = params.get("fatwa");
+		if(fatwaParam){
+			for(var fi = 0; fi < Words.length; fi++){
+				if(isRecordObject(Words[fi]) && Words[fi].f && Words[fi].f.indexOf(fatwaParam) >= 0){
+					openReaderWithList([{ item: Words[fi], regs: null }], 0);
+					break;
+				}
+			}
+		}
+		var q = params.get("q");
+		if(q && q.trim()){
+			var txtEl = document.getElementById("txt");
+			if(txtEl){ txtEl.value = q.trim(); onSearchInput(); }
+			rns2();
+			return true;
+		}
+		if(currentCategory){
+			browseCategoryFatawa(currentCategory);
+			return true;
+		}
+	}catch(e){}
+	return false;
+}
+
+function syncUrlQuery(q){
+	if(location.protocol === "file:"){ return; }
+	try{
+		var url = new URL(location.href);
+		if(q){ url.searchParams.set("q", q); } else { url.searchParams.delete("q"); }
+		if(currentLang && currentLang !== "all"){ url.searchParams.set("lang", currentLang); } else { url.searchParams.delete("lang"); }
+		if(currentCategory){ url.searchParams.set("cat", currentCategory); } else { url.searchParams.delete("cat"); }
+		history.replaceState(null, "", url.toString());
+	}catch(e){}
+}
+
 function markDatabaseReady(){
 	removeLoadingOverlay();
-	document.getElementById("txt").placeholder = " تلاش یہاں سے شروع کریں";
-	document.getElementById("txt").style.opacity = "1";
-	document.getElementById("cnt").textContent = "دارالافتاء دیوبند — اردو و انگریزی فتاویٰ سرچ انجن";
+	var txtEl = document.getElementById("txt");
+	if(txtEl){
+		txtEl.placeholder = "سوال، لفظ یا فتویٰ نمبر لکھیں… (مثال: نماز جمعہ یا zakat)";
+		txtEl.style.opacity = "1";
+	}
+	document.getElementById("cnt").textContent = "دارالافتاء دیوبند — اردو، انگریزی و ہندی فتاویٰ سرچ انجن";
 	document.title = "Darul Ifta Deoband Fatawa Search Engine — دارالافتاء دیوبند فتاویٰ تلاش انجن";
 	updateDatasetBadge();
-	theRand();
+	buildCategoryIndex();
+	if(!applyUrlDeepLink()){
+		theRand();
+	}
 }
 
 function showLoadingFinalizing(){
@@ -962,7 +2141,7 @@ function loadChunksFromManifest(onSuccess, onError){
 			var loadedBase = 0;
 			var combined = [];
 			var idx = 0;
-			function nextChunk(){
+			function fetchOneChunk(attempt){
 				if(idx >= chunks.length){
 					onSuccess(combined);
 					return;
@@ -982,7 +2161,10 @@ function loadChunksFromManifest(onSuccess, onError){
 					},
 					url: chUrl,
 					dataType: "text",
-					error: onError,
+					error: function(){
+						if(attempt < 1){ setTimeout(function(){ fetchOneChunk(attempt + 1); }, 800); }
+						else{ onError(); }
+					},
 					success: function(text){
 						try{
 							var arr = JSON.parse(text);
@@ -996,20 +2178,20 @@ function loadChunksFromManifest(onSuccess, onError){
 						loadedBase += chBytes;
 						updateLoadingProgress(loadedBase, totalBytes);
 						idx++;
-						nextChunk();
+						fetchOneChunk(0);
 					}
 				});
 			}
-			nextChunk();
+			fetchOneChunk(0);
 		}
 	});
 }
 
 function loadSingleDataUrl(url, onSuccess, onError){
 	$.ajax({
-		xhr: function () {
+		xhr: function(){
 			var xhr = new window.XMLHttpRequest();
-			xhr.addEventListener("progress", function (evt) {
+			xhr.addEventListener("progress", function(evt){
 				updateLoadingProgress(evt.loaded || 0, evt.lengthComputable ? evt.total : 0);
 			}, false);
 			return xhr;
@@ -1023,9 +2205,9 @@ function loadSingleDataUrl(url, onSuccess, onError){
 
 function loadDatabaseFromNetwork(){
 	renderLoadingPanel(
-		"انتظار فرمائیں، فتاویٰ کا نیا ڈیٹا لوڈ ہو رہا ہے",
+		"انتظار فرمائیں، فتاویٰ کا مکمل ڈیٹا لوڈ ہو رہا ہے",
 		"ڈیٹا ڈاؤنلوڈ ہونے کے بعد آپ کے براؤزر میں محفوظ ہو جائے گا۔",
-		"یہ لوڈنگ صرف پہلی بار ہوگی، آئندہ صفحہ فوراً کھل جائے گا۔",
+		"یہ لوڈنگ صرف پہلی بار ہوگی، آئندہ صفحہ فوراً آف لائن کھل جائے گا۔",
 		true
 	);
 	var cntEl = document.getElementById("cnt");
@@ -1033,7 +2215,7 @@ function loadDatabaseFromNetwork(){
 	function handleFail(){
 		removeLoadingOverlay();
 		document.getElementById("cnt").textContent = "ڈیٹا لوڈ کرنے میں خرابی";
-		document.getElementById("div").innerHTML = "<div class='empty-state'><div class='empty-title'>ڈیٹا لوڈ نہیں ہو سکا</div><div class='empty-sub'>براہ کرم لوکل سرور کے ذریعے صفحہ کھولیں اور دوبارہ کوشش کریں۔</div><button type='button' class='more-btn' onclick='location.reload()'>دوبارہ کوشش کریں</button></div>";
+		document.getElementById("div").innerHTML = "<div class='empty-state'><div class='empty-title'>ڈیٹا لوڈ نہیں ہو سکا</div><div class='empty-sub'>براہ کرم انٹرنیٹ کنکشن چیک کریں یا لوکل سرور کے ذریعے صفحہ کھول کر دوبارہ کوشش کریں۔</div><button type='button' class='more-btn' onclick='location.reload()'>دوبارہ کوشش کریں</button></div>";
 	}
 	function finalizePayload(rawData){
 		showLoadingFinalizing();
@@ -1046,8 +2228,11 @@ function loadDatabaseFromNetwork(){
 			Words = parsed.items;
 			localforage.setItem("Data", parsed.cachePayload).then(function(){
 				localStorage.db = DB_CACHE_VERSION;
-			}).catch(function(){});
-			markDatabaseReady();
+				markDatabaseReady();
+			}).catch(function(){
+				markDatabaseReady();
+				showToast("ڈیٹا آف لائن محفوظ نہیں ہو سکا — براؤزر اسٹوریج کی جگہ چیک کریں");
+			});
 		}, 30);
 	}
 	loadSingleDataUrl(RELEASE_DATA_URL, finalizePayload, function(){
@@ -1073,8 +2258,8 @@ if(localStorage.db !== DB_CACHE_VERSION){
 	var metaInit = document.getElementById("loadMeta");
 	if(barInit){ barInit.classList.add("is-indeterminate"); }
 	if(pctInit){ pctInit.style.display = "none"; }
-	if(metaInit){ metaInit.textContent = "ڈیٹا لوڈ ہو رہا ہے…"; }
-	localforage.getItem('Data').then(function(value) {
+	if(metaInit){ metaInit.textContent = "آف لائن ذخیرہ کھولا جا رہا ہے…"; }
+	localforage.getItem("Data").then(function(value){
 		if(value === null || typeof value === "undefined"){
 			loadDatabaseFromNetwork();
 			return;
@@ -1086,103 +2271,198 @@ if(localStorage.db !== DB_CACHE_VERSION){
 			return;
 		}
 		markDatabaseReady();
-	}).catch(function() {
+	}).catch(function(){
 		loadDatabaseFromNetwork();
 	});
 }
-window.onscroll = function(){
+
+/* Scroll Handling: Auto-hide bars + Infinite Scroll + Back-To-Top FAB */
+var lastScrollY = 0;
+var scrollFrameQueued = false;
+function setBarsTucked(tucked){
+	var header = document.querySelector(".site-header");
+	var bnav = document.querySelector(".bottom-nav");
+	if(header){ header.classList.toggle("is-tucked", !!tucked); }
+	if(bnav){ bnav.classList.toggle("is-tucked", !!tucked); }
+}
+function handleScrollFrame(){
 	var doc = document.documentElement;
-	if((window.innerHeight + window.scrollY) >= (doc.scrollHeight - 2)){
+	var y = window.scrollY || window.pageYOffset || 0;
+	var fab = document.getElementById("fabTop");
+	if(fab){ fab.classList.toggle("is-visible", y > 420); }
+	if(currentTab === "search" && (window.innerHeight + y) >= (doc.scrollHeight - 360)){
 		var more = document.getElementById("more");
-		if(more != null && more.style.display != "none"){
-			more.click();
+		if(more !== null && more.style.display !== "none"){
+			renderNextBatch();
 		}
 	}
+	var diff = y - lastScrollY;
+	if(y <= 40){
+		setBarsTucked(false);
+		lastScrollY = y;
+		return;
+	}
+	/* Keep bars visible while typing or when a modal/sheet is open */
+	var ae = document.activeElement;
+	var typing = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT");
+	var modalOpen = document.querySelector(".modal-backdrop.is-open");
+	if(typing || modalOpen){
+		setBarsTucked(false);
+		lastScrollY = y;
+		return;
+	}
+	if(Math.abs(diff) < 5){ return; }
+	setBarsTucked(diff > 0);
+	lastScrollY = y;
 }
- function excs(data){
-		var term = data.textContent;
-		var parts = (localStorage.getItem("searchT") || "").split("|");
-		var dd = [];
-		var removed = false;
-		for (var k = 0; k < parts.length; k++) {
-			if (!removed && parts[k] === term) { removed = true; continue; }
-			if (parts[k] !== "") { dd.push(parts[k]); }
-		}
-		localStorage.setItem("searchT", dd.join("|"));
-		var tt = "";
-		var tt2 = "";
-        for (var i = 0; i < dd.length; i++) {
-            tt += "<span id='hrf' oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</span>&nbsp;"
-			tt2 += "<menuitem oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</menuitem>"
-        }
-		if($(".searchTTE")[0]){ $(".searchTTE")[0].innerHTML = tt2; }
-        if($("#searchT")[0]){ $("#searchT")[0].innerHTML = tt; }
- }
- function theFunc(){
+window.addEventListener("scroll", function(){
+	if(scrollFrameQueued){ return; }
+	scrollFrameQueued = true;
+	window.requestAnimationFrame(function(){
+		scrollFrameQueued = false;
+		handleScrollFrame();
+	});
+}, { passive: true });
+
+/* Recent Searches (XSS-Safe & Mobile Friendly) */
+function getRecentSearchList(){
+	var raw = localStorage.getItem("searchT");
+	if(!raw){
+		raw = "اللہ اکبر|محمد رسول اللہ|نماز کس/کیس/طریق&جمع فر۔ض/وق'ت/شر،ط/و'ج'ب";
+		try{ localStorage.setItem("searchT", raw); }catch(e){}
+	}
+	return raw.split("|").map(function(s){ return s.trim(); }).filter(Boolean);
+}
+
+function renderRecentSearchChips(list){
+	var tt = "";
+	var tt2 = "";
+	for(var i = 0; i < list.length; i++){
+		var safe = escapeHtml(list[i]);
+		tt += '<span class="recent-chip" data-term="' + safe + '"><span class="recent-term">' + safe + '</span><button type="button" class="recent-del" title="حذف کریں" aria-label="حذف کریں">×</button></span>';
+		tt2 += '<menuitem data-term="' + safe + '">' + safe + '</menuitem>';
+	}
+	var menuEl = document.getElementById("mymenu");
+	if(menuEl){ menuEl.innerHTML = tt2; }
+	var box = document.getElementById("searchT");
+	if(box){ box.innerHTML = tt; }
+}
+
+function excs(data){
+	var term = typeof data === "string" ? data : (data.getAttribute("data-term") || data.textContent || "");
+	var parts = getRecentSearchList();
+	var dd = parts.filter(function(item){ return item !== term; });
+	try{ localStorage.setItem("searchT", dd.join("|")); }catch(e){}
+	renderRecentSearchChips(dd);
+}
+
+function clearSearchHistory(){
+	if(confirm("کیا آپ حالیہ تلاش کی فہرست صاف کرنا چاہتے ہیں؟")){
+		localStorage.removeItem("searchT");
+		var box = document.getElementById("searchT");
+		if(box){ box.innerHTML = ""; }
+		showToast("حالیہ تلاش صاف کر دی گئی");
+	}
+}
+
+function searchTT(){
+	var txtEl = document.getElementById("txt");
+	var ee = txtEl ? txtEl.value.trim() : "";
+	var dd = getRecentSearchList();
+	if(ee !== ""){
+		dd = dd.filter(function(item){ return item !== ee; });
+		dd.unshift(ee);
+		if(dd.length > 18){ dd = dd.slice(0, 18); }
+		try{ localStorage.setItem("searchT", dd.join("|")); }catch(e){}
+	}
+	renderRecentSearchChips(dd);
+}
+
+function theFunc(){
 	renderNextBatch();
- }
-var ACCENT_CHARS = /[ًٌٍََُِِّْٰٓۡٔؒ]/g;
-function stripForSearch(s){
-	return String(s).replace(/<.*?>/g,"").replace(ACCENT_CHARS, "");
 }
-function getSearchText(item){
-	if(isRecordObject(item)){
-		if(typeof item._s === "string"){ return item._s; }
-		item._s = stripForSearch((item.q || "") + " " + (item.a || "") + " " + (item.f || "") + " " + (item.c || ""));
-		return item._s;
-	}
-	return stripForSearch(item);
-}
-function makeRegex(pattern, flags){
-	try { return new RegExp(pattern, flags || ""); }
-	catch(e){
-		try { return new RegExp(String(pattern).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), flags || ""); }
-		catch(e2){ return null; }
-	}
-}
+
+/* Accurate Diacritic-Aware Multi-Match Highlighting */
 function highlightHtmlChunk(html, re){
 	if(!re || !html){ return html; }
-	var parts = html.split(/(<[^>]*>|&(?:lt|gt|amp|quot|#\d+);)/);
+	var globalRe;
+	try{
+		var flags = re.flags.indexOf("i") >= 0 ? "gi" : "g";
+		globalRe = new RegExp(re.source, flags);
+	}catch(e){ return html; }
+	var parts = html.split(/(<[^>]*>|&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);)/);
 	var changed = false;
 	for(var i = 0; i < parts.length; i += 2){
 		var chunk = parts[i];
 		if(!chunk){ continue; }
-		var m = chunk.replace(ACCENT_CHARS, "").match(re);
-		if(m && m[0]){
-			var idx = chunk.indexOf(m[0]);
-			if(idx >= 0){
-				parts[i] = chunk.slice(0, idx) + "<font class='st'>" + m[0] + "</font>" + chunk.slice(idx + m[0].length);
-				changed = true;
-				break;
+		var strippedChars = [];
+		var indexMap = [];
+		for(var c = 0; c < chunk.length; c++){
+			var ch = chunk.charAt(c);
+			if(!ACCENT_SINGLE.test(ch)){
+				strippedChars.push(ch);
+				indexMap.push(c);
 			}
+		}
+		var stripped = strippedChars.join("");
+		if(!stripped){ continue; }
+		globalRe.lastIndex = 0;
+		var ranges = [];
+		var m;
+		var guard = 0;
+		while((m = globalRe.exec(stripped)) !== null && guard < 25){
+			guard++;
+			if(!m[0] || m[0].length === 0){
+				globalRe.lastIndex++;
+				continue;
+			}
+			if(m[0].length > 180){ continue; }
+			var sOrig = indexMap[m.index];
+			var eOrig = indexMap[m.index + m[0].length - 1] + 1;
+			while(eOrig < chunk.length && ACCENT_SINGLE.test(chunk.charAt(eOrig))){
+				eOrig++;
+			}
+			if(ranges.length && sOrig <= ranges[ranges.length - 1][1]){
+				if(eOrig > ranges[ranges.length - 1][1]){ ranges[ranges.length - 1][1] = eOrig; }
+			}else{
+				ranges.push([sOrig, eOrig]);
+			}
+		}
+		if(ranges.length){
+			var rebuilt = "";
+			var cursor = 0;
+			for(var r = 0; r < ranges.length; r++){
+				rebuilt += chunk.slice(cursor, ranges[r][0]) + '<mark class="st">' + chunk.slice(ranges[r][0], ranges[r][1]) + '</mark>';
+				cursor = ranges[r][1];
+			}
+			rebuilt += chunk.slice(cursor);
+			parts[i] = rebuilt;
+			changed = true;
 		}
 	}
 	return changed ? parts.join("") : html;
 }
+
 function highlightMatch(item, re){
 	if(!re || isRecordObject(item)){ return item; }
-	var plain = stripForSearch(item);
-	var m = plain.match(re);
-	if(!m || !m[0]){ return item; }
-	var needle = m[0];
-	var rep = "<font class='st'>" + needle + "</font>";
-	if(/^<a/.test(item)){
-		return item.replace(/(.*\">)(.*)(<\/.*)/, function(all, p1, p2, p3){
-			if(p2.indexOf(needle) < 0){ return all; }
-			return p1 + p2.replace(needle, rep) + p3;
-		});
-	}
-	return highlightHtmlChunk(item, re);
+	return highlightHtmlChunk(String(item), re);
 }
+
 function fixNumbers(html){
 	if(!html){ return html; }
-	return html.replace(/(<[^>]*>)|([0-9A-Za-z](?:[0-9A-Za-z=\/\-.,]*[0-9A-Za-z])+)/g, function(all, tag, num){
+	return html.replace(/(<[^>]*>|&(?:#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);)|([0-9A-Za-z](?:[0-9A-Za-z=\/\-.,]*[0-9A-Za-z])+)/g, function(all, tag, num){
 		if(tag){ return tag; }
 		if(!/[0-9]/.test(num)){ return num; }
 		return "<span class='fatwa-no' dir='ltr'>" + num + "</span>";
 	});
 }
-function formatResult(item, regs){
+
+function formatResult(item, regs, listRef, listIdx){
+	var rid = getRecordId(item);
+	cardRegistry.set(rid, { item: item, regs: regs || null, listRef: listRef || null, listIdx: typeof listIdx === "number" ? listIdx : -1 });
+	var saved = isBookmarked(rid);
+	var bmLabel = saved ? "محفوظ شدہ" : "محفوظ";
+	var bmClass = saved ? "card-act-btn is-saved" : "card-act-btn";
 	if(isRecordObject(item)){
 		var dir = item.d === "ltr" ? "ltr" : "rtl";
 		var qHtml = escapeHtml(item.q || "").replace(/\r\n|\r|\n/g, "<br>").replace(/(<br>){3,}/g, "<br><br>");
@@ -1198,18 +2478,25 @@ function formatResult(item, regs){
 		qHtml = fixNumbers(qHtml.trim());
 		aHtml = fixNumbers(aHtml.trim());
 		var metaParts = [];
-		if(item.c){ metaParts.push("<span class='meta-pill meta-cat'>" + escapeHtml(item.c) + "</span>"); }
-		if(item.f){ metaParts.push("<span class='meta-pill' dir='ltr'>" + escapeHtml(item.f) + "</span>"); }
-		if(item.dt){ metaParts.push("<span class='meta-date' dir='ltr'>" + escapeHtml(item.dt) + "</span>"); }
+		if(item.c){ metaParts.push('<button type="button" class="meta-pill meta-cat" data-action="cat" data-cat="' + escapeHtml(item.c) + '">' + escapeHtml(item.c) + '</button>'); }
+		if(item.f){ metaParts.push('<span class="meta-pill" dir="ltr">' + escapeHtml(item.f) + '</span>'); }
+		if(item.dt){ metaParts.push('<span class="meta-date" dir="ltr">' + escapeHtml(item.dt) + '</span>'); }
+		var actHtml = '<span class="card-actions">' +
+			'<button type="button" class="card-act-btn" data-action="read" data-rid="' + rid + '">مطالعہ</button>' +
+			'<button type="button" class="' + bmClass + '" data-action="bookmark" data-rid="' + rid + '" data-bm-id="' + rid + '"><span class="bm-txt">' + bmLabel + '</span></button>' +
+			'<button type="button" class="card-act-btn" data-action="copy" data-rid="' + rid + '">کاپی</button>' +
+			'<button type="button" class="card-act-btn" data-action="share" data-rid="' + rid + '">شیئر</button>';
 		if(item.u && /^https?:\/\//i.test(item.u)){
-			var linkLabel = dir === "ltr" ? "View on Darul Ifta ↗" : "دارالافتاء پر دیکھیں ↗";
-			metaParts.push("<a class='meta-link' target='_blank' rel='noopener noreferrer' href='" + escapeHtml(item.u) + "'>" + linkLabel + "</a>");
+			var linkLabel = dir === "ltr" ? "Darul Ifta ↗" : "دارالافتاء ↗";
+			actHtml += '<a class="card-act-btn" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(item.u) + '">' + linkLabel + '</a>';
 		}
-		var out = "<p class='result-card' dir='" + dir + "'>";
-		if(qHtml){ out += "<span class='theQ'>" + qHtml + "</span>"; }
-		if(aHtml){ out += "<span class='theA'>" + aHtml + "</span>"; }
-		if(metaParts.length){ out += "<span class='result-meta'>" + metaParts.join("") + "</span>"; }
-		out += "</p>";
+		actHtml += '</span>';
+		metaParts.push(actHtml);
+		var out = '<p class="result-card" dir="' + dir + '" data-rid="' + rid + '">';
+		if(qHtml){ out += '<span class="theQ" data-action="read" data-rid="' + rid + '">' + qHtml + '</span>'; }
+		if(aHtml){ out += '<span class="theA">' + aHtml + '</span>'; }
+		out += '<span class="result-meta">' + metaParts.join("") + '</span>';
+		out += '</p>';
 		return out;
 	}
 	var s = String(item == null ? "" : item).trim();
@@ -1243,12 +2530,17 @@ function formatResult(item, regs){
 	}
 	q = fixNumbers(q.trim());
 	a = fixNumbers(a.trim());
-	var html = "<p class='result-card' dir='" + sDir + "'>";
-	if(q){ html += "<span class='theQ'>" + q + "</span>"; }
-	if(a){ html += "<span class='theA'>" + a + "</span>"; }
-	html += "</p>";
+	var html = '<p class="result-card" dir="' + sDir + '" data-rid="' + rid + '">';
+	if(q){ html += '<span class="theQ" data-action="read" data-rid="' + rid + '">' + q + '</span>'; }
+	if(a){ html += '<span class="theA">' + a + '</span>'; }
+	html += '<span class="result-meta"><span class="card-actions">' +
+		'<button type="button" class="card-act-btn" data-action="read" data-rid="' + rid + '">مطالعہ</button>' +
+		'<button type="button" class="' + bmClass + '" data-action="bookmark" data-rid="' + rid + '" data-bm-id="' + rid + '"><span class="bm-txt">' + bmLabel + '</span></button>' +
+		'<button type="button" class="card-act-btn" data-action="copy" data-rid="' + rid + '">کاپی</button>' +
+		'</span></span></p>';
 	return html;
 }
+
 function renderNextBatch(){
 	var activeList = filteredMatches !== null ? filteredMatches : currentMatches;
 	if(!activeList || renderedCount >= activeList.length){
@@ -1260,7 +2552,7 @@ function renderNextBatch(){
 	var html = "";
 	for(var i = renderedCount; i < end; i++){
 		var entry = activeList[i];
-		html += formatResult(entry.item, entry.regs);
+		html += formatResult(entry.item, entry.regs, activeList, i);
 	}
 	renderedCount = end;
 	var container = document.getElementById("div");
@@ -1268,516 +2560,603 @@ function renderNextBatch(){
 	if(moreBtn){ moreBtn.remove(); }
 	container.insertAdjacentHTML("beforeend", html);
 	if(renderedCount < activeList.length){
-		container.insertAdjacentHTML("beforeend", '<div id="more" class="more-btn" role="button" tabindex="0" onclick="theFunc()">مزید نتائج دکھایئں</div>');
+		var rem = activeList.length - renderedCount;
+		container.insertAdjacentHTML("beforeend", '<button type="button" id="more" class="more-btn" onclick="theFunc()">مزید نتائج دکھائیں (' + rem.toLocaleString() + ' باقی)</button>');
 	}
 	bindResultLinks();
 }
- function filterItems(data,query) {
- var queryRe = makeRegex(query,"i");
- if(!queryRe || !data || !data.length){ return []; }
- return data.filter(function(el) {
-	return matchesLangFilter(el) && queryRe.test(getSearchText(el));
- });
+
+/* Sorting & Relevance Scoring */
+function parseFatwaNum(f){
+	if(!f){ return 0; }
+	var m = String(f).match(/\d+/);
+	return m ? parseInt(m[0], 10) : 0;
 }
-    function clmm() {
+function parseDateVal(dt){
+	if(!dt){ return 0; }
+	var ts = Date.parse(dt);
+	return isNaN(ts) ? 0 : ts;
+}
+function computeRelevanceScore(item, regs, rawClean){
+	if(!isRecordObject(item)){ return 0; }
+	var score = 0;
+	var qPlain = stripForSearch(item.q || "");
+	var fPlain = stripForSearch(item.f || "");
+	if(rawClean){
+		var lcRaw = rawClean.toLowerCase();
+		if(fPlain && fPlain.toLowerCase().indexOf(lcRaw) >= 0){ score += 80; }
+		if(qPlain.toLowerCase().indexOf(lcRaw) >= 0){ score += 45; }
+	}
+	if(regs && regs.length){
+		var qMatches = 0;
+		for(var i = 0; i < regs.length; i++){
+			if(regs[i] && regs[i].test(qPlain)){ qMatches++; }
+		}
+		score += qMatches * 22;
+		if(qMatches === regs.length){ score += 25; }
+	}
+	return score;
+}
+function sortEntries(list, rawQuery){
+	if(!list || list.length <= 1 || currentSort === "default"){ return; }
+	if(currentSort === "relevance"){
+		if(!rawQuery){ return; }
+		list.sort(function(a, b){ return (b.score || 0) - (a.score || 0); });
+	}else if(currentSort === "date_desc"){
+		list.sort(function(a, b){ return parseDateVal(b.item.dt) - parseDateVal(a.item.dt); });
+	}else if(currentSort === "date_asc"){
+		list.sort(function(a, b){
+			var da = parseDateVal(a.item.dt) || 9999999999999;
+			var db = parseDateVal(b.item.dt) || 9999999999999;
+			return da - db;
+		});
+	}else if(currentSort === "fatwa_desc"){
+		list.sort(function(a, b){ return parseFatwaNum(b.item.f) - parseFatwaNum(a.item.f); });
+	}
+}
+
+/* Core Search Engine (Bug-Fixed & Preserving All Operators) */
+function filterItems(data, query){
+	var queryRe = makeRegex(query, "i");
+	if(!queryRe || !data || !data.length){ return []; }
+	return data.filter(function(el){
+		return matchesLangFilter(el) && matchesCategoryFilter(el) && queryRe.test(getSearchText(el, currentScope));
+	});
+}
+
+function clmm(runId, startTime, rawQuery){
+	if(typeof runId === "number" && runId !== searchSeq){ return; }
+	var t0 = startTime || performance.now();
 	var matchedEntries = [];
+	var rawClean = stripForSearch(String(rawQuery || "").trim());
 	try{
-		if ($("#ch:checked").length > 0) {
-		inp = inp.replace(/ؤ|و/g, "(و|ؤ)")
-		inp = inp.replace(/ك|ک/g, "(ك|ک)")
-		inp = inp.replace(/آ|ا|أ|إ/g, "(آ|ا|أ|إ)")
-		inp = inp.replace(/ى|ی|ي/g, "(ى|ی|ي)")
-		inp = inp.replace(/ہ|ھ|ة|ۃ|ه/g, "(ہ|ھ|ة|ۃ|ه)")
-		inp = inp.replace(/م/g, "(مٰ|م)")
-		inp = inp.replace(/[ًٌٍََُِِّْٓ]/g, "")
+		var expr = String(inp || "");
+		if(document.getElementById("ch") && document.getElementById("ch").checked){
+			expr = expr.replace(/ؤ|و/g, "(و|ؤ)");
+			expr = expr.replace(/ك|ک/g, "(ك|ک)");
+			expr = expr.replace(/آ|ا|أ|إ/g, "(آ|ا|أ|إ)");
+			expr = expr.replace(/ى|ی|ي/g, "(ى|ی|ي)");
+			expr = expr.replace(/ہ|ھ|ة|ۃ|ه/g, "(ہ|ھ|ة|ۃ|ه)");
+			expr = expr.replace(/م/g, "(مٰ|م)");
+			expr = expr.replace(/[ًٌٍََُِِّْٓ]/g, "");
 		}
-		Worda = []
-		inp = inp.replace(/(\S+)٪/g,"(^| )$1( |$)")
-		inp = inp.replaceAll("@", "[")
-		inp = inp.replaceAll("#", "]")
-		inp = inp.replaceAll("!", ",")
-		if(inp.includes("&")){
-			var j = inp.split("&")
-			for(i=0;i<j.length;i++){
-				Worda = Worda.concat(filterItems(Words,j[i].split(".*")[0]))
-			}
-			Worda = [...new Set(Worda)];
-		}else{
-			Worda = filterItems(Words,inp.split(".*")[0]);
-			Worda = [...new Set(Worda)];
-		}
-		var addedSet = new Set();
-		var branches = inp.includes("&") ? inp.split("&") : [inp];
+		expr = expr.replace(/(\S+)٪/g, "(^|[\\s،۔؟!():؛\\-])($1)($|[\\s،۔؟!():؛\\-])");
+		expr = expr.replaceAll("@", "[");
+		expr = expr.replaceAll("#", "]");
+		expr = expr.replaceAll("!", ",");
+
+		var branches = splitTopLevel(expr, "&").map(function(s){ return s.trim(); }).filter(Boolean);
+		var parsedBranches = [];
 		for(var b = 0; b < branches.length; b++){
-			var parts = branches[b].split(".*");
+			var parts = splitTopLevel(branches[b], ".*").map(function(p){ return p.trim(); }).filter(Boolean);
 			var regs = [];
-			var validBranch = true;
+			var validBranch = parts.length > 0;
 			for(var e = 0; e < parts.length; e++){
 				var rg = makeRegex(parts[e], "i");
 				if(!rg){ validBranch = false; break; }
 				regs.push(rg);
 			}
-			if(!validBranch){ continue; }
-			for(var i = 0; i < Worda.length; i++){
-				if(addedSet.has(Worda[i])){ continue; }
-				var plain = getSearchText(Worda[i]);
-				var allOk = true;
-				for(var r = 0; r < regs.length; r++){
-					if(!regs[r].test(plain)){
-						allOk = false;
-						break;
+			if(validBranch){ parsedBranches.push(regs); }
+		}
+
+		if(parsedBranches.length){
+			var addedSet = new Set();
+			for(var pb = 0; pb < parsedBranches.length; pb++){
+				var bRegs = parsedBranches[pb];
+				var firstRe = bRegs[0];
+				for(var i = 0; i < Words.length; i++){
+					var item = Words[i];
+					if(addedSet.has(item)){ continue; }
+					if(!matchesLangFilter(item) || !matchesCategoryFilter(item)){ continue; }
+					var plain = getSearchText(item, currentScope);
+					if(!firstRe.test(plain)){ continue; }
+					var allOk = true;
+					for(var r = 1; r < bRegs.length; r++){
+						if(!bRegs[r].test(plain)){ allOk = false; break; }
 					}
-				}
-				if(allOk){
-					addedSet.add(Worda[i]);
-					matchedEntries.push({ item: Worda[i], regs: regs });
+					if(allOk){
+						addedSet.add(item);
+						var sc = currentSort === "relevance" ? computeRelevanceScore(item, bRegs, rawClean) : 0;
+						matchedEntries.push({ item: item, regs: bRegs, score: sc });
+					}
 				}
 			}
 		}
-}catch(err){
-	console.log("Error: "+err.message);
-	matchedEntries = [];
+		sortEntries(matchedEntries, rawClean);
+	}catch(err){
+		console.error("Search error:", err);
+		matchedEntries = [];
+	}
+	var elapsed = Math.max(1, Math.round(performance.now() - t0));
+	currentMatches = matchedEntries;
+	filteredMatches = null;
+	renderedCount = 0;
+	var totalCnt = currentMatches.length;
+	document.getElementById("cnt").textContent = "کل نتائج: " + totalCnt.toLocaleString();
+	var spd = document.getElementById("searchSpeed");
+	if(spd){ spd.textContent = elapsed + " ms"; spd.hidden = false; }
+	var txtREl = document.getElementById("txtR");
+	if(txtREl){ txtREl.value = ""; }
+	var clrF = document.getElementById("clearFilterBtn");
+	if(clrF){ clrF.hidden = true; }
+	if(totalCnt <= 0){
+		$("#div").html('<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg></div><div class="empty-title">کوئی نتیجہ نہیں ملا</div><div class="empty-sub">مختلف الفاظ، آسان املا، یا زبان "تمام" منتخب کر کے دوبارہ کوشش کریں۔</div></div>');
+		if(txtREl){ txtREl.disabled = true; txtREl.style.opacity = ".48"; }
+	}else{
+		$("#div").html("");
+		renderNextBatch();
+		if(txtREl){ txtREl.disabled = false; txtREl.style.opacity = "1"; }
+	}
 }
-		currentMatches = matchedEntries;
+
+function checka(){
+	/* Smooth non-blocking debounced filtering in #txtR; no intrusive native prompt */
+}
+
+function onSearchInput(){
+	var txtEl = document.getElementById("txt");
+	var clrBtn = document.getElementById("clearSearchBtn");
+	if(clrBtn && txtEl){ clrBtn.hidden = txtEl.value.length === 0; }
+}
+
+function clearSearchInput(){
+	var txtEl = document.getElementById("txt");
+	if(txtEl){ txtEl.value = ""; txtEl.focus(); }
+	onSearchInput();
+	syncUrlQuery("");
+	if(currentCategory){
+		browseCategoryFatawa(currentCategory);
+	}else{
+		currentMatches = [];
 		filteredMatches = null;
 		renderedCount = 0;
-		var totalCnt = currentMatches.length;
-		document.getElementById("cnt").textContent = "Total Result: " + totalCnt;
-		if(totalCnt <= 0){
-			$("#div").html('<div class="empty-state"><div class="empty-title">کوئی نتیجہ نہیں ملا</div><div class="empty-sub">مختلف الفاظ یا آسان املا کے ساتھ دوبارہ کوشش کریں۔</div></div>');
-            $("#txtR").prop("disabled", true);
-            $("#txtR").css("opacity", ".4");
-		}else{
-			$("#div").html("");
-			renderNextBatch();
-            $("#txtR").prop("disabled", false);
-            $("#txtR").css("opacity", "1");
-		}
-		Worda = null;
-    }
-
-    function checka() {
-        if ($("#cnt")[0].innerHTML != "") {
-            var aa = parseInt($("#cnt")[0].innerHTML.substr(14));
-            if (aa >= 800) {
-                			var pp = prompt("رزلٹ بہت زیادہ ہیں اسلئے فلٹر کیلئے الفاظ ہیاں لکھے");
-			if(pp !== null){
-				$("#txtR")[0].value = pp;
-				rns3();
-			}
-            }
-        }
-    }
-
-    function searchTT() {
-	   console.log("بسم اللہ الرحمن الرحیم");
-        var ee = $("#txt")[0].value;
-        if (localStorage.getItem("searchT")) {
-            var aa = localStorage.getItem("searchT");
-            if (ee != "") {
-                if (localStorage.getItem("searchT").includes(ee)) {
-
-                } else {
-                    var gg = aa + "|" + ee;
-                    localStorage.setItem("searchT", gg);
-                }
-            } else {
-
-            }
-        } else {
-            var ff = "اللہ اکبر|محمد رسول اللہ|نماز کس/کیس/طریق&جمع فر۔ض/وق'ت/شر،ط/و'ج'ب"
-            localStorage.setItem("searchT", ff);
-        }
-        var tt = "";
-		var tt2 = "";
-        var dd = localStorage.getItem("searchT");
-        dd = dd.split("|")
-        for (i = 0; i < dd.length; i++) {
-            tt += "<span id='hrf' oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</span>&nbsp;"
-			tt2 += "<menuitem oncontextmenu='excs(this);return false;' onclick='$(\"#txt\")[0].value = this.innerHTML;rns2();'>" + dd[i] + "</menuitem>"
-        }
-		$(".searchTTE")[0].innerHTML = tt2;
-        $("#searchT")[0].innerHTML = tt;
-    }
-
-    function loadScript(url, callback) {
-
-        var script = document.createElement("script")
-        script.type = "text/javascript";
-
-        if (script.readyState) { //IE
-            script.onreadystatechange = function () {
-                if (script.readyState == "loaded" ||
-                    script.readyState == "complete") {
-                    script.onreadystatechange = null;
-                    callback();
-                }
-            };
-        } else { //Others
-            script.onload = function () {
-                callback();
-            };
-        }
-
-        script.src = url;
-        document.getElementsByTagName("head")[0].appendChild(script);
-    }
-
-    function rns3() {
-        var fInp = $("#txtR").val().trim();
-        if (fInp == "") {
-            filteredMatches = null;
-            renderedCount = 0;
-            document.getElementById("cnt").textContent = "Total Result: " + currentMatches.length;
-            $("#div").html("");
-            renderNextBatch();
-            return;
-        }
-        if(fInp.match(/(\S+)ٓ/)!=null){
-			fInp = fInp.replaceAll("ٓ","");
-			fInp = fInp.split("").join().replace(/,/g,"'");
-		}
-        fInp = fInp.replace(/(\d)(\۔)(\d*)/, ".{$1,$3}")
-        fInp = fInp.replaceAll("۔", ".{0,}")
-        fInp = fInp.replaceAll("،", ".+")
-        fInp = fInp.replaceAll("'", ".?")
-        fInp = fInp.replaceAll("؎", ".")
-        fInp = fInp.replace(/(\S+)؛/g, "($1){0,1}")
-		fInp = fInp.replaceAll("؟", ".{0,2}")
-        if (fInp.includes("&")) {
-            fInp = fInp.replaceAll("&", "||")
-        }
-        if (fInp.includes(" ")) {
-            if (fInp.includes("||")) {
-                var spl = fInp.split("||")
-                for (var si = 0; si < spl.length; si++) {
-                    var str1 = spl[si].split(/\s/).reverse().join(" ");
-                    fInp = fInp + "|" + str1
-                }
-            } else {
-                fInp = fInp + "|" + fInp.split(/\s/).reverse().join(" ");
-            }
-        }
-		fInp = fInp.replace(/ؤ|و/g, "(و|ؤ)")
-		fInp = fInp.replace(/ك|ک/g, "(ك|ک)")
-		fInp = fInp.replace(/آ|ا|أ|إ/g, "(آ|ا|أ|إ)")
-		fInp = fInp.replace(/ى|ی|ي/g, "(ى|ی|ي)")
-		fInp = fInp.replace(/ه|ھ/g, "(ه|ھ)")
-		fInp = fInp.replace(/ة|ۃ/g, "(ة|ۃ)")
-        fInp = fInp.replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "")
-        fInp = fInp.replace(" ", ".*")
-        var reg = makeRegex(fInp, "i");
-        if(reg == null){
-            document.getElementById("cnt").textContent = "Total Result: 0";
-            return;
-        }
-        var nextFiltered = [];
-        for(var fi = 0; fi < currentMatches.length; fi++){
-            var entry = currentMatches[fi];
-            if(reg.test(getSearchText(entry.item))){
-                nextFiltered.push({ item: entry.item, regs: entry.regs.concat([reg]) });
-            }
-        }
-        filteredMatches = nextFiltered;
-        renderedCount = 0;
-        document.getElementById("cnt").textContent = "Total Result: " + filteredMatches.length;
-        if(filteredMatches.length === 0){
-            $("#div").html('<div class="empty-state"><div class="empty-title">کوئی نتیجہ نہیں ملا</div><div class="empty-sub">فلٹر کے الفاظ بدل کر دوبارہ کوشش کریں۔</div></div>');
-        }else{
-            $("#div").html("");
-            renderNextBatch();
-        }
-    }
-
-
-    function rns2() {
-        function isMatch(searchOnString, searchText) {
-            searchText = searchText.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-            return searchOnString.match(new RegExp("\\b" + searchText + "\\b", "i")) != null;
-        }
-		function datam(){
-		if(inp.match(/(\S+)ٓ/)!=null){
-			if(inp.match(/ٓ/g).length>1){
-				inp = inp.split("").join("'").replaceAll("ٓ","")
-			}else{
-			if(inp.includes("&")){
-				inp = inp.replace("&"," & ")
-			}
-			var b = inp.match(/(\S+)ٓ/)[0];
-			var c = inp.match(/(\S+)ٓ/)[1].split("").join("'");
-			inp = inp.replace(b,c);
-			inp = inp.replace(" & ","&")
-			}
-		}
-		inp = inp.trim()
-		inp = inp.replace(/^&|^\||&$|\|$/g,"")
-		inp = inp.replace(/\s+&/g,"&")
-		inp = inp.replace(/&\s+/g,"&")
-		inp = inp.replace(/\|/,"&")
-		inp = inp.replace(/(\d)\۔(\d+)/g, ".{$1!$2}")
-		inp = inp.replaceAll("۔", ".{0!}")
-		inp = inp.replace(/٭/g, "^")
-		inp = inp.replace(/(.):(.)/g, "@$1$2#")
-		inp = inp.replaceAll("،", ".+")
-		inp = inp.replaceAll("'", ".?")
-		inp = inp.replaceAll("ْ", ".")
-		inp = inp.replaceAll("؎", ".")
-		inp = inp.replace(/(\S+)؛/g, "($1){0!1}")
-		inp = inp.replaceAll("؟", ".{0!2}")
-		inp = inp.replaceAll("  ", " ")
-		inp = inp.trim();
-		$("#txtH").val(inp);
-		}
-        $("#txt")[0].value = $("#txt").val().replaceAll("&amp;", "&")
-        inp = $("#txt").val()
-		if(inp.includes("!")){
-			inp = inp.replaceAll("!","")
-			document.getElementById("dpsrch").checked = false;
-			document.getElementById("engsrch").checked = true;
-		}
-        datam();
-        rns();
-        var aas = document.getElementsByClassName("chkbb");
-        for (i = 0; i < aas.length; i++) {
-            if (aas[i].children[0].checked) {
-                aas[i].classList.add("is-active");
-            } else {
-                aas[i].classList.remove("is-active");
-            }
-        }
-    };
-
-
-    function popup(url) {
-        var width = screen.width / 1.2;
-        var height = screen.width / 1.5;
-        var left = (screen.width - width) / 2;
-        var top = (screen.height - height) / 2;
-        var params = 'width=' + width + ', height=' + height;
-        params += ', top=' + top + ', left=' + left;
-        params += ', directories=no';
-        params += ', location=no';
-        params += ', menubar=no';
-        params += ', resizable=no';
-        params += ', scrollbars=yes';
-        params += ', status=no';
-        params += ', toolbar=no';
-        newwin = window.open(url, 'Allaahh ho akbar', params);
-        if (newwin && window.focus) {
-            newwin.focus();
-        }
-        return false;
-    }
-
-    String.prototype.replaceAll = function (search, replacement) {
-        var target = this;
-        return target.replace(new RegExp(search, 'g'), replacement);
-    };
-
-    String.prototype.rp= function (theString) {
-        var aa = this;
-        var theString = theString.trim();
-        theString = theString.replaceAll("-", "|")
-		theString = theString.replaceAll(" ", ".{0!}")
-		theString = theString.replaceAll("\"", ".{0!}")
-		theString = theString.replaceAll("ـ", ".{0!}")
-		var rs = new RegExp(theString.replace(/٪/g,"").replace(/\.\{0!\}/g,".{0,}"),"g")
-        return aa.replace(rs, "(" + theString + ")")
-    };
-
-    function isMatch(searchOnString, searchText) {
-        searchText = searchText.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-        return searchOnString.match(new RegExp("\\b" + searchText + "\\b", "i")) != null;
-    }
-	
-if (!String.prototype.replaceLast) {
-    String.prototype.replaceLast = function(find, replace) {
-        var index = this.lastIndexOf(find);
-        if (index >= 0) {
-            return this.substring(0, index) + replace + this.substring(index + find.length);
-        }
-        return this.toString();
-    }
+		document.getElementById("cnt").textContent = "دارالافتاء دیوبند — اردو، انگریزی و ہندی فتاویٰ سرچ انجن";
+		var spd = document.getElementById("searchSpeed");
+		if(spd){ spd.hidden = true; }
+		var txtREl = document.getElementById("txtR");
+		if(txtREl){ txtREl.value = ""; txtREl.disabled = true; txtREl.style.opacity = ".48"; }
+		theRand();
+	}
 }
-    function clr() {
-        $("#dpsrch").prop("checked", false);
-        rns2();
-    }
 
-    function rns() {
-        if(!Words || !Words.length){ return; }
-        if ($("#dpsrch:checked").length > 0) {
-            $("#engsrch").prop("checked", false);
-        }
-        if ($("#engsrch:checked").length > 0) {
-            $("#dpsrch").prop("checked", false);
-        }
+function handleSearchSubmit(e){
+	if(e && e.preventDefault){ e.preventDefault(); }
+	var txtEl = document.getElementById("txt");
+	if(txtEl && window.innerWidth <= 900){ txtEl.blur(); }
+	rns2();
+	searchTT();
+}
 
-        inp = $("#txtH").val()
-		inp = inp.rp("اللہ-للَّه-الله-لِلَّه-للہ-اللَّهِ-لِلَّهِ-لِلَّهِ");
-		if(inp.match(/\s/g)!=null&&inp.match(/&/g)==null&&$("#od:checked").length>0){
-		if(inp.match(/\s/g).length>=2){
-					function *permute(a, n = a.length) {
-				  if (n <= 1) yield a.slice();
-				  else for (let i = 0; i < n; i++) {
-					yield *permute(a, n - 1);
-					const j = n % 2 ? 0 : i;
-					[a[n-1], a[j]] = [a[j], a[n-1]];
-				  }
-				}
-				inp = Array.from(permute(inp.split(' '))).map(perm => perm.join(' ')).toString().replace(/,/g,"%").trim();
-			}else if(inp.match(/\s/g).length>150){
-					var a = inp.replace(/(\S+)\s/g,"(?=.*$1)")
-						a = a.replaceLast(")",") ")
-						inp = a;
-				}
-		}
-        if (inp.includes("&")) {
-            var dta = inp.split("&")
-            var dta2 = "";
-            for (i = 0; i < dta.length; i++) {
-                if (dta[i].includes("/")) {
-                    dta2 += dta[i].replaceAll(/(\S+)\/(\S+)/gi, "($1|$2)") + "]]";
-                } else {
-                    dta2 += dta[i] + "]]";
-                }
-            }
-            dta2 = dta2.replace("]]","]] ").split(' ').reverse().join(' ').replace(/]]/, '').split(' ').reverse().join(' ').replace("]] ","]]").replaceAll("]]", "&");
-            inp = dta2.replaceAll("/", "|")
-			
-        } else {
-            var dta = inp
-            var dta2 = "";
-            dta2 += dta.replaceAll("%"," % ").replaceAll(/(\S+)\/(\S+)/gi, "($1|$2)") + "]]";
-            dta2 = dta2.split(' ').reverse().join(' ').replace(/]]/, '').split(' ').reverse().join(' ');
-            dta2 = dta2.replaceAll("]]", "&").replaceAll(" % ","%")
-            inp = dta2.replaceAll("/", "|")
-        }
-		inp = inp.replaceAll("\"", ".{0,}")
-        if (inp == "") {
-            currentMatches = [];
-            filteredMatches = null;
-            renderedCount = 0;
-            $("#cnt")[0].innerHTML = "Total Result: " + 0;
-            $("#txtR").prop("disabled", true);
-            $("#txtR").css("opacity", ".4");
-            theRand();
-        } else {
-            $("#div").html('<div class="loading-panel"><div class="loading-spinner" aria-hidden="true"></div><div class="loading-sub">تلاش جاری ہے…</div></div>');
-            str1 = "";
-            str2 = "";
+function onFilterInput(){
+	var txtREl = document.getElementById("txtR");
+	var clrF = document.getElementById("clearFilterBtn");
+	if(clrF && txtREl){ clrF.hidden = txtREl.value.length === 0; }
+	if(filterDebounceTimer){ clearTimeout(filterDebounceTimer); }
+	filterDebounceTimer = setTimeout(function(){ rns3(); }, 180);
+}
 
-			if(inp.match(/\s/g)==null){
-			
-			}else{
-				if (($("#od:checked").length > 0 && inp.match(/\s/g).length<2)||inp.match(/\|\|/g)!=null) {
-					if (inp.includes(" ")) {
-						if (inp.includes("||")) {
-							spl = inp.split("||")
-							for (i = 0; i < spl.length; i++) {
-								str1 = spl[i].split(/\s/).reverse().join(" ");
-								inp = inp + "|" + str1
-							}
+function clearFilterInput(){
+	var txtREl = document.getElementById("txtR");
+	if(txtREl){ txtREl.value = ""; txtREl.focus(); }
+	var clrF = document.getElementById("clearFilterBtn");
+	if(clrF){ clrF.hidden = true; }
+	rns3();
+}
 
-						} else {
-							inp = inp + "|" + inp.split(/\s/).reverse().join(" ");
-						}
-					}
-				}
+function loadScript(url, callback){
+	var script = document.createElement("script");
+	script.type = "text/javascript";
+	script.onload = function(){ if(typeof callback === "function"){ callback(); } };
+	script.src = url;
+	document.getElementsByTagName("head")[0].appendChild(script);
+}
+
+function normalizeUrduChars(str){
+	var s = str;
+	s = s.replace(/ؤ|و/g, "(و|ؤ)");
+	s = s.replace(/ك|ک/g, "(ك|ک)");
+	s = s.replace(/آ|ا|أ|إ/g, "(آ|ا|أ|إ)");
+	s = s.replace(/ى|ی|ي/g, "(ى|ی|ي)");
+	s = s.replace(/ہ|ھ|ة|ۃ|ه/g, "(ہ|ھ|ة|ۃ|ه)");
+	s = s.replace(/م/g, "(مٰ|م)");
+	s = s.replace(/[ًٌٍََُِِّْٰٓۡٔؒ]/g, "");
+	return s;
+}
+
+function rns3(){
+	var txtREl = document.getElementById("txtR");
+	var fInp = txtREl ? txtREl.value.trim() : "";
+	if(fInp === ""){
+		filteredMatches = null;
+		renderedCount = 0;
+		document.getElementById("cnt").textContent = "کل نتائج: " + currentMatches.length.toLocaleString();
+		$("#div").html("");
+		renderNextBatch();
+		return;
+	}
+	if(fInp.match(/(\S+)ٓ/) !== null){
+		fInp = fInp.replaceAll("ٓ", "").split("").join("'");
+	}
+	fInp = fInp.replace(/(\d)۔(\d*)/g, ".{$1,$2}");
+	fInp = fInp.replaceAll("۔", ".{0,}");
+	fInp = fInp.replaceAll("،", ".+");
+	fInp = fInp.replaceAll("'", ".?");
+	fInp = fInp.replaceAll("؎", ".");
+	fInp = fInp.replace(/(\S+)؛/g, "($1){0,1}");
+	fInp = fInp.replaceAll("؟", ".{0,2}");
+	fInp = fInp.replace(/\s+/g, " ").trim();
+
+	var branches = fInp.split(/&|\|{1,2}/).map(function(s){ return s.trim(); }).filter(Boolean);
+	var compiledBranches = [];
+	for(var b = 0; b < branches.length; b++){
+		var tokens = branches[b].split(/\s+/).filter(Boolean);
+		var regs = [];
+		var ok = tokens.length > 0;
+		for(var t = 0; t < tokens.length; t++){
+			var tk = tokens[t].replace(/([^\s&|()]+(?:\/[^\s&|()]+)+)/g, function(m){ return "(" + m.replace(/\//g, "|") + ")"; });
+			if(document.getElementById("ch") && document.getElementById("ch").checked){
+				tk = normalizeUrduChars(tk);
 			}
-            cnt = 0;
-			inp = inp.replace(/\|\|/g, "|")
-			inp = inp.replaceAll(" ", ".*")
-            console.log("اللہ اکبر کبیرا")
-            if ($("#dpsrch:checked").length != 0) {
-					if(typeof synonoms === "function"){ synonoms(); }
-					//console.log(inp)
-                    inp = inp.trim();
-                    clmm()
-            }
-            if ($("#engsrch:checked").length == 0 && $("#dpsrch:checked").length == 0) {
-                clmm()
-            }
-
-            if ($("#engsrch:checked").length != 0) {
-                //loadScript("fatawa_eng.js", function () {
-                    inp = inp.trim();
-                    clmm()
-                //});
-            }
-        }
-
-    }
-
-    function firstME() {
-		if(window.navigator.userAgent.match(/firefox/i)==null){
-			document.getElementById("mymenu").style.display="none";
-			document.getElementById("searchT").style.display = "flex"
+			var rg = makeRegex(tk, "i");
+			if(!rg){ ok = false; break; }
+			regs.push(rg);
 		}
-		if(location.href.includes("Quran")||location.href.includes("quran")){
-			document.getElementById("dpsrch").checked = false
-		}else if(location.href.includes("Lughat")){
-			document.getElementById("dpsrch").checked = false
-			document.getElementById("engsrch").checked = true
-			document.getElementsByTagName("style")[1].innerHTML += "p{font-family:inherit !important;padding-top:3px;padding-bottom:2px;}"
+		if(ok){ compiledBranches.push(regs); }
+	}
+	if(!compiledBranches.length){
+		document.getElementById("cnt").textContent = "فلٹر نتائج: 0";
+		return;
+	}
+	var nextFiltered = [];
+	for(var fi = 0; fi < currentMatches.length; fi++){
+		var entry = currentMatches[fi];
+		var plain = getSearchText(entry.item, "all");
+		var matchedRegs = null;
+		for(var cb = 0; cb < compiledBranches.length; cb++){
+			var bRegs = compiledBranches[cb];
+			var allMatch = true;
+			for(var r = 0; r < bRegs.length; r++){
+				if(!bRegs[r].test(plain)){ allMatch = false; break; }
+			}
+			if(allMatch){ matchedRegs = bRegs; break; }
 		}
-		if(location.href.includes("Hadith")||location.href.includes("hadith")){
-			document.getElementsByTagName("style")[1].innerHTML += "p{font-size:19px !important;word-spacing:2px !important;}.theQ{font-family:'muhammadi quranic font',arial !important;font-size:21px !important;}"
-			document.getElementById("dpsrch").checked = false
+		if(matchedRegs){
+			var baseRegs = entry.regs ? entry.regs.concat(matchedRegs) : matchedRegs;
+			nextFiltered.push({ item: entry.item, regs: baseRegs, score: entry.score || 0 });
 		}
-        document.getElementsByClassName("chkbb")[0].onclick = function () {
-            document.getElementsByClassName("chkbb")[0].children[0].click();
-        }
-        document.getElementsByClassName("chkbb")[1].onclick = function () {
-            document.getElementsByClassName("chkbb")[1].children[0].click();
-        }
-        document.getElementsByClassName("chkbb")[2].onclick = function () {
-            document.getElementsByClassName("chkbb")[2].children[0].click();
-        }
-        document.getElementsByClassName("chkbb")[3].onclick = function () {
-            document.getElementsByClassName("chkbb")[3].children[0].click();
-        }
-		document.getElementsByClassName("chkbb")[4].onclick = function () {
-            document.getElementsByClassName("chkbb")[4].children[0].click();
-        }
-        var cbs = document.getElementsByClassName("chkbb");
-        for (var ci = 0; ci < cbs.length; ci++) {
-            if (cbs[ci].children[0] && cbs[ci].children[0].checked) {
-                cbs[ci].classList.add("is-active");
-            } else {
-                cbs[ci].classList.remove("is-active");
-            }
-        }
-    }
+	}
+	filteredMatches = nextFiltered;
+	renderedCount = 0;
+	document.getElementById("cnt").textContent = "فلٹر نتائج: " + filteredMatches.length.toLocaleString() + " از " + currentMatches.length.toLocaleString();
+	if(filteredMatches.length === 0){
+		$("#div").html('<div class="empty-state"><div class="empty-title">کوئی نتیجہ نہیں ملا</div><div class="empty-sub">فلٹر کے الفاظ بدل کر دوبارہ کوشش کریں۔</div></div>');
+	}else{
+		$("#div").html("");
+		renderNextBatch();
+	}
+}
 
-    var deferredInstallPrompt = null;
-    window.addEventListener("beforeinstallprompt", function (e) {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        var btn = document.getElementById("installBtn");
-        if (btn) { btn.hidden = false; }
-    });
-    window.addEventListener("appinstalled", function () {
-        deferredInstallPrompt = null;
-        var btn = document.getElementById("installBtn");
-        if (btn) { btn.hidden = true; }
-    });
-    (function () {
-        var btn = document.getElementById("installBtn");
-        if (btn) {
-            btn.addEventListener("click", function () {
-                if (!deferredInstallPrompt) { return; }
-                deferredInstallPrompt.prompt();
-                deferredInstallPrompt.userChoice.then(function () {
-                    deferredInstallPrompt = null;
-                    btn.hidden = true;
-                }).catch(function () {});
-            });
-        }
-        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-            window.addEventListener("load", function () {
-                navigator.serviceWorker.register("./sw.js").catch(function () {});
-            });
-        }
-    })();
+function onToggleOption(changedId){
+	var dp = document.getElementById("dpsrch");
+	var en = document.getElementById("engsrch");
+	if(changedId === "dpsrch" && dp && dp.checked && en){ en.checked = false; }
+	if(changedId === "engsrch" && en && en.checked && dp){ dp.checked = false; }
+	syncOptionChipStates();
+	var qVal = document.getElementById("txt") ? document.getElementById("txt").value.trim() : "";
+	if(qVal){ rns2(); }
+}
+
+function syncOptionChipStates(){
+	var labels = document.querySelectorAll("label.chkbb");
+	for(var i = 0; i < labels.length; i++){
+		var cb = labels[i].querySelector("input[type='checkbox']");
+		if(cb){ labels[i].classList.toggle("is-active", !!cb.checked); }
+	}
+}
+
+function clr(){
+	var dp = document.getElementById("dpsrch");
+	if(dp){ dp.checked = false; }
+	onToggleOption("engsrch");
+}
+
+function rns2(){
+	var txtEl = document.getElementById("txt");
+	if(!txtEl){ return; }
+	var cleanedVal = txtEl.value.replaceAll("&amp;", "&");
+	txtEl.value = cleanedVal;
+	onSearchInput();
+	var rawQ = cleanedVal.trim();
+	syncUrlQuery(rawQ);
+	inp = cleanedVal;
+	if(inp.indexOf("!") >= 0){
+		inp = inp.replaceAll("!", "");
+		var dp = document.getElementById("dpsrch");
+		var en = document.getElementById("engsrch");
+		if(dp){ dp.checked = false; }
+		if(en){ en.checked = true; }
+	}
+	function datam(){
+		if(inp.match(/(\S+)ٓ/) !== null){
+			var mAll = inp.match(/ٓ/g);
+			if(mAll && mAll.length > 1){
+				inp = inp.split("").join("'").replaceAll("ٓ", "");
+			}else{
+				if(inp.indexOf("&") >= 0){ inp = inp.replace("&", " & "); }
+				var mOne = inp.match(/(\S+)ٓ/);
+				if(mOne){
+					var c = mOne[1].split("").join("'");
+					inp = inp.replace(mOne[0], c);
+				}
+				inp = inp.replace(" & ", "&");
+			}
+		}
+		inp = inp.trim();
+		inp = inp.replace(/^&|^\||&$|\|$/g, "");
+		inp = inp.replace(/\s+&/g, "&");
+		inp = inp.replace(/&\s+/g, "&");
+		/* Convert single | to & while preserving || */
+		inp = inp.split("||").map(function(seg){ return seg.replace(/\|/g, "&"); }).join("||");
+		inp = inp.replace(/(\d)۔(\d+)/g, ".{$1!$2}");
+		inp = inp.replaceAll("۔", ".{0!}");
+		inp = inp.replace(/٭/g, "^");
+		inp = inp.replace(/(.):(.)/g, "@$1$2#");
+		inp = inp.replaceAll("،", ".+");
+		inp = inp.replaceAll("'", ".?");
+		inp = inp.replaceAll("ْ", ".");
+		inp = inp.replaceAll("؎", ".");
+		inp = inp.replace(/(\S+)؛/g, "($1){0!1}");
+		inp = inp.replaceAll("؟", ".{0!2}");
+		inp = inp.replace(/\s+/g, " ").trim();
+		$("#txtH").val(inp);
+	}
+	datam();
+	rns(rawQ);
+	syncOptionChipStates();
+}
+
+function rns(rawQuery){
+	if(!Words || !Words.length){ return; }
+	var dpEl = document.getElementById("dpsrch");
+	var enEl = document.getElementById("engsrch");
+	if(dpEl && dpEl.checked && enEl){ enEl.checked = false; }
+	if(enEl && enEl.checked && dpEl){ dpEl.checked = false; }
+
+	inp = $("#txtH").val() || "";
+	var trimmedRaw = String(rawQuery || inp).trim();
+	if(inp === ""){
+		currentMatches = [];
+		filteredMatches = null;
+		renderedCount = 0;
+		var spd = document.getElementById("searchSpeed");
+		if(spd){ spd.hidden = true; }
+		if(currentCategory){
+			browseCategoryFatawa(currentCategory);
+			return;
+		}
+		document.getElementById("cnt").textContent = "دارالافتاء دیوبند — اردو، انگریزی و ہندی فتاویٰ سرچ انجن";
+		$("#txtR").prop("disabled", true).css("opacity", ".48");
+		theRand();
+		return;
+	}
+
+	var isLiteralFatwa = currentScope === "f" || /^\d+[\/\-=][A-Za-z0-9=\/\-]+$/.test(trimmedRaw);
+	if(isLiteralFatwa){
+		inp = trimmedRaw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	}else{
+		inp = inp.rp("اللہ-للَّه-الله-لِلَّه-للہ-اللَّهِ-لِلَّهِ");
+		if(inp.indexOf("&") >= 0){
+			var dta = inp.split("&");
+			var dtaOut = [];
+			for(var i = 0; i < dta.length; i++){
+				dtaOut.push(dta[i].replace(/([^\s&|()]+(?:\/[^\s&|()]+)+)/g, function(m){ return "(" + m.replace(/\//g, "|") + ")"; }));
+			}
+			inp = dtaOut.join("&");
+		}else{
+			inp = inp.replace(/([^\s&|()]+(?:\/[^\s&|()]+)+)/g, function(m){ return "(" + m.replace(/\//g, "|") + ")"; });
+		}
+		inp = inp.replaceAll("\"", ".{0,}");
+		inp = inp.replace(/\|\|/g, "&");
+		inp = inp.replace(/\s+/g, ".*");
+		if(dpEl && dpEl.checked && typeof synonoms === "function"){
+			try{ synonoms(); }catch(e){}
+		}
+		inp = inp.trim();
+	}
+
+	var runId = ++searchSeq;
+	var startTime = performance.now();
+	$("#div").html('<div class="loading-panel"><div class="loading-spinner" aria-hidden="true"></div><div class="loading-sub">تلاش جاری ہے…</div></div>');
+	setTimeout(function(){
+		clmm(runId, startTime, trimmedRaw);
+	}, 16);
+}
+
+function popup(url){
+	var width = Math.min(screen.width / 1.15, 1080);
+	var height = Math.min(screen.height / 1.15, 820);
+	var left = Math.max(0, (screen.width - width) / 2);
+	var top = Math.max(0, (screen.height - height) / 2);
+	var params = "width=" + Math.round(width) + ",height=" + Math.round(height) + ",top=" + Math.round(top) + ",left=" + Math.round(left) + ",scrollbars=yes,resizable=yes,noopener,noreferrer";
+	var newwin = window.open(url, "_blank", params);
+	if(newwin && window.focus){ try{ newwin.focus(); }catch(e){} }
+	return false;
+}
+
+function isMatch(searchOnString, searchText){
+	searchText = searchText.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+	return searchOnString.match(new RegExp("\\b" + searchText + "\\b", "i")) !== null;
+}
+
+/* Delegated UI Event Handlers & Initialization */
+function handleCardContainerClick(e){
+	var btn = e.target.closest("[data-action]");
+	if(!btn){ return; }
+	var action = btn.getAttribute("data-action");
+	if(action === "cat"){
+		e.stopPropagation();
+		selectCategory(btn.getAttribute("data-cat") || "");
+		return;
+	}
+	var rid = btn.getAttribute("data-rid");
+	var rec = rid ? cardRegistry.get(rid) : null;
+	if(!rec){ return; }
+	if(action === "read"){
+		if(rec.listRef && rec.listIdx >= 0){
+			openReaderWithList(rec.listRef, rec.listIdx);
+		}else{
+			openReaderWithList([{ item: rec.item, regs: rec.regs }], 0);
+		}
+	}else if(action === "bookmark"){
+		toggleBookmarkItem(rec.item);
+	}else if(action === "copy"){
+		copyTextToClipboard(formatFatwaPlainText(rec.item));
+	}else if(action === "share"){
+		shareFatwaItem(rec.item);
+	}
+}
+
+function firstME(){
+	if(uiInitialized){ return; }
+	uiInitialized = true;
+	updateOnlineStatus();
+	updateSavedBadges();
+	setupVoiceSearch();
+	applySavedPreferences();
+	updateFullscreenUI();
+	/* Ask the browser not to evict the offline dataset (IndexedDB) under storage pressure */
+	if(navigator.storage && navigator.storage.persist){
+		try{ navigator.storage.persist().catch(function(){}); }catch(e){}
+	}
+
+	if(location.href.indexOf("Quran") >= 0 || location.href.indexOf("quran") >= 0){
+		document.getElementById("dpsrch").checked = false;
+	}else if(location.href.indexOf("Lughat") >= 0){
+		document.getElementById("dpsrch").checked = false;
+		document.getElementById("engsrch").checked = true;
+		var st1 = document.createElement("style");
+		st1.textContent = "#div p.result-card{font-family:inherit !important;}";
+		document.head.appendChild(st1);
+	}
+	if(location.href.indexOf("Hadith") >= 0 || location.href.indexOf("hadith") >= 0){
+		var st2 = document.createElement("style");
+		st2.textContent = "#div p.result-card{font-size:19px !important;}.theQ{font-family:'muhammadi quranic font',var(--active-urdu-font) !important;}";
+		document.head.appendChild(st2);
+		document.getElementById("dpsrch").checked = false;
+	}
+	syncOptionChipStates();
+
+	/* Event Delegation for Results, Saved List, Topics Grid, Recent Searches */
+	var divEl = document.getElementById("div");
+	if(divEl){ divEl.addEventListener("click", handleCardContainerClick); }
+	var savedEl = document.getElementById("savedList");
+	if(savedEl){ savedEl.addEventListener("click", handleCardContainerClick); }
+	var topicsEl = document.getElementById("topicsGrid");
+	if(topicsEl){
+		topicsEl.addEventListener("click", function(e){
+			var card = e.target.closest("[data-cat]");
+			if(card){ selectCategory(card.getAttribute("data-cat") || ""); }
+		});
+	}
+	var searchTEl = document.getElementById("searchT");
+	if(searchTEl){
+		searchTEl.addEventListener("click", function(e){
+			var delBtn = e.target.closest(".recent-del");
+			var chip = e.target.closest(".recent-chip");
+			if(!chip){ return; }
+			var term = chip.getAttribute("data-term") || "";
+			if(delBtn){
+				excs(term);
+			}else if(term){
+				var txtEl = document.getElementById("txt");
+				if(txtEl){ txtEl.value = term; onSearchInput(); }
+				rns2();
+			}
+		});
+		searchTEl.addEventListener("contextmenu", function(e){
+			var chip = e.target.closest(".recent-chip");
+			if(chip){
+				e.preventDefault();
+				excs(chip.getAttribute("data-term") || "");
+			}
+		});
+	}
+
+	/* Global Keyboard Shortcuts */
+	document.addEventListener("keydown", function(e){
+		var readerOpen = document.getElementById("readerModal") && document.getElementById("readerModal").classList.contains("is-open");
+		var syntaxOpen = document.getElementById("syntaxModal") && document.getElementById("syntaxModal").classList.contains("is-open");
+		if(e.key === "Escape"){
+			if(readerOpen){ closeReader(); return; }
+			if(syntaxOpen){ closeSyntaxModal(); return; }
+		}
+		if(readerOpen){
+			if(e.key === "ArrowLeft"){ navigateReader(1); return; }
+			if(e.key === "ArrowRight"){ navigateReader(-1); return; }
+		}
+		if(e.key === "/" && !readerOpen && !syntaxOpen){
+			var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+			if(tag !== "input" && tag !== "textarea" && tag !== "select"){
+				e.preventDefault();
+				switchTab("search");
+				var txtEl = document.getElementById("txt");
+				if(txtEl){ txtEl.focus(); txtEl.select(); }
+			}
+		}
+	});
+}
+
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){
+	e.preventDefault();
+	deferredInstallPrompt = e;
+	var btn = document.getElementById("installBtn");
+	if(btn){ btn.hidden = false; }
+});
+window.addEventListener("appinstalled", function(){
+	deferredInstallPrompt = null;
+	var btn = document.getElementById("installBtn");
+	if(btn){ btn.hidden = true; }
+	showToast("ایپ کامیابی سے انسٹال ہو گئی");
+});
+(function(){
+	var btn = document.getElementById("installBtn");
+	if(btn){
+		btn.addEventListener("click", function(){
+			if(!deferredInstallPrompt){ return; }
+			deferredInstallPrompt.prompt();
+			deferredInstallPrompt.userChoice.then(function(){
+				deferredInstallPrompt = null;
+				btn.hidden = true;
+			}).catch(function(){});
+		});
+	}
+	if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+		window.addEventListener("load", function(){
+			navigator.serviceWorker.register("./sw.js").catch(function(){});
+		});
+	}
+})();
 </script>
+</body>
+</html>
