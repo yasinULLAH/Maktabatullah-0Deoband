@@ -1,4 +1,4 @@
-var CACHE_NAME = "deoband-shell-v1";
+var CACHE_NAME = "deoband-shell-v2";
 var SHELL_URLS = [
 	"./",
 	"./index.html",
@@ -43,7 +43,7 @@ self.addEventListener("fetch", function (event) {
 	if (req.method !== "GET") { return; }
 	var url = new URL(req.url);
 	if (url.origin !== self.location.origin) { return; }
-	if (/\/data\/.*\.json$/i.test(url.pathname) || /_qa\.json$/i.test(url.pathname) || /\.AM$/i.test(url.pathname)) {
+	if (/\/data\/.*\.json$/i.test(url.pathname) || /_qa\.jsonl?$/i.test(url.pathname) || /\.AM$/i.test(url.pathname)) {
 		return;
 	}
 	if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) {

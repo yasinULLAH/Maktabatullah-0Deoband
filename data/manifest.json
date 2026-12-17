@@ -1,22 +1,32 @@
 {
-  "version": "5",
-  "count": 46797,
-  "totalBytes": 73753771,
+  "version": "6",
+  "count": 66069,
+  "totalBytes": 108492151,
   "chunks": [
     {
       "url": "data/fatawa_1.json",
-      "count": 15599,
-      "bytes": 28408713
+      "count": 15000,
+      "bytes": 27361416
     },
     {
       "url": "data/fatawa_2.json",
-      "count": 15599,
-      "bytes": 24830288
+      "count": 15000,
+      "bytes": 23849929
     },
     {
       "url": "data/fatawa_3.json",
-      "count": 15599,
-      "bytes": 20514770
+      "count": 15000,
+      "bytes": 18955844
+    },
+    {
+      "url": "data/fatawa_4.json",
+      "count": 15000,
+      "bytes": 27059753
+    },
+    {
+      "url": "data/fatawa_5.json",
+      "count": 6069,
+      "bytes": 11265209
     }
   ]
 }
