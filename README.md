@@ -1,5 +1,21 @@
 # Darul Ifta Deoband — Offline Fatawa Search Engine
 
+---
+
+## 📦 Dataset files moved to a GitHub Release (December 2026)
+
+The account's **Git LFS storage quota (10 GB) was exhausted**, so the large
+data files that were tracked via Git LFS have been **moved out of the
+repository** to the **[data-v1 release](https://github.com/yasinULLAH/Maktabatullah-0Deoband/releases/tag/data-v1)** — release assets are
+free and do not count against the LFS quota.
+
+Moved: `darulifta_deoband_qa.jsonl`, `ur/deobandUrduAll.AM`, `eng/0deobandEngAll.html`, `gmaktab.exe`. Deleted: the `.json` array duplicates (`darulifta_deoband_qa.json`, `deoband_qa.json`). The web app's production chunks (`data/fatawa_*.json`) were plain git files and remain untouched.
+
+> History was rewritten with `git filter-repo` so the old LFS objects can be
+> garbage-collected; commit hashes before 2026-12-26 have changed.
+
+
+
 An offline-first browser search engine for **66,069 unique** (**70,282 total**) Urdu, English, and Hindi Fatawa (Q&A) from **Darul Uloom Deoband (Darul Ifta)**, powered by client-side IndexedDB caching (`localforage`), Urdu synonym expansion, diacritic-insensitive matching, and regular expression (Regex) search.
 
 **Live Site:** https://yasinullah.github.io/Maktabatullah-0Deoband/
