@@ -1,0 +1,4 @@
+darulifta_deoband_qa.jsonl
+eng/0deobandEngAll.html
+gmaktab.exe
+ur/deobandUrduAll.AM

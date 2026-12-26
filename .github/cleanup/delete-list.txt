@@ -1,0 +1,2 @@
+darulifta_deoband_qa.json
+deoband_qa.json

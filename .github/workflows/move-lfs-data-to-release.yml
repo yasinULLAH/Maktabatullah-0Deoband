@@ -1,0 +1,95 @@
+name: Move LFS data files to a Release and purge them from git history
+
+on:
+  push:
+    branches: [ repo-cleanup ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-cleanup
+  cancel-in-progress: false
+
+jobs:
+  move-and-purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full history (LFS stays as pointers)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: true
+
+      - name: Publish draft release (tag ref is only created on publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "data-v1" --draft \
+            --title "Dataset archive (moved out of Git LFS)" \
+            --notes "LFS data files moved out of git to free the account's LFS storage quota. Junk .json duplicates were deleted. This draft is published (tag created on the cleaned main) after the history purge."
+
+      - name: Pull and upload move-list files one by one
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          : > "$RUNNER_TEMP/report.txt"
+          uploaded=0; missing=0; failed=0
+          while IFS= read -r p; do
+            [ -z "$p" ] && continue
+            oid=$(grep -m1 '^oid sha256:' "$p" | cut -d' ' -f2 || true)
+            if ! git lfs pull --include="$p" >/dev/null 2>&1; then
+              echo "MISSING_ON_SERVER: $p" >> "$RUNNER_TEMP/report.txt"
+              missing=$((missing+1)); continue
+            fi
+            if gh release upload "data-v1" "$p" --clobber --repo "$GITHUB_REPOSITORY"; then
+              uploaded=$((uploaded+1))
+            else
+              echo "UPLOAD_FAILED: $p" >> "$RUNNER_TEMP/report.txt"
+              failed=$((failed+1)); continue
+            fi
+            rm -f "$p"
+            if [ -n "$oid" ]; then
+              rm -f ".git/lfs/objects/${oid:0:2}/${oid:2:2}/$oid" 2>/dev/null || true
+            fi
+          done < .github/cleanup/move-list.txt
+          echo "uploaded=$uploaded missing=$missing failed=$failed" | tee -a "$RUNNER_TEMP/report.txt"
+
+      - name: Remove all listed LFS paths from HEAD
+        run: |
+          cat .github/cleanup/move-list.txt .github/cleanup/delete-list.txt | grep -v '^$' > /tmp/all-paths.txt
+          xargs -d '\n' -a /tmp/all-paths.txt git rm --cached --ignore-unmatch --
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove LFS data files: .json duplicates deleted, rest moved to release data-v1"
+
+      - name: Purge the paths from all history
+        run: |
+          grep -v '^$' /tmp/all-paths.txt | sort -u > /tmp/purge.txt
+          python -m pip install --quiet git-filter-repo
+          git filter-repo --force --invert-paths --paths-from-file /tmp/purge.txt
+
+      - name: Force-push cleaned main and drop the cleanup branch
+        env:
+          GIT_LFS_SKIP_PUSH: '1'
+        run: |
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git" 2>/dev/null || true
+          git push --force origin HEAD:main
+          git push origin --delete repo-cleanup 2>/dev/null || true
+
+      - name: Publish the draft release (tag now lands on cleaned main)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "data-v1" --draft=false --repo "$GITHUB_REPOSITORY"
+
+      - name: Summary
+        run: |
+          {
+            echo "### Result"
+            cat "$RUNNER_TEMP/report.txt" || true
+            echo "LFS files still tracked: $(git lfs ls-files | wc -l)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/report.txt" || true
