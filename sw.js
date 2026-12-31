@@ -63,20 +63,25 @@ self.addEventListener("fetch", function (event) {
 	}
 	if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) {
 		event.respondWith(
-			fetch(req).then(function (res) {
-				if (res && res.ok) {
-					var copy = res.clone();
-					caches.open(CACHE_NAME).then(function (cache) {
-						cache.put("./index.html", copy);
+			caches.match("./index.html").then(function (cached) {
+				var refresh = fetch(req).then(function (res) {
+					if (res && res.ok) {
+						var copy = res.clone();
+						caches.open(CACHE_NAME).then(function (cache) {
+							cache.put("./index.html", copy);
+						});
+					}
+					return res;
+				}).catch(function () { return null; });
+				if (cached) { return cached; }
+				return refresh.then(function (res) {
+					if (res && res.ok) { return res; }
+					return caches.match("./").then(function (root) {
+						return root || new Response(
+							"<!DOCTYPE html><html lang='ur' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>آف لائن</title></head><body style='font-family:Tahoma,sans-serif;text-align:center;padding:48px 20px'><h2>انٹرنیٹ سے رابطہ نہیں ہے</h2><p>براہ کرم ایک بار انٹرنیٹ سے ایپ کھولیں تاکہ مکمل ڈیٹا آف لائن محفوظ ہو جائے۔</p></body></html>",
+							{ status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
+						);
 					});
-				}
-				return res;
-			}).catch(function () {
-				return caches.match("./index.html").then(function (cached) {
-					return cached || caches.match("./") || new Response(
-						"<!DOCTYPE html><html lang='ur' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>آف لائن</title></head><body style='font-family:Tahoma,sans-serif;text-align:center;padding:48px 20px'><h2>انٹرنیٹ سے رابطہ نہیں ہے</h2><p>براہ کرم ایک بار انٹرنیٹ سے ایپ کھولیں تاکہ مکمل ڈیٹا آف لائن محفوظ ہو جائے۔</p></body></html>",
-						{ status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } }
-					);
 				});
 			})
 		);
